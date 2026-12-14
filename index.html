@@ -878,6 +878,170 @@
           animation-iteration-count: 1 !important;
         }
       }
+
+      /* Portfolio visual refresh */
+      :root {
+        --paper: #f7f9fa;
+        --paper-strong: #edf2f4;
+        --surface: #fff;
+        --ink: #19303e;
+        --muted: #647782;
+        --line: rgba(25, 48, 62, 0.12);
+        --line-strong: rgba(25, 48, 62, 0.2);
+        --orange: #137785;
+        --orange-soft: #ebf5f6;
+        --blue: #376fb0;
+        --blue-soft: #edf3fa;
+        --green: #176e68;
+        --green-soft: #edf7f5;
+        --purple: #625c9f;
+        --purple-soft: #f1f0fa;
+        --dark: #193949;
+        --shadow: 0 20px 48px rgba(25, 48, 62, 0.12);
+        --radius-lg: 20px;
+        --radius-md: 16px;
+      }
+
+      body::before, body::after, .hero-panel::before { display: none; }
+      .shell { width: min(1120px, calc(100% - 48px)); }
+      .topbar-wrap { background: rgba(255, 255, 255, 0.92); }
+      .topbar { min-height: 68px; }
+      .brand { font-family: inherit; font-size: 0.8rem; letter-spacing: 0.025em; }
+      .brand-mark { background: var(--orange); border-radius: 9px; font-family: inherit; font-weight: 800; }
+      .nav { font-size: 0.82rem; }
+      .nav-contact { border-radius: 8px; }
+
+      .hero {
+        grid-template-columns: minmax(0, 1.12fr) minmax(320px, 0.88fr);
+        gap: clamp(36px, 5vw, 70px);
+        min-height: auto;
+        padding: 94px 0 86px;
+      }
+      .eyebrow, .kicker, .mono { font-size: 0.7rem; letter-spacing: 0.09em; }
+      .hero h1 {
+        margin: 24px 0 22px;
+        font-family: inherit;
+        font-size: clamp(3.4rem, 5.8vw, 5.5rem);
+        font-weight: 800;
+        letter-spacing: -0.055em;
+        line-height: 1.12;
+      }
+      .hero-lead { color: var(--muted); font-size: 1rem; line-height: 1.85; }
+      .hero-actions { margin-top: 28px; }
+      .button { border-radius: 9px; font-size: 0.82rem; }
+      .button-primary { background: var(--orange); border-color: var(--orange); }
+      .button-primary:hover { background: #0d5f6b; border-color: #0d5f6b; }
+      .button-ghost { background: #fff; }
+      .hero-tags { margin-top: 22px; }
+      .tag {
+        min-height: 28px;
+        padding: 3px 10px;
+        background: #fff;
+        border-radius: 7px;
+        font-family: inherit;
+        font-size: 0.7rem;
+      }
+
+      .hero-panel {
+        padding: 26px;
+        background: var(--dark);
+        border-radius: 20px;
+        transform: none;
+      }
+      .panel-profile { padding: 25px 0 22px; }
+      .panel-profile h2 { font-family: inherit; font-size: 1.4rem; font-weight: 750; }
+      .log-line { font-family: inherit; font-size: 0.73rem; }
+      .log-line span { color: #93ddd1; font-family: "SFMono-Regular", Consolas, monospace; }
+
+      .section { padding: 76px 0; }
+      .section-heading { margin-bottom: 32px; }
+      .section-heading h2, .skills-intro h2, .contact h2 {
+        font-family: inherit;
+        font-weight: 750;
+        letter-spacing: -0.045em;
+        line-height: 1.18;
+      }
+      .section-heading h2 { font-size: clamp(2rem, 3.5vw, 3.4rem); }
+      .section-heading > p { line-height: 1.7; }
+      .project-list { gap: 18px; }
+      .project { grid-template-columns: minmax(0, 0.86fr) minmax(0, 1.14fr); box-shadow: 0 8px 28px rgba(25, 48, 62, 0.04); }
+      .project-copy, .project-proof { min-height: 0; padding: clamp(27px, 3.1vw, 38px); }
+      .project-copy { background: #fff; }
+      .project:nth-child(2) .project-copy { color: var(--ink); background: #fff; }
+      .project:nth-child(2) .project-copy p, .project:nth-child(2) .project-role span { color: var(--muted); }
+      .project:nth-child(2) .project-role { border-color: var(--line); }
+      .project:nth-child(2) .kicker { color: var(--orange); }
+      .project-title {
+        margin: 13px 0 14px;
+        font-family: inherit;
+        font-size: clamp(1.8rem, 2.8vw, 2.55rem);
+        font-weight: 750;
+        letter-spacing: -0.04em;
+        line-height: 1.22;
+      }
+      .project-copy p { line-height: 1.76; }
+      .project-role { margin-top: 24px; padding-top: 18px; }
+      .project-proof { gap: 22px; }
+      .project:nth-child(3) .project-proof { background: #f2f6f9; }
+      .contribution-list { gap: 12px; }
+      .contribution-list li { font-size: 0.83rem; line-height: 1.65; }
+      .flow {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 8px 20px;
+        margin-top: 16px;
+        padding-top: 17px;
+        border-top: 1px solid var(--line);
+      }
+      .flow-step {
+        min-height: 0;
+        padding: 0 10px 0 0;
+        background: transparent;
+        border: 0;
+        border-radius: 0;
+      }
+      .flow-step span { display: none; }
+      .flow-step strong { font-size: 0.72rem; font-weight: 700; }
+      .flow-step:not(:last-child)::after {
+        top: 3px;
+        right: -9px;
+        width: auto;
+        height: auto;
+        content: "→";
+        color: var(--muted);
+        background: none;
+      }
+      .project-tags { margin-top: 17px; }
+      .project-tags .tag { background: rgba(255, 255, 255, 0.7); }
+
+      .proof-card { min-height: 265px; padding: 25px; background: #fff; }
+      .proof-card h3 { margin: 27px 0 10px; font-family: inherit; font-size: 1.42rem; font-weight: 750; letter-spacing: -0.03em; }
+      .proof-card .card-link { padding-top: 18px; }
+      .timeline-item { padding: 21px 0; }
+      .skills-intro h2 { font-size: clamp(2rem, 3.5vw, 3.3rem); }
+      .skill-row span { font-family: inherit; font-size: 0.78rem; }
+      .education-card { background: #fff; }
+      .contact { padding: 76px 0 88px; }
+      .contact h2 { font-size: clamp(2.8rem, 5vw, 5rem); }
+
+      @media (max-width: 920px) {
+        .hero, .project, .skills-layout, .contact { grid-template-columns: 1fr; }
+        .hero { padding: 68px 0 72px; }
+        .project-copy, .project-proof { min-height: 0; }
+      }
+      @media (max-width: 700px) {
+        .shell { width: min(100% - 28px, 1120px); }
+        .hero { gap: 32px; padding: 52px 0 58px; }
+        .hero h1 { font-size: clamp(2.75rem, 11.5vw, 4.3rem); }
+        .hero-panel { padding: 20px; }
+        .section { padding: 56px 0; }
+        .section-heading h2 { font-size: 2rem; }
+        .project-copy, .project-proof { padding: 25px 21px; }
+        .project-title { font-size: 1.9rem; }
+        .flow-step:not(:last-child)::after { display: block; }
+        .proof-card { min-height: 220px; }
+        .contact { padding: 60px 0 70px; }
+      }
     </style>
   </head>
   <body>
