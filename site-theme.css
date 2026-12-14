@@ -38,7 +38,7 @@ html { scroll-padding-top: 80px; }
 .case-page .back { padding: 8px 12px; color: #fff; background: var(--ink); border-radius: 8px; font-size: .82rem; }
 .case-page .back:hover { color: #fff; background: var(--orange); }
 .case-page .eyebrow, .case-page .label { color: var(--orange); font-size: .7rem; letter-spacing: .09em; }
-.case-page .hero { grid-template-columns: minmax(0, 1.12fr) minmax(320px, .88fr); gap: clamp(36px, 5vw, 70px); padding: 76px 0 70px; }
+.case-page .hero { grid-template-columns: minmax(0, 1.12fr) minmax(320px, .88fr); gap: clamp(36px, 5vw, 70px); align-items: center; padding: 76px 0 70px; }
 .case-page .hero h1 { margin: 22px 0; font-family: inherit; font-size: clamp(3.4rem, 5.8vw, 5.5rem); font-weight: 800; letter-spacing: -.055em; line-height: 1.12; }
 .case-page .hero h1 em { color: var(--orange); }
 .case-page .hero p { color: var(--muted); font-size: 1rem; line-height: 1.85; }
@@ -46,6 +46,7 @@ html { scroll-padding-top: 80px; }
 .case-page .tag, .case-page .pill { display: inline-flex; align-items: center; min-height: 29px; padding: 4px 10px; color: var(--ink); background: #fff; border: 1px solid var(--line); border-radius: 7px; font-size: .7rem; font-weight: 700; }
 .case-page .brief { padding: 26px; color: #fff; background: var(--dark); border-radius: 20px; box-shadow: 0 20px 48px rgba(25, 48, 62, .12); }
 .case-page .brief .label { color: #93ddd1; }
+.case-page .brief > .label { padding: 0; border: 0; }
 .case-page .brief dt { color: #bfd0d5; }
 .case-page .brief dd { color: #fff; }
 .case-page .notice { padding: 15px 19px; color: #315a59; background: var(--green-soft); border: 1px solid #cfdfdc; border-radius: 12px; }
@@ -87,7 +88,7 @@ html { scroll-padding-top: 80px; }
 
 @media (max-width: 560px) {
   .case-page .shell { width: calc(100% - 28px); }
-  .case-page .brand-label { display: none; }
+  .case-page .brand .brand-label { display: none; }
   .case-page .hero { gap: 30px; padding: 52px 0 58px; }
   .case-page .hero h1 { font-size: clamp(2.75rem, 11.5vw, 4.3rem); }
   .case-page .brief { padding: 20px; }
