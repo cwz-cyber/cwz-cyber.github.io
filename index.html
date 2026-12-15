@@ -680,58 +680,71 @@
 
       .skills-layout {
         display: grid;
-        grid-template-columns: minmax(0, 0.9fr) minmax(0, 1.1fr);
-        gap: clamp(32px, 4vw, 56px);
-        align-items: start;
+        grid-template-columns: 1fr;
+        gap: 0;
       }
 
+      .skills-intro {
+        display: grid;
+        grid-template-columns: minmax(0, 1.15fr) minmax(280px, 0.85fr);
+        gap: 0 clamp(32px, 5vw, 72px);
+        align-items: end;
+        margin-bottom: 34px;
+      }
+
+      .skills-intro .kicker { grid-column: 1 / -1; }
+
       .skills-intro h2 {
-        margin: 12px 0 18px;
+        margin: 16px 0 0;
         font-family: Georgia, "Songti SC", serif;
-        font-size: clamp(2.4rem, 4.5vw, 4.2rem);
+        font-size: clamp(2.2rem, 3.4vw, 3.2rem);
         font-weight: 400;
-        letter-spacing: -0.06em;
-        line-height: 1.04;
+        letter-spacing: -0.04em;
+        line-height: 1.18;
       }
 
       .skills-intro p {
-        margin: 0;
+        margin: 0 0 4px;
         color: var(--muted);
         font-size: 0.88rem;
-        line-height: 1.82;
+        line-height: 1.8;
       }
 
-      .skill-table { border-top: 1px solid var(--line-strong); }
+      .skill-table {
+        display: grid;
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        column-gap: clamp(32px, 5vw, 72px);
+        border-top: 1px solid var(--line-strong);
+      }
 
       .skill-row {
-        display: grid;
-        grid-template-columns: 0.68fr 1.32fr;
-        gap: 22px;
-        padding: 21px 0;
+        padding: 22px 0 24px;
         border-bottom: 1px solid var(--line);
       }
 
-      .skill-row strong { font-size: 0.83rem; }
+      .skill-row strong {
+        display: block;
+        margin-bottom: 8px;
+        font-size: 0.88rem;
+      }
 
       .skill-row span {
         color: var(--muted);
         font-family: "SFMono-Regular", Consolas, monospace;
-        font-size: 0.73rem;
+        font-size: 0.79rem;
         line-height: 1.75;
       }
 
       .education {
         display: grid;
-        grid-template-columns: 1fr;
-        gap: 10px;
-        margin-top: 28px;
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: clamp(32px, 5vw, 72px);
+        margin-top: 34px;
+        border-top: 1px solid var(--line-strong);
       }
 
       .education-card {
-        padding: 18px 20px;
-        border: 1px solid var(--line);
-        border-radius: var(--radius-md);
-        background: var(--surface);
+        padding: 18px 0 0;
       }
 
       .education-card span {
@@ -740,7 +753,7 @@
         font-size: 0.64rem;
       }
 
-      .education-card h3 { margin: 17px 0 6px; font-size: 1rem; }
+      .education-card h3 { margin: 10px 0 6px; font-size: 1rem; }
 
       .education-card p {
         margin: 0;
@@ -1020,13 +1033,9 @@
       .proof-card h3 { margin: 27px 0 10px; font-family: inherit; font-size: 1.42rem; font-weight: 750; letter-spacing: -0.03em; }
       .proof-card .card-link { padding-top: 18px; }
       .timeline-item { padding: 21px 0; }
-      .skills-intro h2 {
-        font-size: clamp(2rem, 3vw, 2.75rem);
-        letter-spacing: -0.035em;
-        line-height: 1.24;
-      }
-      .skill-row span { font-family: inherit; font-size: 0.78rem; }
-      .education-card { background: #fff; }
+      .skills-intro h2 { font-size: clamp(2.2rem, 3.4vw, 3.2rem); }
+      .skill-row span { font-family: inherit; font-size: 0.8rem; }
+      .education-card { background: transparent; border: 0; }
       .contact { padding: 76px 0 88px; }
       .contact h2 { font-size: clamp(2.8rem, 5vw, 5rem); }
 
@@ -1034,6 +1043,9 @@
         .hero, .project, .skills-layout, .contact { grid-template-columns: 1fr; }
         .hero { padding: 68px 0 72px; }
         .project-copy, .project-proof { min-height: 0; }
+        .skills-intro { grid-template-columns: 1fr; gap: 0; }
+        .skills-intro .kicker { grid-column: auto; }
+        .skills-intro p { max-width: 620px; margin-top: 16px; }
       }
       @media (max-width: 700px) {
         .shell { width: min(100% - 28px, 1120px); }
@@ -1046,6 +1058,9 @@
         .project-title { font-size: 1.9rem; }
         .flow-step:not(:last-child)::after { display: block; }
         .proof-card { min-height: 220px; }
+        .skill-table, .education { grid-template-columns: 1fr; }
+        .skills-intro { margin-bottom: 28px; }
+        .education { gap: 18px; }
         .contact { padding: 60px 0 70px; }
       }
     </style>
@@ -1277,16 +1292,6 @@
             <div class="kicker">04 / capabilities</div>
             <h2 id="skills-title">以业务交付为主线，用 AI 与后端能力支撑。</h2>
             <p>把用户需求转成可执行方案，协调知识、模型、API 与业务流程，并通过联调、培训和反馈推进稳定使用。</p>
-            <div class="education" aria-label="教育背景">
-              <article class="education-card">
-                <span>2024.09 — 2027.06</span><h3>河北建筑工程学院 · 硕士</h3>
-                <p>机械（人工智能与工业数字化方向）</p>
-              </article>
-              <article class="education-card">
-                <span>2019.09 — 2023.06</span><h3>齐鲁师范学院 · 本科</h3>
-                <p>计算机科学与技术｜数据结构、数据库、操作系统与计算机网络</p>
-              </article>
-            </div>
           </div>
           <div class="skill-table" aria-label="专业技能">
             <div class="skill-row"><strong>AI 应用</strong><span>LangGraph · Dify · RAG · Agent · Agent Skills · OpenAI 兼容 API</span></div>
@@ -1295,6 +1300,16 @@
             <div class="skill-row"><strong>数据与中间件</strong><span>MySQL · Redis · Elasticsearch · SQLite · 对象存储</span></div>
             <div class="skill-row"><strong>工程实践</strong><span>Docker · Git · Linux · Langfuse · Sentry · 联调排障 · 技术文档</span></div>
             <div class="skill-row"><strong>方案与交付</strong><span>需求调研 · 流程建模 · 方案设计 · 系统实施 · 用户培训 · 问题闭环</span></div>
+          </div>
+          <div class="education" aria-label="教育背景">
+            <article class="education-card">
+              <span>2024.09 — 2027.06</span><h3>河北建筑工程学院 · 硕士</h3>
+              <p>机械（人工智能与工业数字化方向）</p>
+            </article>
+            <article class="education-card">
+              <span>2019.09 — 2023.06</span><h3>齐鲁师范学院 · 本科</h3>
+              <p>计算机科学与技术｜数据结构、数据库、操作系统与计算机网络</p>
+            </article>
           </div>
         </div>
       </section>
@@ -1515,3 +1530,4 @@
     </script>
   </body>
 </html>
+
