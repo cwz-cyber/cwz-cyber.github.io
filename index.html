@@ -680,8 +680,8 @@
 
       .skills-layout {
         display: grid;
-        grid-template-columns: 0.66fr 1.34fr;
-        gap: clamp(42px, 7vw, 86px);
+        grid-template-columns: minmax(0, 0.9fr) minmax(0, 1.1fr);
+        gap: clamp(32px, 4vw, 56px);
         align-items: start;
       }
 
@@ -722,13 +722,13 @@
 
       .education {
         display: grid;
-        grid-template-columns: repeat(2, 1fr);
-        gap: 15px;
-        margin-top: 18px;
+        grid-template-columns: 1fr;
+        gap: 10px;
+        margin-top: 28px;
       }
 
       .education-card {
-        padding: 25px;
+        padding: 18px 20px;
         border: 1px solid var(--line);
         border-radius: var(--radius-md);
         background: var(--surface);
@@ -1020,7 +1020,11 @@
       .proof-card h3 { margin: 27px 0 10px; font-family: inherit; font-size: 1.42rem; font-weight: 750; letter-spacing: -0.03em; }
       .proof-card .card-link { padding-top: 18px; }
       .timeline-item { padding: 21px 0; }
-      .skills-intro h2 { font-size: clamp(2rem, 3.5vw, 3.3rem); }
+      .skills-intro h2 {
+        font-size: clamp(2rem, 3vw, 2.75rem);
+        letter-spacing: -0.035em;
+        line-height: 1.24;
+      }
       .skill-row span { font-family: inherit; font-size: 0.78rem; }
       .education-card { background: #fff; }
       .contact { padding: 76px 0 88px; }
