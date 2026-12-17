@@ -49,6 +49,8 @@ dialog{position:fixed;left:calc(50% + min(19vw,210px) + clamp(25px,4.5vw,82px));
 .wide{width:100%}.fact{display:flex;align-items:flex-start;gap:12px;padding:11px 0;border-bottom:1px solid var(--line)}.fact:last-child{border:none}.fact b{min-width:72px;color:#50627c;font-size:13px;font-weight:500}.fact span{flex:1}.card summary{font-size:14px;color:#2454b0;cursor:pointer;font-weight:600}.journal{padding:15px 17px}.logline{display:flex;align-items:baseline;gap:12px;padding-top:10px;font-size:13px}.logline small{color:#6381b7}.tick{border-radius:50%;width:18px;height:18px;border:1.5px solid #9fb4d7;display:inline-grid;place-items:center;flex:none}.tick.yes{color:white;background:#068364;border-color:#068364}.tick svg{width:14px;height:14px;stroke-width:3}.intro h1 .tag{vertical-align:middle}.segments{display:flex;gap:4px;padding:4px;background:#e4ebf8;border-radius:12px}.segments button{flex:1;padding:10px 2px;text-align:center;border-radius:9px;font-size:13px;color:#45608b}.segments .active{background:#fff;color:#245be3;font-weight:bold;box-shadow:0 2px 7px #20395811}.compare{display:grid;grid-template-columns:1fr 1fr;gap:10px}.compare>div{background:#f3f7ff;border-radius:10px;padding:10px 14px}.compare strong{display:block;font-size:23px;color:#17335e;margin-top:3px}.compare .link{min-height:28px}.report>section{border-top:1px solid var(--line);padding-top:13px}.report h3{color:#213d72;margin-bottom:5px}.report p{line-height:1.85}.report .link{font-size:12px}.stack .btn,.stack .link{justify-content:center}.card .btn{white-space:normal;text-align:center}button:active:not(:disabled){transform:translateY(1px)}.bar .file{flex-wrap:wrap}.choice input{min-height:20px}.card .file b{font-size:13px}.box .bubble{font-size:15px}.card .muted{font-size:13px}.tag{align-self:center}.intro h1{font-size:21px}.hero .scene{right:-37px;top:-5px;width:53%}.hero h2{font-size:19px}.hero p{margin-top:12px}.note{line-height:1.7}.rows .item strong{font-size:14px}.card .inline.wrap .link{min-height:33px}.hero .btn{padding:9px 14px}.card label select{margin-top:7px}.tabbar button{font-size:12px}.stack.tight .bar{flex-wrap:wrap}.card .file.bar{flex-wrap:wrap}.card .box .inline{align-items:flex-start}.intro h1{word-break:keep-all}.hero .meta{font-size:12px}.stack .intro{margin-bottom:0}
 @media(max-width:355px){.hero .scene{width:46%;right:-30px}.hero h2{font-size:17px}.segments button{font-size:12px}.tabbar button{font-size:11px}.card{padding:13px}.fact b{min-width:62px}.hero p{font-size:12px}.rows .tag{font-size:11px}.rows .item strong{font-size:13px}.rows:not(.rowlabel){padding:13px 10px}.intro h1{font-size:18px}}
 
+.answer{display:grid;gap:8px}.answer p{font-size:13px;color:#264580}.answer button.active{font-weight:650}.compare strong{font-size:20px}.intro h1{font-size:18px}.rows .item small{letter-spacing:0}.rows .tile .ico{width:22px;height:22px}
+@media(max-width:375px){.intro h1{font-size:16px}.hero h2{font-size:16px}.intro .btn{padding-inline:7px}.rows .item{gap:6px}.rows .tile{width:32px;height:34px}.rows .item small{font-size:10px}.card .bar .link{font-size:12px}.compare>div{padding-inline:8px}.compare strong{font-size:18px}}
 </style>
 </head>
 <body>
@@ -63,6 +65,7 @@ dialog{position:fixed;left:calc(50% + min(19vw,210px) + clamp(25px,4.5vw,82px));
 <script>
 'use strict';
 const paths={
+care:'M3 21V6h18v15M1 21h22M9 21v-5h6v5M10 10h4M12 8v4M8 6V3h8v3',
 camera:'M3 7h4l2-3h6l2 3h4v13H3zM16 13a4 4 0 1 1-8 0 4 4 0 0 1 8 0',
 phone:'M7 2h10q2 0 2 2v16q0 2-2 2H7q-2 0-2-2V4q0-2 2-2M10 18h4',
 grid:'M3 3h7v7H3zM14 3h7v7h-7zM3 14h7v7H3zM14 14h7v7h-7z',
@@ -125,10 +128,10 @@ function scene(){
  </svg>`;
 }
 const links='<a href="'+caseLink+'">'+icon('book')+' 查看产品案例</a><a href="'+backLink+'">'+icon('back')+' 返回作品集</a>';
-$('preview').innerHTML='<span class="cap">'+icon('phone')+'移动端 App · 交互原型</span><h1>信调智能体</h1><p>客户经理如何准备一次企业走访，带着首访留下的疑点继续调查，最后形成有证据可查的报告？</p><div class="guide">'+[
- ['folder','访前准备','查看企业变更，生成行业问题和材料清单。'],
- ['mic','首访与补访','访谈、双人核验，再跟进缺失和冲突。'],
- ['file','成稿与复核','回看证据，退回补访或确认移交。']
+$('preview').innerHTML='<span class="cap">'+icon('phone')+'移动端 App · 交互原型</span><h1>信调智能体</h1><p>同一位客户经理走访三类企业，怎样根据回答调整追问，再把核查过的证据写进报告？</p><div class="guide">'+[
+ ['factory','星野包装','口述与清单不一致，现场复点设备。'],
+ ['phone','云川通信','从库存反推销量，拆分零售款和佣金。'],
+ ['care','松禾颐养中心','核对在住人数，按护理等级和天数计费。']
 ].map(([k,title,d])=>'<div class="inline"><span class="tile">'+icon(k)+'</span><div><strong>'+title+'</strong><p>'+d+'</p></div></div>').join('')+'</div><div class="inline scan-code"><svg aria-label="手机体验二维码" role="img" viewBox="-4 -4 41 41" width="123" height="123" shape-rendering="crispEdges" style="background:white;border-radius:10px"><path fill="#122340" d="M0 0h7v1h-7zM14 0h1v1h-1zM16 0h1v1h-1zM18 0h3v1h-3zM22 0h2v1h-2zM26 0h7v1h-7zM0 1h1v1h-1zM6 1h1v1h-1zM9 1h4v1h-4zM15 1h2v1h-2zM18 1h1v1h-1zM22 1h1v1h-1zM26 1h1v1h-1zM32 1h1v1h-1zM0 2h1v1h-1zM2 2h3v1h-3zM6 2h1v1h-1zM8 2h1v1h-1zM10 2h2v1h-2zM14 2h1v1h-1zM20 2h2v1h-2zM23 2h2v1h-2zM26 2h1v1h-1zM28 2h3v1h-3zM32 2h1v1h-1zM0 3h1v1h-1zM2 3h3v1h-3zM6 3h1v1h-1zM8 3h2v1h-2zM12 3h1v1h-1zM15 3h1v1h-1zM18 3h1v1h-1zM22 3h1v1h-1zM24 3h1v1h-1zM26 3h1v1h-1zM28 3h3v1h-3zM32 3h1v1h-1zM0 4h1v1h-1zM2 4h3v1h-3zM6 4h1v1h-1zM8 4h2v1h-2zM11 4h2v1h-2zM14 4h4v1h-4zM20 4h1v1h-1zM23 4h2v1h-2zM26 4h1v1h-1zM28 4h3v1h-3zM32 4h1v1h-1zM0 5h1v1h-1zM6 5h1v1h-1zM8 5h1v1h-1zM12 5h2v1h-2zM18 5h2v1h-2zM21 5h1v1h-1zM24 5h1v1h-1zM26 5h1v1h-1zM32 5h1v1h-1zM0 6h7v1h-7zM8 6h1v1h-1zM10 6h1v1h-1zM12 6h1v1h-1zM14 6h1v1h-1zM16 6h1v1h-1zM18 6h1v1h-1zM20 6h1v1h-1zM22 6h1v1h-1zM24 6h1v1h-1zM26 6h7v1h-7zM8 7h1v1h-1zM11 7h2v1h-2zM16 7h1v1h-1zM18 7h5v1h-5zM24 7h1v1h-1zM0 8h1v1h-1zM2 8h5v1h-5zM11 8h1v1h-1zM13 8h2v1h-2zM17 8h1v1h-1zM19 8h2v1h-2zM22 8h3v1h-3zM26 8h5v1h-5zM2 9h2v1h-2zM7 9h1v1h-1zM10 9h2v1h-2zM13 9h1v1h-1zM16 9h2v1h-2zM19 9h2v1h-2zM23 9h1v1h-1zM26 9h2v1h-2zM29 9h4v1h-4zM0 10h1v1h-1zM4 10h1v1h-1zM6 10h2v1h-2zM9 10h1v1h-1zM11 10h7v1h-7zM20 10h2v1h-2zM26 10h1v1h-1zM28 10h1v1h-1zM30 10h2v1h-2zM0 11h3v1h-3zM8 11h1v1h-1zM10 11h4v1h-4zM16 11h3v1h-3zM21 11h1v1h-1zM25 11h2v1h-2zM28 11h4v1h-4zM0 12h4v1h-4zM6 12h2v1h-2zM10 12h1v1h-1zM12 12h1v1h-1zM14 12h1v1h-1zM16 12h1v1h-1zM19 12h2v1h-2zM22 12h4v1h-4zM27 12h3v1h-3zM32 12h1v1h-1zM1 13h1v1h-1zM9 13h4v1h-4zM15 13h1v1h-1zM18 13h1v1h-1zM21 13h3v1h-3zM26 13h1v1h-1zM29 13h4v1h-4zM1 14h1v1h-1zM5 14h2v1h-2zM8 14h1v1h-1zM13 14h1v1h-1zM15 14h2v1h-2zM20 14h1v1h-1zM25 14h4v1h-4zM30 14h2v1h-2zM3 15h3v1h-3zM9 15h4v1h-4zM14 15h2v1h-2zM21 15h1v1h-1zM23 15h5v1h-5zM30 15h1v1h-1zM2 16h3v1h-3zM6 16h1v1h-1zM9 16h1v1h-1zM13 16h1v1h-1zM15 16h1v1h-1zM17 16h1v1h-1zM22 16h1v1h-1zM24 16h2v1h-2zM27 16h2v1h-2zM32 16h1v1h-1zM3 17h1v1h-1zM5 17h1v1h-1zM9 17h1v1h-1zM12 17h3v1h-3zM18 17h4v1h-4zM23 17h2v1h-2zM26 17h2v1h-2zM29 17h2v1h-2zM32 17h1v1h-1zM0 18h1v1h-1zM2 18h1v1h-1zM5 18h2v1h-2zM9 18h1v1h-1zM11 18h1v1h-1zM13 18h4v1h-4zM18 18h1v1h-1zM20 18h3v1h-3zM24 18h1v1h-1zM27 18h2v1h-2zM30 18h2v1h-2zM0 19h1v1h-1zM2 19h2v1h-2zM5 19h1v1h-1zM7 19h1v1h-1zM10 19h1v1h-1zM14 19h1v1h-1zM16 19h1v1h-1zM19 19h3v1h-3zM23 19h2v1h-2zM26 19h5v1h-5zM2 20h3v1h-3zM6 20h5v1h-5zM13 20h2v1h-2zM18 20h1v1h-1zM22 20h4v1h-4zM28 20h2v1h-2zM31 20h1v1h-1zM0 21h2v1h-2zM3 21h1v1h-1zM8 21h2v1h-2zM11 21h6v1h-6zM20 21h2v1h-2zM23 21h1v1h-1zM26 21h1v1h-1zM29 21h1v1h-1zM32 21h1v1h-1zM0 22h1v1h-1zM4 22h1v1h-1zM6 22h1v1h-1zM8 22h1v1h-1zM10 22h4v1h-4zM17 22h3v1h-3zM21 22h2v1h-2zM24 22h1v1h-1zM28 22h4v1h-4zM0 23h1v1h-1zM2 23h2v1h-2zM8 23h2v1h-2zM12 23h1v1h-1zM16 23h1v1h-1zM18 23h6v1h-6zM25 23h2v1h-2zM28 23h4v1h-4zM0 24h1v1h-1zM2 24h1v1h-1zM5 24h2v1h-2zM9 24h1v1h-1zM11 24h1v1h-1zM13 24h2v1h-2zM17 24h3v1h-3zM22 24h8v1h-8zM8 25h1v1h-1zM10 25h1v1h-1zM12 25h1v1h-1zM16 25h5v1h-5zM22 25h3v1h-3zM28 25h1v1h-1zM30 25h1v1h-1zM32 25h1v1h-1zM0 26h7v1h-7zM9 26h1v1h-1zM11 26h2v1h-2zM15 26h3v1h-3zM21 26h4v1h-4zM26 26h1v1h-1zM28 26h1v1h-1zM30 26h2v1h-2zM0 27h1v1h-1zM6 27h1v1h-1zM8 27h1v1h-1zM10 27h1v1h-1zM14 27h2v1h-2zM17 27h8v1h-8zM28 27h4v1h-4zM0 28h1v1h-1zM2 28h3v1h-3zM6 28h1v1h-1zM8 28h2v1h-2zM11 28h1v1h-1zM14 28h1v1h-1zM16 28h1v1h-1zM19 28h1v1h-1zM22 28h1v1h-1zM24 28h6v1h-6zM31 28h1v1h-1zM0 29h1v1h-1zM2 29h3v1h-3zM6 29h1v1h-1zM8 29h6v1h-6zM15 29h1v1h-1zM17 29h2v1h-2zM21 29h1v1h-1zM23 29h1v1h-1zM25 29h1v1h-1zM28 29h5v1h-5zM0 30h1v1h-1zM2 30h3v1h-3zM6 30h1v1h-1zM8 30h1v1h-1zM12 30h6v1h-6zM23 30h5v1h-5zM29 30h1v1h-1zM0 31h1v1h-1zM6 31h1v1h-1zM9 31h1v1h-1zM13 31h3v1h-3zM18 31h1v1h-1zM20 31h2v1h-2zM25 31h1v1h-1zM28 31h3v1h-3zM0 32h7v1h-7zM8 32h1v1h-1zM11 32h1v1h-1zM13 32h1v1h-1zM15 32h1v1h-1zM17 32h1v1h-1zM19 32h1v1h-1zM23 32h3v1h-3zM27 32h1v1h-1zM31 32h1v1h-1z"/></svg><div><strong>扫码在手机上体验</strong><p>浏览器打开，无需安装</p><p>全部使用模拟数据</p></div></div><footer>'+links+'</footer>';
 function renderShell(t){
  $('tabs').innerHTML=['工作台','访前准备','现场走访','核查补访','报告'].map((s,i)=>'<button data-page="'+i+'" '+(page===i?'aria-current="page"':'')+'>'+icon(icons[i])+s+'</button>').join('');
@@ -138,14 +141,14 @@ function renderShell(t){
 const steps=['调查工作台','访前准备','现场走访','核查与补访','报告复核'],icons=['grid','folder','mic','check','file'];
 const profiles=[
  ['星野包装','包装制造','北岸园区','订单生产','包装纸箱','成型机',12,10,480,420,'纸价变化会影响毛利，订单集中时要关注回款。','原纸价格调整后，订单如何定价？','按订单锁价，分批交货后结算。','原纸采购单和销售合同','厂房搬迁，实际控制人未变','一家关联采购企业'],
- ['青屿工坊','家具制造','西湾片区','按需定制','定制木柜','加工机',null,8,360,330,'定制订单分期收款，验收进度会影响回款。','验收和尾款如何约定？','安装验收后收尾款。','安装验收单和销售合同','注册地址调整，实际控制人未变','未见关联企业'],
- ['云帆烘焙','食品加工','东林片区','门店配送','烘焙食品','烤箱',6,6,300,280,'节日订单波动明显，关注库存周转和资质有效期。','如何处理短保产品的退货？','按日生产，当天登记退货。','配送单和退货记录','近两年无变更记录','一家关联门店'],
+ ['云川通信','通信零售','云栖商圈','零售与代理','手机销售与代理服务',null,168,34,null,null,'收款可能包含佣金和代收款，先拆分业务再核对库存。','零售款与代理佣金是否合并收取？',null,'进销存和代理结算单','调整零售展厅布局','未见关联门店'],
+ ['松禾颐养中心','养老服务','松风片区','分级照护','住宿与照护服务',null,44,64,null,null,'入住人数会变动，需要按护理等级和实际服务天数核费。','月末在住人数能否代表整月服务量？',null,'分级服务记录和收费明细','新增日间活动空间','未见关联服务机构'],
  ['月港织造','纺织加工','南溪园区','来料加工','针织面料','织机',9,7,260,240,'订单季节性强，原料归属影响库存口径。','来料库存和自有库存怎样区分？','按来料方单独建立台账。','来料台账和加工合同','上年发生实际控制人变更','一家关联贸易企业']
 ].map(([name,industry,area,model,goods,machine,v,d,income,paid,risk,question,answer,proof,change,relation],id)=>({name,industry,area,model,goods,machine,v,d,income,paid,risk,question,answer,proof,change,relation,id}))
-const fresh=(id,route=0)=>({id,route,prep:0,answers:0,site:0,docs:0,first:false,v:profiles[id].v,d:profiles[id].d,round:1,checked:0,extra:0,pending:false,draft:false,review:0,done:false,archived:false,words:0,rev:0,history:[]})
-const initial=()=>[fresh(0),example(1),example(2)]
+const fresh=(id,route=0)=>({id,route,variant:0,prep:0,answers:0,site:0,docs:0,first:false,v:profiles[id].v,d:profiles[id].d,round:1,checked:0,extra:0,pending:false,draft:false,review:0,done:false,archived:false,words:0,rev:0,history:[]})
+const initial=()=>[fresh(0),fresh(1,1),fresh(2)]
 function example(id){return {...fresh(id,id%2),prep:2,answers:5,site:3,docs:7,first:true,history:['首次走访 · 已记录访谈、双人核验和三组材料']}}
-const key='survey-demo-v5',startCheck=params.get('step')==='verify';
+const key='survey-demo-industry-v1',startCheck=params.get('step')==='verify';
 let tasks=initial(),index=0,page=0,phase=0,filter=0,noticeTimer,stored=true
 try{
  const record=JSON.parse(sessionStorage.getItem(key))
@@ -157,6 +160,13 @@ try{
   tasks=record.map(t=>({...t,history:t.history.filter(v=>typeof v==='string').map(v=>v.replace(/[<>&"']/g,''))}))
  }
 }catch{stored=false}
+const direct=['packaging','retail','care'].indexOf(params.get('case'))
+if(!startCheck&&direct>=0){
+ index=tasks.findIndex(y=>y.id===direct&&!y.archived)
+ if(index<0)index=tasks.findIndex(y=>y.id===direct)
+ if(index<0){tasks.unshift(fresh(direct));index=0}
+ page=step(tasks[index])
+}
 if(startCheck){
  index=tasks.findIndex(t=>t.id===0&&!t.archived)
  if(index<0){tasks.unshift({...example(0),demo:true});index=0}
@@ -165,10 +175,96 @@ if(startCheck){
  page=3
 }
 const t=()=>tasks[index],p=()=>profiles[t().id]
+const amount=n=>n.toLocaleString('zh-CN')+' 元'
+const unit=(n,u)=>n===null?'未提供':n+' '+u
+function retail(x){
+ const mixed=x.variant===0,price=1950,units=168,closing=34,opening=48,received=154,commission=12000
+ const gross=units*price,statement=gross+(mixed?commission:0)
+ const net=x.d===null?null:opening+received-x.d
+ const invalid=net!==null&&net<0
+ const delta=net===null||x.v===null||invalid?null:x.v-net
+ const sales=x.v===null?null:x.v*price
+ const inventory=invalid?'期末库存超过可用库存，请核查是否漏记入库。':net===null?'缺少期末盘点，请补收盘点表。':`期初 ${opening} ＋ 入库 ${received} − 期末 ${x.d} ＝ ${net} 部。${delta===null?'缺少访谈销量。':delta===0?'与口述一致，仍需排除退货、调拨。':'与口述相差 '+Math.abs(delta)+' 部，请核对出入库明细。'}`
+ const money=sales===null?'待补充销量后测算销售额。':`口述销量 × 均价 ＝ ${amount(sales)}。${mixed?'合并收款':'零售收款'} ${amount(statement)}，${statement===sales?'金额吻合，仍需核对入账范围。':'差额 '+amount(Math.abs(statement-sales))+'，需查收款构成。'}`
+ const settlement=mixed?'同一收款账户包含代理佣金。':'零售款和代理佣金分开收取。'
+ const names=['进销存台账','销售及收款汇总','代理协议']
+ const basis=`销售明细显示净售 ${units} 部，期末实盘 ${closing} 部。当月无退货和调拨，${opening} ＋ ${received} − ${closing} ＝ ${units} 部。`
+ const payout=mixed?`合并入账 ${amount(statement)}，其中零售 ${amount(gross)}、佣金 ${amount(commission)}。佣金已包含，不能重复相加。`:`门店零售收款 ${amount(gross)}，另有独立入账的代理佣金 ${amount(commission)}。两笔收款对应不同结算单。`
+ const other=`代理结算单与协议期间相符，佣金为 ${amount(commission)}，本期无代收代付款。`
+ return {
+ label:'销量与收款',headline:'核对当月净销量、门店收款和代理佣金。',speaker:'门店负责人',
+ plan:['区分商品销售、代理服务和代收款','核查门店、实物库存与收银渠道','收集进销存、收款汇总和代理协议'],
+ choices:['合并收款','分别结算'],switchLabel:'佣金如何到账？',fields:['口述净销量','期末库存'],units:['部','部'],
+ q:[
+ ['收款渠道','手机零售和代理业务如何收款？',settlement,'先确定哪些款项进入同一账户'],
+ ['渠道追问',mixed?'合并入账如何拆分？有代理结算单吗？':'佣金另入哪个结算渠道？可以分开核对吗？',mixed?'每月有代理结算单，可以按业务拆分。':'代理方单独转账，门店收款只含零售款。',mixed?'合并收款需剔除重复计算':'分别结算要核对两条收款路径'],
+ ['销售价格','样本月净售均价是多少？是否含配件？','每部平均 1,950 元，不含配件。','按同一商品口径测算'],
+ ['库存流转','有退货、跨店调拨或赠品出库吗？','本月没有，月底做了盘点。','用库存变动交叉检查净销量'],
+ ['销量核实','扣除退货后，当月售出多少部手机？',x.v===null?'暂时记不清。':'当月净售 '+x.v+' 部。','核对台账与收款，不能只看入账总额']],
+ sites:[['主办人员 · 门店收银','查看零售收银台与代理服务窗口，核对收款用途。'],['同行人员 · 货架盘点','核查样机与可售库存分区，抽看出入库记录。']],
+ names,docs:[`期初 ${opening} 部，采购入库 ${received} 部，期末库存 ${unit(x.d,'部')}。`,`手机净售均价 1,950 元。${mixed?'合并入账':'门店零售收款'} ${amount(statement)}。`,'代理服务按月结算，协议未列本期实际结算额。'],
+ issues:[[invalid?'库存超出可用量':delta===null?'库存或销量缺失':delta?'净销量相差 '+Math.abs(delta)+' 部':'进销存与口述一致',inventory,'核对出入库',['V5','D1','V4']],
+ [mixed?'拆分合并收款':'核对独立收款',money,mixed?'查看收款拆分':'查看分渠道流水',['V3','V5','D2']],
+ ['代理佣金归属','协议未列明实付金额，需查本期结算单和代收款。','补收代理结算单',['V1','V2','D3']]],
+ ask:[invalid?'是否漏记了跨店入库？请重新核查月末盘点。':delta===null?'能补一份完整的进销存和销售明细吗？':delta?'差额来自退货还是调拨？请对照明细复点。':'能用月末盘点、退货和调拨记录确认净销量吗？',mixed?'合并入账中有多少是佣金？是否重复计入？':'请分别提供零售和代理收款凭证。','佣金属于哪个结算月？有没有代收款？'],
+ proof:[basis,payout,other],resolved:['净销量已核实','收款构成已核对','佣金已核对'],reasons:['销量与库存','零售收款构成','代理结算期间'],
+ risk:'门店零售与代理佣金需按渠道核对。月末库存占用资金，建议跟踪滞销机型和退货情况。',
+ comments:['按月核对盘点差额及退货记录。','跟踪代理结算周期和到账延迟。','复查渠道归类，防止重复计入佣金。'],
+ sections:[
+ ['经营模式与走访',`云川通信经营手机零售及代理服务。${settlement}共记录 ${x.round} 轮调查，现场核对了收银和库存分区。`,['B1','F1','V1','V2']],
+ ['首访与库存复点',`首访净销量 ${unit(x.v,'部')}，台账期末库存 ${unit(x.d,'部')}。${basis}${x.v!==units||x.d!==closing?'首访存在缺项或差异，采用补访明细和盘点数。':''}`,['V4','V5','D1','S1']],
+ ['零售收款',`按销售明细 ${units} 部 × 1,950 元测算零售额为 ${amount(gross)}。${payout}`,['V3','D2','S1','S2']],
+ ['代理服务',other+'两类样本月收款合计 '+amount(gross+commission)+'，仅用于核对收款构成。',['D3','S2','S3']]]
+ }
+}
+function elder(x){
+ const mid=x.variant===0,total=64,occupied=44,base=28,high=16,regular=2400,enhanced=3600,partial=mid?2:0
+ const full=base*regular+high*enhanced,fee=full-partial*enhanced/2,paid=fee-2400
+ const rate=(v,d)=>(v/d*100).toFixed(2).replace(/0+$/,'').replace(/\.$/,'')+'%'
+ const missing=x.v===null||x.d===null,bad=!missing&&(!x.d||x.v>x.d)
+ const status=missing?'床位或人数缺失':bad?'入住口径异常':'月末入住率 '+rate(x.v,x.d)
+ const info=missing?'缺少分子或分母，不计算入住率。':bad?'入住人数超过可用床位或床位为零，暂停计算，请重新清点。':`${x.v} 人 ÷ ${x.d} 张 ＝ ${rate(x.v,x.d)}。${x.v!==occupied?'与分级台账合计 44 人不一致，请核对。':'月末人数不代表整月服务人天。'}`
+ const timing=mid?'有两位加强照护住户在月中入住。':'所有住户当月均住满整月。'
+ const roster=`复点确认可用 ${total} 张，月末在住 ${occupied} 人，入住率 ${rate(occupied,total)}。基础照护 ${base} 人，加强照护 ${high} 人。`
+ const bill=mid?`基础 28 × 2,400 ＋ 加强 14 × 3,600 ＋ 半月 2 × 1,800 ＝ ${amount(fee)}。按 30 天样本月折算，较全月测算少 ${amount(full-fee)}。`:`基础 28 × 2,400 ＋ 加强 16 × 3,600 ＝ ${amount(fee)}。服务天数均为整月。`
+ const receipts=`应收 ${amount(fee)}，已收 ${amount(paid)}，未收 ${amount(fee-paid)}。差额为一笔待结算基础照护费，收款记录未含押金。`
+ return {
+ label:'入住与收费',headline:'按可用床位、护理等级和服务天数核查收费。',speaker:'机构负责人',
+ plan:['区分可用床位、月末人数和实际服务天数','现场核对服务分区、值班和资质展示','收集床位台账、分级价目和收费汇总'],
+ choices:['有月中入住','全部住满整月'],switchLabel:'本月入住情况',fields:['月末在住人数','可用床位'],units:['人','张'],
+ q:[
+ ['入住变动','本月有中途入住、退住或转级吗？',timing,'判断能否用整月标准测算'],
+ ['计费追问',mid?'中途入住的是哪一级？各服务了多少天？':'全月是否有请假减免或护理等级调整？',mid?'两位均为加强照护，分别服务了 15 天，按半月收费。':'没有减免或转级，均按整月收费。',mid?'按服务天数折算，避免高估':'核实整月计费前提'],
+ ['护理分级','不同照护等级如何定价？','基础照护每月 2,400 元，加强照护每月 3,600 元。','检查合同价与分级台账'],
+ ['收款项目','收款汇总是否包含押金？是否全部结清？','不包含押金，还有一笔未结清。','区分应收、实收和押金'],
+ ['在住规模','月末实际在住多少人？不含已离院人员。',x.v===null?'需要查月末名册。':'月末在住 '+x.v+' 人。','用同一时点的可用床位作分母']],
+ sites:[['主办人员 · 服务场所','查看服务分区与资质公示，核查开放区域。'],['同行人员 · 床位与排班','核对可用床位、照护分区和值班表，仅记录汇总信息。']],
+ names:['开放床位台账','分级名册与价目','收费汇总'],
+ docs:['月末可用床位'+unit(x.d,'张')+'，不含维修停用床位。','基础 28 人，每月 2,400 元。加强 16 人，每月 3,600 元。','样本月已收 '+amount(paid)+'，未列押金和待结算项目明细。'],
+ issues:[[status,info,'核对月末名册',['V5','D1','D2']],[mid?'月中入住需折算':'核实整月计费','按月末分级人数整月测算为 '+amount(full)+'。'+(mid?'两人只住半月，需查服务天数。':'需确认当月是否有减免。'),mid?'核查服务天数':'核查整月账单',['V1','V2','V3','D2']],['到账与应收','实收 '+amount(paid)+'。请对照服务账单，排除押金并核实未收款。','核对未结算费用',['V4','D3']]],
+ ask:[bad||missing?'请补充同一时点的可用床位和在住汇总。':x.v!==occupied?'口述人数与分级汇总不一致，能否按名册复点？':'月末台账中是否包含停用床位或离院人员？',mid?'请补充半月计费明细，能核对服务起止日吗？':'请核对整月服务记录，有无退费或转级？','未结清的款项是什么？有无押金混入？'],
+ proof:[roster,bill,receipts],resolved:['入住率已核对','收费已核算','未收款已核实'],reasons:['在住人数与可用床位','服务天数与分级收费','收费与到账'],
+ risk:'月末入住率只反映单个时点。关注空置床位、护理人力成本及未收费用，避免把押金计入服务费。',
+ comments:['按服务天数复查计费调整。','跟进未结算费用的后续到账。','结合排班查看护理人力成本变化。'],
+ sections:[
+ ['机构与走访',`松禾颐养中心提供分级照护。共记录 ${x.round} 轮调查，查看了服务分区、资质公示及排班。${timing}`,['B1','F1','V1']],
+ ['入住情况',`首访月末在住人数 ${unit(x.v,'人')}，可用床位 ${unit(x.d,'张')}。${x.v!==occupied||x.d!==total?'首访记录不完整或与复点不同，采用补访汇总。':''}${roster}`,['V5','D1','S1']],
+ ['分级服务费',bill,['V2','V3','D2','S2']],
+ ['费用到账',receipts,['V4','D3','S2','S3']]]
+ }
+}
+const spec=x=>x.id===1?retail(x):x.id===2?elder(x):null
+const heading=(x,a)=>spec(x)?.speaker||'实控人'
+const checklist=(a,x)=>spec(x)?.names||docNames
+function observations(a,x){
+ return spec(x)?.sites||[['主办人员 · 场所与生产','走访地点位于'+a.area+'，可见生产工位和在用设备。'],['同行人员 · 产品与实物','现场产品为'+a.goods+'，可见成品与包装。']]
+}
+const fieldName=(x,i)=>spec(x)?.fields[i]||['访谈数量','设备清单'][i]
+const display=(x,i)=>unit(i?x.d:x.v,spec(x)?.units[i]||'台')
 const fmt=v=>v===null?'未提供':v+' 台'
 const gap=x=>x.v===null||x.d===null?null:Math.abs(x.v-x.d)
-const step=x=>x.draft||x.done?4:x.first?3:x.prep<2?1:2
-const label=x=>x.archived?'已归档':x.done?'待归档':x.draft?'待复核':x.first?(x.checked===7?'待成稿':x.round>1?'补访中':gap(x)===null?'缺少信息':gap(x)?'数量冲突':'待核查'):x.prep===2?'走访中':'待准备'
+function step(x){return x.draft||x.done?4:x.first?3:x.prep<2?1:2}
+const label=x=>x.archived?'已归档':x.done?'待归档':x.draft?'待复核':x.first?(x.checked===7?'待成稿':x.round>1?'补访中':spec(x)?'待核查':gap(x)===null?'缺少信息':gap(x)?'数量冲突':'待核查'):x.prep===2?'走访中':'待准备'
 const badge=x=>tag(label(x),x.done?'green':x.first&&!x.draft&&x.checked!==7?'amber':'')
 const link=(a,text,i=0,c='link')=>act(a,text,c,'data-i="'+i+'"')
 const main=(a,text,i=0)=>link(a,text,i,'btn primary wide')
@@ -191,10 +287,10 @@ function home(){
  const prompts=['','先了解企业背景，再带着问题去现场。','记录访谈，双人查看现场并收集材料。','核对资料，围绕疑点安排补充调查。','核对证据与报告措辞，确认后移交归档。']
  return `<div class="intro bar"><div><h1>调查工作台</h1><p>${tasks.filter(x=>!x.archived).length} 项进行中 · ${tasks.filter(x=>x.archived).length} 项已归档</p></div>${act('new','＋ 新建调查','btn')}</div>
  <section class="hero">${scene()}<div class="inline meta"><b>${x.archived?'已归档':'当前任务'}</b>${a.industry}</div><h2>${a.name} · ${['','访前准备','现场走访','补充调查','调查报告'][step(x)]}</h2>
- <p>${x.archived?'已完成模拟移交，可回看调查报告。':prompts[step(x)]}</p>
+ <p>${x.archived?'已完成模拟移交，可回看调查报告。':spec(x)&&step(x)===1?spec(x).headline:prompts[step(x)]}</p>
  ${link('task',(x.archived?'查看报告':x.prep===0?'开始准备':'继续办理')+icon('right'),i,'btn')}${act('help','演示指南','btn soft')}</section>
  <section class="panel"><div class="bar tools"><h2>调查任务</h2><div class="inline filters">${['全部','进行中','已归档'].map((s,j)=>act('filter',s,'','data-i="'+j+'" aria-pressed="'+(j===filter)+'"')).join('')}</div></div>
- ${ids.map(j=>{const y=tasks[j],b=profiles[y.id];return `<button class="rows" data-act="task" data-i="${j}"><span class="item"><span class="tile ${['','purple','teal',''][b.id]}">${icon(['factory','cube','shop','factory'][b.id])}</span><span><strong>${b.name}${y.demo?' · 示例':''}</strong><small>${b.industry} · ${routes[y.route]}</small></span></span><span class="stage">${y.archived?'完成归档':steps[step(y)]}<span class="meter">${[1,2,3,4].map(a=>'<i class="'+(a<=step(y)?'lit':'')+'"></i>').join('')}</span></span><span class="state">${badge(y)}</span><span class="link">${y.archived?'查看报告':'进入任务'}${icon('next')}</span></button>`}).join('')||'<div class="empty">暂无此类任务</div>'}</section>`
+ ${ids.map(j=>{const y=tasks[j],b=profiles[y.id];return `<button class="rows" data-act="task" data-i="${j}"><span class="item"><span class="tile ${['','purple','teal',''][b.id]}">${icon(['factory','phone','care','factory'][b.id])}</span><span><strong>${b.name}${y.demo?' · 示例':''}</strong><small>${b.industry} · ${spec(y)?.label||'设备核验'}</small></span></span><span class="stage">${y.archived?'完成归档':steps[step(y)]}<span class="meter">${[1,2,3,4].map(a=>'<i class="'+(a<=step(y)?'lit':'')+'"></i>').join('')}</span></span><span class="state">${badge(y)}</span><span class="link">${y.archived?'查看报告':'进入任务'}${icon('next')}</span></button>`}).join('')||'<div class="empty">暂无此类任务</div>'}</section>`
 }
 function background(a){
  return [['登记信息',a.name+' · '+a.area+' · 存续'],['经营模式',a.model+'，主营'+a.goods],['关联关系',a.relation],['近两年变更',a.change],['行业观察',a.risk]]
@@ -205,10 +301,11 @@ function prepare(x,a){
  <div>${bg.slice(0,x.prep?5:2).map(z=>row(...z)).join('')}</div>
  ${!x.prep?main('lookup','查询关联关系与变更记录'):`<div class="box"><b>行业适用性 · 人工核对</b><p>查看经营范围和行业限制提示，按演示情境确认可继续调查。未接入真实准入规则。</p></div>${x.prep===1?main('plan','确认可继续，生成走访提纲'):tag('已人工核对','green')}`}</section>
  ${x.prep===2?`<section class="card stack">${title('ai','建议走访提纲')}<div class="quote">${a.question}</div>
- <ul class="bullets">${['询问实际控制人、上下游和经营收支','两人核验经营场地、产品与设备','收集报表、流水、设备清单及'+a.proof].map(s=>'<li>'+icon('ok')+s+'</li>').join('')}</ul>
+ <ul class="bullets">${(spec(x)?.plan||['询问实际控制人、上下游和经营收支','两人核验经营场地、产品与设备','收集报表、流水、设备清单及'+a.proof]).map(s=>'<li>'+icon('ok')+s+'</li>').join('')}</ul>
  ${link('guide','为什么要问这些问题？')}${go(2,(x.first?'回看首访记录':'开始首次走访')+icon('right'),'btn primary wide')}</section>`:''}`
 }
 function questions(a,x){
+ if(spec(x))return spec(x).q
  return [
  ['企业与经营','您经营多久了？主要在哪儿生产、向谁采购、卖给谁？','我负责经营已有 6 年，生产地点在'+a.area+'。向本地供应商采购，主要销售给区域经销商。'+(a.id===3?'去年接手这家企业。':'')+'目前按'+a.model+'模式经营。'],
  ['行业追问',a.question,a.answer],
@@ -219,24 +316,26 @@ function questions(a,x){
 }
 const docNames=['设备清单','财务报表与回款流水','合同、发票及资质']
 function documents(a,x){
+ if(spec(x))return spec(x).docs
  return [x.d===null?'未填写在用数量。':'本期在用'+a.machine+'共 '+x.d+' 台。','近一年主营收入 '+a.income+' 万元，已匹配销售回款 '+a.paid+' 万元。利润 '+Math.round(a.income*.1)+' 万元。','已收合同、发票和资质样张。尚需补充'+a.proof+'的对应记录。']
 }
 function visit(x,a){
- const q=questions(a,x),j=Math.min(4,x.answers)
+ const industry=spec(x),q=questions(a,x),j=Math.min(4,x.answers)
  const rail=['访谈 '+x.answers+'/5','现场 '+count(x.site)+'/2','资料 '+count(x.docs)+'/3']
  let panel=''
  if(phase===0){
- panel=`<section class="card stack"><div class="bar">${title('mic','实控人访谈')}<small>首访 · 模拟问答</small></div>
+ panel=`<section class="card stack"><div class="bar">${title('mic',heading(x,a)+'访谈')}<small>首访 · 模拟问答</small></div>
  ${x.answers?'<details><summary>回看 '+x.answers+' 条访谈记录</summary>'+q.slice(0,x.answers).map((v,i)=>'<div class="logline">'+source('V'+(i+1),v[0])+'</div>').join('')+'</details>':''}
- ${x.answers<5?`${x.answers?'<div class="bubble"><small>实控人 · 上一条口述</small><p>'+q[x.answers-1][2]+'</p></div>':''}<div class="box stack tight"><small>${j+1} / 5　${q[j][0]}</small><div class="bubble mine">${q[j][1]}</div><div class="inline muted">${icon('ai')}${['结合登记信息核对实际经营场所','根据经营模式追问合同履约','注意收入和回款所属期间','将口述与书面证据分开记录','明确本期在用口径'][j]}</div></div>
+ ${x.answers<5?`${x.answers?'<div class="bubble"><small>受访人 · 上一条口述</small><p>'+q[x.answers-1][2]+'</p></div>':''}<div class="box stack tight"><small>${j+1} / 5　${q[j][0]}</small><div class="bubble mine">${q[j][1]}</div><div class="inline muted">${icon('ai')}${q[j][3]||['结合登记信息核对实际经营场所','根据经营模式追问合同履约','注意收入和回款所属期间','将口述与书面证据分开记录','明确本期在用口径'][j]}</div></div>
+ ${industry&&j===0?`<div class="answer"><b>选择模拟回答</b><div class="segments">${industry.choices.map((c,i)=>link('variant',c,i,x.variant===i?'active':'')).join('')}</div><p>${q[0][2]}</p></div>`:''}
  ${main('voice',icon('mic')+'模拟转写回答')}${link('guide','查看行业调查提示')}`:
- `<div class="quote">${q[4][2]}</div>${hint('访谈已记录','对照现场和材料再确认口述内容。','green')}${link('edit','修改设备口述数量',0)}${link('phase','前往双人核验'+icon('right'),1,'btn primary')}`}</section>`
+ `<div class="quote">${q[4][2]}</div>${hint('访谈已记录','对照现场和材料再确认口述内容。','green')}${link('edit','修改'+fieldName(x,0),0)}${link('phase','前往双人核验'+icon('right'),1,'btn primary')}`}</section>`
  }else if(phase===1){
- panel=`<section class="card stack">${title('check','双人现场核验')}<p class="muted">分别记录经营场所和产品的现场观察。两名核验人员的操作均为模拟。</p>${['主办人员 · 场所与生产','同行人员 · 产品与实物'].map((s,i)=>`<div class="box stack tight"><b>${s}</b><p>${i?'现场产品为'+a.goods+'，可见成品与包装。':'走访地点位于'+a.area+'，可见生产工位和在用设备。'}</p>${x.site&(1<<i)?tag('已记录','green'):link('site',icon('camera')+'模拟记录现场',i,'btn')}</div>`).join('')}${link('phase','前往采集资料'+icon('right'),2,'btn primary')}</section>`
+ panel=`<section class="card stack">${title('check','双人现场核验')}<p class="muted">分别记录现场观察结果。两名核验人员的操作均为模拟。</p>${observations(a,x).map(([s,text],i)=>`<div class="box stack tight"><b>${s}</b><p>${text}</p>${x.site&(1<<i)?tag('已记录','green'):link('site',icon('camera')+'模拟记录现场',i,'btn')}</div>`).join('')}${link('phase','前往采集资料'+icon('right'),2,'btn primary')}</section>`
  }else{
  panel=`<section class="card stack">${title('folder','采集证明材料')}<small>仅使用虚构样张，无需相机或相册权限。</small>
- ${docNames.map((s,i)=>`<div class="bar file"><div class="inline">${checkIcon(x.docs&(1<<i))}<b>${s}</b></div>${x.docs&(1<<i)?source('D'+(i+1),'查看'):link('scan','模拟拍照',i)}</div>`).join('')}
- ${x.docs&1?link('edit','修改清单中的设备数量',1):''}</section>`
+ ${checklist(a,x).map((s,i)=>`<div class="bar file"><div class="inline">${checkIcon(x.docs&(1<<i))}<b>${s}</b></div>${x.docs&(1<<i)?source('D'+(i+1),'查看'):link('scan','模拟拍照',i)}</div>`).join('')}
+ ${x.docs&1?link('edit','修改'+fieldName(x,1),1):''}</section>`
  }
  const ready=x.answers===5&&x.site===3&&x.docs===7
  return `<div class="segments">${rail.map((s,i)=>link('phase',s,i,phase===i?'active':'')).join('')}</div>${panel}
@@ -244,14 +343,15 @@ function visit(x,a){
 }
 const ids={V1:'V-01',V2:'V-02',V3:'V-04',V4:'V-05',V5:'V-03',D1:'D-03',D2:'D-01',D3:'D-02',B1:'B-01',F1:'F-01',S1:'S-01',S2:'S-02',S3:'S-03'}
 function proofs(x,a){
- const q=questions(a,x),d=documents(a,x)
- return {B1:background(a).map(z=>z.join(' · ')).join('。'),F1:a.area+'可见生产工位及在用设备，产品为'+a.goods+'。主办及同行均已记录。',
+ const q=questions(a,x),d=documents(a,x),industry=spec(x)
+ return {B1:background(a).map(z=>z.join(' · ')).join('。'),F1:industry?industry.sites.map(s=>s[1]).join(''):a.area+'可见生产工位及在用设备，产品为'+a.goods+'。主办及同行均已记录。',
  ...Object.fromEntries(q.map((v,i)=>['V'+(i+1),v[1]+v[2]])),D1:d[0],D2:d[1],D3:d[2],
- S1:'本期车间现场复点，两组在用'+a.machine+'分别为 '+(a.d-2)+' 台、2 台，共 '+a.d+' 台。'+(x.v!==null&&x.v>a.d&&x.v===a.v?'受访人补充说明，口述数量含备用设备。':'按现场复点记录核实。'),
- S2:'回款对照表列明，已收 '+a.paid+' 万元，另有应收 '+(a.income-a.paid)+' 万元尚未到账。已核对同一期间的销售明细。',
- S3:a.proof+'已补齐，对应批次与合同、发票样张一致。'+(a.id===3?'变更后的负责人已补充交接记录。':'')}
+ S1:industry?.proof[0]||'本期车间现场复点，两组在用'+a.machine+'分别为 '+(a.d-2)+' 台、2 台，共 '+a.d+' 台。'+(x.v!==null&&x.v>a.d&&x.v===a.v?'受访人补充说明，口述数量含备用设备。':'按现场复点记录核实。'),
+ S2:industry?.proof[1]||'回款对照表列明，已收 '+a.paid+' 万元，另有应收 '+(a.income-a.paid)+' 万元尚未到账。已核对同一期间的销售明细。',
+ S3:industry?.proof[2]||a.proof+'已补齐，对应批次与合同、发票样张一致。'+(a.id===3?'变更后的负责人已补充交接记录。':'')}
 }
 function issues(x,a){
+ if(spec(x))return spec(x).issues
  const n=gap(x)
  return [[n===null?'在用数量缺失':n?'设备数量相差 '+n+' 台':'设备数量一致',
  '访谈 '+fmt(x.v)+'，清单 '+fmt(x.d)+'。'+(n===null?'补查缺失来源。':n?'核对备用设备是否计入。':'仍需核对统计范围。'),
@@ -262,24 +362,26 @@ function issues(x,a){
 function issue(x,a,i){
  const [name,desc,cta,codes]=issues(x,a)[i],bit=1<<i,ok=x.checked&bit,extra=x.extra&bit
  const evidence=extra?'S'+(i+1):''
- const details=i===0?`<div class="compare">${['访谈记录','设备清单'].map((s,j)=>`<div><small>${s}</small><strong>${fmt(j?x.d:x.v)}</strong>${source(codes[j],ids[codes[j]])}</div>`).join('')}</div>`:'<div class="inline wrap">'+codes.map(k=>source(k,ids[k])).join('')+'</div>'
- return `<section class="card stack tight"><div class="bar"><h3>${ok?['设备已核实','回款已核对','凭证已补齐'][i]:name}</h3>${tag(ok?'已确认':extra?'待确认':i===2?'缺材料':i===0&&gap(x)===0?'待核对':'待核实',ok?'green':extra?'':'amber')}</div>
+ const details=i===0?`<div class="compare">${(spec(x)?.fields||['访谈记录','设备清单']).map((s,j)=>`<div><small>${s}</small><strong>${display(x,j)}</strong>${source(codes[j],ids[codes[j]])}</div>`).join('')}</div>`:'<div class="inline wrap">'+codes.map(k=>source(k,ids[k])).join('')+'</div>'
+ return `<section class="card stack tight"><div class="bar"><h3>${ok?spec(x)?.resolved[i]||['设备已核实','回款已核对','凭证已补齐'][i]:name}</h3>${tag(ok?'已确认':extra?'待确认':i===2?'缺材料':i===0&&!spec(x)&&gap(x)===0?'待核对':'待核实',ok?'green':extra?'':'amber')}</div>
  ${i===0?details:''}<p class="muted">${ok?proofs(x,a)[evidence]:desc}</p>${i?details:''}
- ${i===0?'<div class="bar">'+link('edit','修改访谈',0)+link('edit','修改清单',1)+'</div>':''}
+ ${i===0?'<div class="bar">'+link('edit','修改'+fieldName(x,0),0)+link('edit','修改'+fieldName(x,1),1)+'</div>':''}
  ${extra?source(evidence,'查看补访依据 '+ids[evidence]):''}
  ${ok?'':x.round>1?link('investigate',extra?'核对补充记录':cta,i,'btn'):''}</section>`
 }
 function verify(x,a){
  const all=x.checked===7
- const lead=all?hint('3 项疑点均已核实','请阅读经营提示，核对事实与来源后再起草报告。','green'):hint(x.round===1?'首访检查 · 3 项待跟进':'第 '+x.round+' 次调查 · '+(3-count(x.checked))+' 项待处理',x.round===1?'首访记录已保存。安排补访，核查设备、回款和交易凭证。':'逐项查看补充材料并确认。可以返回工作台，下次继续办理。')
+ const lead=all?hint('3 项疑点均已核实','请阅读经营提示，核对事实与来源后再起草报告。','green'):hint(x.round===1?'首访检查 · 3 项待跟进':'第 '+x.round+' 次调查 · '+(3-count(x.checked))+' 项待处理',x.round===1?spec(x)?.headline||'首访记录已保存。安排补访，核查设备、回款和交易凭证。':'逐项查看补充材料并确认。可以返回工作台，下次继续办理。')
  return `${lead}${all?`<div class="card stack">${title('ai','经营情况提示')}<p>${risk(x,a)}</p><small>来自模拟材料的观察，不作评级或授信判断。</small>${x.draft?go(4,'查看报告'+icon('right'),'btn primary'):main('generate','生成调查报告草稿'+icon('right'))}</div>`:`<div class="stack tight">${x.round===1?main('follow','开始第二次调查'+icon('right')):''}${link('pending',x.pending?'查看待核实草稿':'标记待核实并查看草稿',0,'btn wide')}</div>`}
  ${[0,1,2].map(i=>issue(x,a,i)).join('')}
  ${all?'':x.round===1?main('follow','开始第二次调查'):link('follow','保存本轮，安排下次补访',0,'btn')}
  ${go(2,'回看首访记录','link')}`
 }
-function risk(x,a){return a.risk+'本期尚有 '+(a.income-a.paid)+' 万元应收款，建议跟进到期回款及对应单据。'}
+function risk(x,a){return spec(x)?.risk||a.risk+'本期尚有 '+(a.income-a.paid)+' 万元应收款，建议跟进到期回款及对应单据。'}
 const comments=['下次核对同一期间的应收明细和到账记录。','后续跟进主要客户的付款进度及账期变化。','持续核对订单履约情况和库存周转记录。']
 function sections(x,a){
+ const industry=spec(x)
+ if(industry)return [...industry.sections,['经营提示与跟进',industry.risk+industry.comments[x.words],['B1','S2','S3']]]
  return [
  ['企业背景与调查过程',a.name+'位于'+a.area+'，主营'+a.goods+'，采用'+a.model+'模式。'+a.change+'，'+a.relation+'。共记录 '+x.round+' 轮调查，首访已完成双人现场核验。',['B1','F1']],
  ['经营与交易','受访人自述有 6 年经营经验，向本地供应商采购，主要销售给区域经销商。'+a.answer+'补访核对了'+a.proof+'。',['V1','V2','D3','S3']],
@@ -299,7 +401,7 @@ function report(x,a){
  return `${x.archived?hint('已模拟移交并归档','仅在当前浏览器标签页保留，未向外部提交。','green'):x.done?hint('复核完成','可以导出节选或执行模拟移交。','green'):hint('草稿待人工复核','通用示例模板 · 点来源编号查看依据。')}
  <article class="card stack report"><div><small>模拟调查报告　/　V${x.rev}</small><h2>${a.name} · 贷前调查</h2></div>
  ${sections(x,a).map(([s,d,k],i)=>`<section><h3>0${i+1}　${s}</h3><p>${d}</p><div class="inline wrap">${k.map(c=>source(c,ids[c])).join('')}</div></section>`).join('')}</article>
- ${!x.archived?`<section class="card stack">${title('edit','人工复核')}<label>调整跟进意见（模拟措辞）${pick('words',comments,x.words)}</label>
+ ${!x.archived?`<section class="card stack">${title('edit','人工复核')}<label>调整跟进意见（模拟措辞）${pick('words',spec(x)?.comments||comments,x.words)}</label>
  ${reviewList.map((s,i)=>`<label class="choice"><input type="checkbox" data-flag="${i}" ${x.review&(1<<i)?'checked':''} ${x.done?'disabled':''}><span>${s}</span></label>`).join('')}
  ${x.done?main('archive','模拟移交与归档'):act('approve','确认复核（'+count(x.review)+'/3）','btn primary wide',x.review===7?'':'disabled')}
  ${act('reject','退回补访','btn wide')}</section>`:''}
@@ -336,12 +438,12 @@ function exportReport(x,a){
 }
 function dispatch(b){
  if(b.hasAttribute('data-page')){navigate(+b.dataset.page);return}
- const {act:key,code}=b.dataset,i=Number(b.dataset.i||0),bit=1<<i,x=t(),a=p(),q=questions(a,x),docs=documents(a,x)
+ const {act:key,code}=b.dataset,i=Number(b.dataset.i||0),bit=1<<i,x=t(),a=p(),q=questions(a,x),docs=documents(a,x),industry=spec(x)
  const log=s=>x.history.push(s)
  const done=act('close','返回','btn')
  switch(key){
  case 'close':modal.close();break
- case 'help':pop('走访演示指南','<p>打开星野包装，先生成走访提纲。按提示完成访谈、双人核验和资料采集，再根据首访留下的问题补访。核实后生成报告，逐项复核并模拟移交。</p><p>想直接体验核查，可选择已有首访记录的任务。仅使用虚构样本，无相机、麦克风或外部模型调用。重置演示会清除本标签页的模拟进度。</p>',done);break
+ case 'help':pop('走访演示指南','<p>星野包装核对设备数量，云川通信核对销量与代理佣金，松禾颐养中心核对入住率和分级收费。</p><p>选择任务，生成提纲后开始首访。通信和养老场景可在第一问切换模拟回答，观察下一问和核查依据如何改变。补访后生成报告并人工复核。</p><p>全部为虚构练习。重置演示会清除本标签页进度。</p>',done);break
  case 'reset':pop('重置演示？','<p>本标签页的所有演示任务和模拟归档将恢复初始状态。</p>',main('restart','确认重置')+done);break
  case 'restart':tasks=initial();index=0;navigate(0);break
  case 'task':index=i;navigate(step(t()));break
@@ -356,28 +458,35 @@ function dispatch(b){
  case 'plan':x.prep=2;log('访前准备 · 已核对企业背景和行业适用性，生成走访提纲');tip('提纲已生成');$('scroll').scrollTop=$('scroll').scrollHeight;break
  case 'guide':pop(a.industry+' · 调查提示',hint('为什么要问？',a.risk)+'<b>'+a.question+'</b><p>可结合'+a.proof+'交叉核对。行业侧重点仅为虚构示例，正式指引待确认。</p>',done);break
  case 'phase':phase=i;render();break
- case 'voice':pop('模拟语音转写','<small>实控人访谈 · 未使用麦克风</small><div class="wave">'+[9,20,32,16,27,45,24,10,26,39,21,15,23,42,12,26,17,10,26,32,21,10].map(h=>'<i style="height:'+h+'px"></i>').join('')+'</div><div class="quote">'+q[x.answers][2]+'</div><p>将保存为口述记录，后续结合现场和资料核验。</p>',main('record',x.answers===4?'记录并结束访谈':'记录并继续追问'));break
+ case 'variant':
+  if(industry&&!x.answers&&i!==x.variant){
+   x.variant=i
+   if(x.docs){x.docs=0;note('模拟回答已切换，请重新采集对应材料')}
+   render(false)
+  }
+  break
+ case 'voice':pop('模拟语音转写','<small>'+heading(x,a)+'访谈 · 未使用麦克风</small><div class="wave">'+[9,20,32,16,27,45,24,10,26,39,21,15,23,42,12,26,17,10,26,32,21,10].map(h=>'<i style="height:'+h+'px"></i>').join('')+'</div><div class="quote">'+q[x.answers][2]+'</div><p>将保存为口述记录，后续结合现场和资料核验。</p>',main('record',x.answers===4?'记录并结束访谈':'记录并继续追问'));break
  case 'record':x.answers++;tip('已保存口述记录 '+x.answers+'/5',true);break
- case 'site':pop('现场观察 · '+(i?'同行人员':'主办人员'),'<div class="box"><b>'+a.area+'</b><p>'+(i?'现场见到'+a.goods+'和对应包装。':'可见生产工位与在用设备，场所与访谈描述一致。')+'</p></div><small>模拟双人记录，不采集照片或地理位置。</small>',main('onsite','确认观察记录',i));break
+ case 'site':pop('现场观察 · '+(i?'同行人员':'主办人员'),'<div class="box"><b>'+a.area+'</b><p>'+observations(a,x)[i][1]+'</p></div><small>模拟双人记录，不采集照片或地理位置。</small>',main('onsite','确认观察记录',i));break
  case 'onsite':x.site|=bit;tip('已记录 '+count(x.site)+'/2 位核验人员的观察');break
- case 'scan':pop('模拟拍照采集','<small>内置样张 · 不访问相册和摄像头</small><div class="capture"><div class="paper"><div class="bar"><b>'+a.name+'</b><small>'+ids['D'+(i+1)]+'</small></div><h3>'+docNames[i]+'</h3><p>'+docs[i]+'</p></div></div>',main('extract','查看模拟识别结果',i));break
- case 'extract':pop('核对提取内容',hint(docNames[i],docs[i])+'<small>请核对资料和字段后录入。</small>',main('import','确认录入',i));break
+ case 'scan':pop('模拟拍照采集','<small>内置样张 · 不访问相册和摄像头</small><div class="capture"><div class="paper"><div class="bar"><b>'+a.name+'</b><small>'+ids['D'+(i+1)]+'</small></div><h3>'+checklist(a,x)[i]+'</h3><p>'+docs[i]+'</p></div></div>',main('extract','查看模拟识别结果',i));break
+ case 'extract':pop('核对提取内容',hint(checklist(a,x)[i],docs[i])+'<small>请核对资料和字段后录入。</small>',main('import','确认录入',i));break
  case 'import':x.docs|=bit;tip('已收集 '+count(x.docs)+'/3 组材料');break
- case 'first':if(x.answers===5&&x.site===3&&x.docs===7){x.first=true;log('首次走访 · 实控人访谈、双人现场核验和三组材料已记录');navigate(3)}break
- case 'edit':pop(i?'修改设备清单':'修改访谈数量','<label>本期在用设备（台）<input id="count" type="number" min="0" max="9999" step="1" inputmode="numeric" value="'+((i?x.d:x.v)??'')+'" placeholder="留空表示未提供"></label><div id="error" class="error" role="alert"></div><small>限模拟整数 0–9999。修改会清空此前的设备核验、报告和复核结果。</small>',main('save','保存修改',i)+link('clear','设为缺失',i,'btn'));break
+ case 'first':if(x.answers===5&&x.site===3&&x.docs===7){x.first=true;log('首次走访 · '+heading(x,a)+'访谈、双人现场核验和三组材料已记录');navigate(3)}break
+ case 'edit':pop('修改'+fieldName(x,i),'<label>'+fieldName(x,i)+'（'+(industry?.units[i]||'台')+'）<input id="count" type="number" min="0" max="9999" step="1" inputmode="numeric" value="'+((i?x.d:x.v)??'')+'" placeholder="留空表示未提供"></label><div id="error" class="error" role="alert"></div><small>限模拟整数 0–9999。修改会清空相关核验结果、报告和复核结果。</small>',main('save','保存修改',i)+link('clear','设为缺失',i,'btn'));break
  case 'clear':case 'save':{
  const input=$('count'),value=key==='clear'?'':input.value
  if(key!=='clear'&&(input.validity.badInput||value!==''&&!/^\d{1,4}$/.test(value))){$('error').textContent='请输入 0–9999 的整数';break}
  const field=i?'d':'v',v=value===''?null:+value
  if(x[field]===v){modal.close();break}
- x[field]=v;x.checked&=6;x.extra&=6;clearDraft(x)
- log('更正'+(i?'清单':'访谈')+'为'+fmt(v)+'，设备项需重新核验')
+ x[field]=v;const keep=industry?0:6;x.checked&=keep;x.extra&=keep;clearDraft(x)
+ log('更正'+fieldName(x,i)+'为'+display(x,i)+'，需重新核验')
  tip('修改已保存，旧报告与复核状态已清空',true);break}
  case 'pending':x.pending=true;navigate(4);break
  case 'follow':x.round++;log('第 '+x.round+' 次调查 · 跟进'+issues(x,a).filter((_,j)=>!(x.checked&(1<<j))).map(z=>z[2]).join('、'));navigate(3);break
  case 'investigate':{
  const z=issues(x,a)[i]
- pop('第 '+x.round+' 次调查 · '+z[2],'<div class="bubble mine">'+['本期实际使用的设备有多少？请按同一口径复点。','收入和已匹配回款为何不同？能否补充应收明细？','能否补充'+a.proof+'？'][i]+'</div><small>模拟补充材料 · '+ids['S'+(i+1)]+'</small><div class="quote">'+proofs(x,a)['S'+(i+1)]+'</div><p>原始记录会保留。资料不足时可暂存，留待下轮确认。</p>',main('resolve',i?'已核对，确认记录':'确认复点值 '+a.d+' 台',i)+link('hold','暂存，稍后核实',i,'btn'));break}
+ pop('第 '+x.round+' 次调查 · '+z[2],'<div class="bubble mine">'+ (industry?.ask[i]||['本期实际使用的设备有多少？请按同一口径复点。','收入和已匹配回款为何不同？能否补充应收明细？','能否补充'+a.proof+'？'][i])+'</div><small>模拟补充材料 · '+ids['S'+(i+1)]+'</small><div class="quote">'+proofs(x,a)['S'+(i+1)]+'</div><p>原始记录会保留。资料不足时可暂存，留待下轮确认。</p>',main('resolve',industry||i?'已核对，确认记录':'确认复点值 '+a.d+' 台',i)+link('hold','暂存，稍后核实',i,'btn'));break}
  case 'hold':case 'resolve':{
  x.extra|=bit;const ok=key==='resolve'
  if(ok)x.checked|=bit
@@ -385,7 +494,7 @@ function dispatch(b){
  tip(ok?'已核实 '+count(x.checked)+'/3 项':'已暂存，可继续补访',x.checked===7);break}
  case 'generate':if(x.checked===7&&x.first&&x.round>1){
  x.rev++;x.draft=true;x.pending=false;log('生成通用报告草稿 V'+x.rev);navigate(4)}break
- case 'reject':pop('退回补访','<label>选择须补充核实的事项'+pick('reason',['设备统计口径','应收回款明细','交易凭证关联'])+'</label><p>保留其他已确认事项。该项需重新核查，当前报告将失效。</p>',main('return','退回并发起补访'));break
+ case 'reject':pop('退回补访','<label>选择须补充核实的事项'+pick('reason',industry?.reasons||['设备统计口径','应收回款明细','交易凭证关联'])+'</label><p>保留其他已确认事项。该项需重新核查，当前报告将失效。</p>',main('return','退回并发起补访'));break
  case 'return':{
  const n=+$('reason').value
  clearDraft(x);x.checked&=~(1<<n);x.extra&=~(1<<n);x.round++
