@@ -31,19 +31,19 @@
 <body class="case-page">
   <header class="top"><div class="top-inner shell"><a class="brand" href="/" aria-label="返回作品集首页"><span class="brand-mark">CW</span><span class="brand-label">陈文哲作品集</span></a><a class="back" href="/#work">← 返回作品集</a></div></header>
   <main>
-    <section class="hero shell"><div><div class="eyebrow">AI application case / knowledge Q&A</div><h1>暖心权益<br><em>智能问答</em></h1><p>面向新就业群体，把分散在权益手册中的政策主题组织为可检索的知识服务，让回答先找到依据，再解释办理信息。</p><div class="tags"><span class="tag">知识库建设</span><span class="tag">RAG 检索</span><span class="tag">来源溯源</span><span class="tag">小程序接入</span></div><a class="eval-jump" href="#retrieval-evaluation">查看 30 题评测 · 12/30 → 29/30</a></div><aside class="brief" aria-label="项目概览"><div class="label">case brief / 02</div><dl><div><dt>我的角色</dt><dd>知识库建设与问答评测</dd></div><div><dt>主要工作</dt><dd>知识库建设、来源引用与公开 Demo 检索评测</dd></div><div><dt>服务对象</dt><dd>外卖骑手等新就业形态劳动者</dd></div><div><dt>已完成</dt><dd>知识库建设并接入小程序问答流程</dd></div><div><dt>公开边界</dt><dd>演示对话重构；不展示用户数据</dd></div></dl></aside></section>
+    <section class="hero shell"><div><div class="eyebrow">AI application case / knowledge Q&A</div><h1>暖心权益<br><em>智能问答</em></h1><p>面向新就业群体，把分散在权益手册中的政策主题组织为可检索的知识服务，让回答先找到依据，再解释办理信息。</p><div class="tags"><span class="tag">知识库建设</span><span class="tag">RAG 检索</span><span class="tag">来源引用</span><span class="tag">小程序接入</span></div><a class="eval-jump" href="#retrieval-evaluation">查看检索评测 · 30 道回归题与 16 道新题</a></div><aside class="brief" aria-label="项目概览"><div class="label">case brief / 01</div><dl><div><dt>项目来源</dt><dd>企业导师项目 · 参与</dd></div><div><dt>我的角色</dt><dd>知识库建设与问答评测</dd></div><div><dt>主要工作</dt><dd>知识库建设、来源引用与公开 Demo 检索评测</dd></div><div><dt>服务对象</dt><dd>外卖骑手等新就业形态劳动者</dd></div><div><dt>已完成</dt><dd>知识库建设并接入小程序问答流程</dd></div><div><dt>公开边界</dt><dd>演示对话重构；不展示用户数据</dd></div></dl></aside></section>
     <div class="shell notice"><strong>案例说明：</strong>下方问答为作品集演示，不是真实用户对话或实时政策咨询。具体办理条件以主管部门最新公开信息为准。本页不转载原始手册页面，也不展示真实会话。</div>
     <section class="section shell" id="problem"><div class="section-head"><div><div class="label">01 / problem</div><h2>从“找到一页”到“读懂是否相关”</h2></div><p>权益信息按法律援助、职业伤害、养老医疗等主题分散在手册中。用户通常从自身处境提问，提法与材料标题未必一致；回答还需要保留可核对的依据，同时避免把冗长说明堆在正文。</p></div><div class="grid3"><div class="card"><div class="num">USER NEED</div><h3>按自己的话提问</h3><p>用户说的是“受伤了怎么办”，材料使用的是权益保障和办理条目名称。</p></div><div class="card"><div class="num">KNOWLEDGE GAP</div><h3>条件可能交叉</h3><p>对象范围、适用条件和办理途径常分布在不同段落，不能只凭一个关键词作答。</p></div><div class="card"><div class="num">TRUST</div><h3>回答要能追溯</h3><p>保留回答与材料的对应关系；用户界面按需展示依据，材料未覆盖时保留不确定性。</p></div></div></section>
     <section class="section shell" id="source"><div class="section-head"><div><div class="label">02 / knowledge source</div><h2>把手册整理成可检索的知识单元</h2></div><p>项目使用的权益保障手册覆盖 15 个主题。公开页只概括资料结构；实际知识库中的切分与索引工作由我负责。</p></div><div class="source-strip"><div class="card"><div class="num">CONTENT</div><strong>15</strong><p>政策与服务主题页面，涵盖职业伤害、法律援助、养老医疗和健康服务等方向。</p></div><div class="card"><div class="num">INDEX</div><strong>80</strong><p>按主题组织的检索片段。片段规模来自我的项目记录，不代表问答准确率。</p></div><div class="card"><div class="num">SCENARIOS</div><strong>13</strong><p>项目资料整理的示例问答，主要围绕诉求渠道、职业伤害、法律援助和社保服务等办事场景；不等于真实用户提问数。</p></div></div></section>
-    <section class="section shell" id="contribution"><div class="section-head"><div><div class="label">03 / my contribution</div><h2>我负责的实现链路</h2></div><p>从资料整理到回答链路，重点处理“检索依据”和“会话数据清理”两个可验证的问题。</p></div><div class="pipeline"><article><div class="num">01 / SOURCE</div><strong>资料拆解</strong><p>将手册内容按 15 个权益主题整理。</p></article><article><div class="num">02 / CHUNK</div><strong>片段索引</strong><p>切分 80 个检索片段，按主题组织。</p></article><article><div class="num">03 / RETRIEVE</div><strong>先检索</strong><p>让回答优先使用命中的材料。</p></article><article><div class="num">04 / ANSWER</div><strong>可回看来源</strong><p>保留答案与检索依据的关联。</p></article><article><div class="num">05 / DELETE</div><strong>数据清理</strong><p>打通会话删除与记忆清理链路。</p></article></div></section>
+    <section class="section shell" id="contribution"><div class="section-head"><div><div class="label">03 / my contribution</div><h2>从手册条目到可追溯的回答</h2></div><p>从资料整理到回答链路，重点处理“检索依据”和“会话数据清理”两个可验证的问题。</p></div><div class="pipeline"><article><div class="num">01 / SOURCE</div><strong>资料拆解</strong><p>将手册内容按 15 个权益主题整理。</p></article><article><div class="num">02 / CHUNK</div><strong>片段索引</strong><p>切分 80 个检索片段，按主题组织。</p></article><article><div class="num">03 / RETRIEVE</div><strong>先检索</strong><p>让回答优先使用命中的材料。</p></article><article><div class="num">04 / ANSWER</div><strong>可回看来源</strong><p>保留答案与检索依据的关联。</p></article><article><div class="num">05 / DELETE</div><strong>数据清理</strong><p>打通会话删除与记忆清理链路。</p></article></div></section>
     <section class="section shell" id="rules"><div class="section-head"><div><div class="label">04 / design decisions</div><h2>问答流程的两个关键判断</h2></div><p>公开版展示设计意图与处理方式；不声称每一种边界情况都已通过线上验证。</p></div><div class="rules"><div class="rule"><b>用户问题不等于文档标题</b><p>先识别用户所问的权益方向，再检索相关主题和片段。缺少必要条件时，先澄清问题，不直接判断用户是否符合办理条件。</p></div><div class="rule"><b>模型不能把检索片段当完整政策</b><p>检索依据保留在可核对的记录中，正文尽量简洁。知识库外问题的回复口径仍待确认；公开版建议先说明服务范围，再引导查看权威渠道。</p></div></div></section>
     <section class="section shell" id="feedback"><div class="section-head"><div><div class="label">05 / review feedback</div><h2>把反馈变成下一版检查项</h2></div><p>以下为项目问题清单的公开版归纳。它记录了反馈与设计建议，不代表对应优化已经完成上线。</p></div><div class="feedback-list"><div class="feedback-row"><strong>推荐问题偏泛</strong><span>从已整理的服务问答中选择本地办事类问题，按知识来源配置推荐入口。</span><small>配置情况待核对</small></div><div class="feedback-row"><strong>完整回答等待较长</strong><span>下一轮记录等待时间，并评估让用户更早看到处理状态或逐步结果。</span><small>待验证</small></div><div class="feedback-row"><strong>回答正文不够简洁</strong><span>清理原始 Markdown 符号；把冗长来源说明改为按需查看，同时保留内部溯源。</span><small>待验证</small></div><div class="feedback-row"><strong>知识库外问题</strong><span>服务范围提示与进一步转向何处仍需业务确认，避免无依据的肯定回答。</span><small>待确认</small></div></div></section>
-    <section class="section shell" id="demo"><div class="section-head"><div><div class="label">06 / conversation walkthrough</div><h2>模拟问答：先定位，再解释</h2></div><p>点击问题查看公开版应答结构。示例只展示路由、来源和澄清方式，不给出个人权益认定结论。</p></div><div class="demo"><nav class="demo-side" aria-label="模拟问题"><div><strong>权益问答演示</strong><small>虚构提问 · 非实时服务</small></div><button class="demo-tab" type="button" data-case="injury" aria-selected="true">送餐途中受伤了</button><button class="demo-tab" type="button" data-case="aid" aria-selected="false">想了解法律援助</button><button class="demo-tab" type="button" data-case="unclear" aria-selected="false">我能申请吗？</button></nav><div class="demo-main"><div class="demo-head"><span>暖心 Wiki / 问答流程</span><span>公开版重构</span></div><section class="demo-panel" id="injury"><h3>先识别权益主题</h3><p>把生活化问题对应到手册条目，并提醒用户补充影响适用范围的信息。</p><div class="bubble">“我是外卖骑手，送餐途中受伤了，应该先看什么？”</div><div class="answer"><b>检索后回答 · 格式示意</b><p>找到与“新就业形态人员职业伤害保障试点”相关的手册条目。可先核对服务对象、适用情形和办理流程；如果需要判断个人情况，还需确认事故发生时的工作状态等信息。</p><details class="cite"><summary>查看依据</summary>权益保障手册 / 职业伤害保障主题。具体条件以最新公开信息为准。</details></div></section><section class="demo-panel" id="aid" hidden><h3>把办理问题连回来源</h3><p>回答结构区分“是否适用”和“到哪里查看办理方式”。</p><div class="bubble">“我想申请法律援助，在哪里看条件？”</div><div class="answer"><b>检索后回答 · 格式示意</b><p>手册设有法律援助服务指南，包含服务对象、申请条件和办理途径。可先阅读对应条目，再按个人情况核对最新申请要求；本演示不直接判定资格。</p><details class="cite"><summary>查看依据</summary>权益保障手册 / 法律援助服务指南主题。</details></div></section><section class="demo-panel" id="unclear" hidden><h3>条件不明时先澄清</h3><p>原问题缺少权益类型，不能仅凭“申请”生成具体政策答复。</p><div class="bubble">“我能申请吗？”</div><div class="answer"><b>澄清提问 · 格式示意</b><p>你想了解哪类权益？例如职业伤害保障、法律援助、养老医疗或其他服务。请说明你遇到的情况，我再帮你定位相关资料。</p><div class="cite">当前状态：未检索到足以判断具体资格的材料；不输出办理结论。</div></div></section></div></div></section>
-    <section class="section shell" id="validation"><div class="section-head"><div><div class="label">07 / delivery & verification</div><h2>交付到哪里，下一步验证什么</h2></div><p>知识库已完成并接入小程序问答流程。当前材料没有可公开核验的答复准确率或用户转化指标，因此这里展示验收口径，不填效果数字。</p></div><div class="validation"><div class="card"><div class="num">已完成的交付</div><h3>知识库与问答链路</h3><ul><li>15 个主题页面、80 个检索片段</li><li>回答优先基于检索材料生成</li><li>会话删除与记忆清理链路</li><li>接入小程序问答流程</li></ul></div><div class="card"><div class="num">后续验收口径</div><h3>逐条检查答案</h3><ul><li>推荐问题是否贴近本地服务指南</li><li>主题与回答是否能回指正确来源</li><li>等待时间与正文格式是否达到体验要求</li><li>材料不足时是否先澄清或保留未知</li><li>删除会话后，相关记忆是否清理</li></ul></div></div></section>
+    <section class="section shell" id="demo"><div class="section-head"><div><div class="label">06 / conversation walkthrough</div><h2>模拟问答：先定位，再解释</h2></div><p>点击问题查看公开版应答结构。示例只展示路由、来源和澄清方式，不给出个人权益认定结论。</p></div><div class="demo"><nav class="demo-side" aria-label="模拟问题"><div><strong>权益问答演示</strong><small>虚构提问 · 非实时服务</small></div><button class="demo-tab" type="button" data-case="injury" aria-selected="true">送餐途中受伤了</button><button class="demo-tab" type="button" data-case="aid" aria-selected="false">想了解法律援助</button><button class="demo-tab" type="button" data-case="unclear" aria-selected="false">我能申请吗？</button></nav><div class="demo-main"><div class="demo-head"><span>暖心权益智能问答 / 问答流程</span><span>公开版重构</span></div><section class="demo-panel" id="injury"><h3>先识别权益主题</h3><p>把生活化问题对应到手册条目，并提醒用户补充影响适用范围的信息。</p><div class="bubble">“我是外卖骑手，送餐途中受伤了，应该先看什么？”</div><div class="answer"><b>检索后回答 · 格式示意</b><p>找到与“新就业形态人员职业伤害保障试点”相关的手册条目。可先核对服务对象、适用情形和办理流程；如果需要判断个人情况，还需确认事故发生时的工作状态等信息。</p><details class="cite"><summary>查看依据</summary>权益保障手册 / 职业伤害保障主题。具体条件以最新公开信息为准。</details></div></section><section class="demo-panel" id="aid" hidden><h3>把办理问题连回来源</h3><p>回答结构区分“是否适用”和“到哪里查看办理方式”。</p><div class="bubble">“我想申请法律援助，在哪里看条件？”</div><div class="answer"><b>检索后回答 · 格式示意</b><p>手册设有法律援助服务指南，包含服务对象、申请条件和办理途径。可先阅读对应条目，再按个人情况核对最新申请要求；本演示不直接判定资格。</p><details class="cite"><summary>查看依据</summary>权益保障手册 / 法律援助服务指南主题。</details></div></section><section class="demo-panel" id="unclear" hidden><h3>条件不明时先澄清</h3><p>原问题缺少权益类型，不能仅凭“申请”生成具体政策答复。</p><div class="bubble">“我能申请吗？”</div><div class="answer"><b>澄清提问 · 格式示意</b><p>你想了解哪类权益？例如职业伤害保障、法律援助、养老医疗或其他服务。请说明你遇到的情况，我再帮你定位相关资料。</p><div class="cite">当前状态：未检索到足以判断具体资格的材料；不输出办理结论。</div></div></section></div></div></section>
+    <section class="section shell" id="validation"><div class="section-head"><div><div class="label">07 / delivery & verification</div><h2>交付到哪里，下一步验证什么</h2></div><p>知识库已完成并接入小程序问答流程。实际项目的验收要检查来源、响应速度和用户能否看懂。下方两组数据来自单独搭建的公开 Demo，线上问答效果仍需单独验证。</p></div><div class="validation"><div class="card"><div class="num">已完成的交付</div><h3>知识库与问答链路</h3><ul><li>15 个主题页面、80 个检索片段</li><li>回答优先基于检索材料生成</li><li>会话删除与记忆清理链路</li><li>接入小程序问答流程</li></ul></div><div class="card"><div class="num">后续验收口径</div><h3>逐条检查答案</h3><ul><li>推荐问题是否贴近本地服务指南</li><li>主题与回答是否能回指正确来源</li><li>等待时间与正文格式是否达到体验要求</li><li>材料不足时是否先澄清或保留未知</li><li>删除会话后，相关记忆是否清理</li></ul></div></div></section>
     <section class="section shell" id="retrieval-evaluation" aria-labelledby="evaluation-title">
       <div class="section-head">
-        <div><h2 id="evaluation-title">Go Demo 的检索评测</h2></div>
-        <p>用同一组 30 道自编题和 3 段模拟资料，对比改动前后的 Go 问答接口。两次均关闭生成模型，直接核对答复状态和引用来源。</p>
+        <div><h2 id="evaluation-title">30 道回归题，哪些改动有效？</h2></div>
+        <p>用同一组 30 道自编题和 3 段模拟资料，对比改动前后的 Go 问答接口。两版均关闭生成模型，直接核对答复状态和引用来源。</p>
       </div>
       <div class="eval-table-wrap">
         <table class="eval-table">
@@ -59,7 +59,7 @@
           </tbody>
         </table>
       </div>
-      <p class="eval-note">本页展示公开 Demo 的离线回归结果。同一题集用于定位问题和复测，结果仅适用于这组自编题与模拟资料。错误引用包括引用了预期之外的来源，也包括应该无引文却返回了引文。</p>
+      <p class="eval-note">本页展示公开 Demo 的离线回归结果。同一题集用于定位问题和复测。另用 <a href="#extra-evaluation">16 道新题</a>检查新问法，两组分开计分。错误引用包括引用了预期之外的来源，也包括应该无引文却返回了引文。</p>
       <div class="validation eval-examples">
         <article class="card eval-example">
           <h3>P01 · 口语改写漏检</h3>
@@ -75,7 +75,7 @@
           <h3>U04 · 命中主题后引用了无法回答的资料</h3>
           <q>医保住院的报销比例到底是多少？</q>
           <p>改动前 引用 NX-03 → 改动后 资料未覆盖</p>
-          <p>先识别资料外的具体诉求。演示片段只给出查询方向。新版先识别「报销比例」超出材料范围，再决定是否检索。</p>
+          <p>演示片段只给出查询方向。新版识别出「报销比例」超出资料范围，停止引用。</p>
         </article><article class="card eval-example">
           <h3>P09 · 仍然漏检的口语表达</h3>
           <q>骑手在单子送完后，被路边电瓶车蹭了一下，腿上青了一块，该先看什么资料？</q>
@@ -123,6 +123,43 @@
           </table>
         </div>
       </details>
+    </section>
+    <section class="section shell" id="extra-evaluation" aria-labelledby="extra-title">
+      <div class="section-head"><div><h2 id="extra-title">16 道新题的结果</h2></div>
+      <p>另拟 16 道新题，先定预期，再用原有两版接口测试。沿用 3 段模拟资料，关闭生成模型。出题时已了解检索规则，新题未参与调参，结果用于发现遗漏。</p></div>
+      <div class="eval-table-wrap"><table class="eval-table">
+      <caption>按答复状态和来源共同计分。新题与原 30 题分开统计。</caption>
+      <thead><tr><th scope="col">题型</th><th scope="col">旧版</th><th scope="col">新版</th></tr></thead>
+      <tbody><tr><th scope="row">直接提问</th><td>4/4</td><td>4/4</td></tr>
+      <tr><th scope="row">口语改写</th><td>0/4</td><td>2/4</td></tr>
+      <tr><th scope="row">需要追问</th><td>2/4</td><td>2/4</td></tr>
+      <tr><th scope="row">资料未覆盖</th><td>1/4</td><td>2/4</td></tr>
+      <tr class="eval-total"><th scope="row">合计</th><td>7/16</td><td>10/16</td></tr></tbody></table></div>
+      <p class="eval-note">新版仍有 6 题未通过。错误引用从 3 题降至 2 题，另有 2 题漏检、2 题应追问却直接提示资料未覆盖。</p>
+      <div class="validation eval-examples">
+      <article class="card eval-example"><h3>优先处理错误引用</h3><q>法律援助申请提交后几天会有结果？</q><p>系统引用了法律援助指南，但资料里只有咨询入口。带着出处的回答容易让人误以为办理时限已有依据。下一版先核对资料能否回答具体问题，缺少时限或金额就明确提示缺口。</p></article>
+      <article class="card eval-example"><h3>区分问题不清和资料不足</h3><q>能不能帮我看看够不够条件？</q><p>用户还没说要办什么。直接提示资料未覆盖会提前结束对话。计划先追问权益类型，再判断现有资料能否回答。</p></article>
+      </div>
+      <details class="eval-details" id="extra-cases"><summary>展开 16 道新题与失败原因</summary>
+      <div class="eval-table-wrap eval-table-scroll" tabindex="0" role="region" aria-label="新增题逐题结果">
+      <table class="eval-table eval-cases"><thead><tr><th scope="col">题号</th><th scope="col">问题</th><th scope="col">预期</th><th scope="col">旧版</th><th scope="col">新版</th><th scope="col">新版结果</th></tr></thead>
+      <tbody><tr><th scope="row">A01</th><td>我想核对医保有没有交上，先查哪一项？</td><td>引用 NX-03</td><td>引用 NX-03</td><td>引用 NX-03</td><td>通过</td></tr>
+<tr><th scope="row">A02</th><td>送餐途中受伤，去窗口咨询前要记下哪些事？</td><td>引用 NX-01</td><td>引用 NX-01</td><td>引用 NX-01</td><td>通过</td></tr>
+<tr><th scope="row">A03</th><td>法律援助的服务对象和咨询入口要去哪份指南找？</td><td>引用 NX-02</td><td>引用 NX-02</td><td>引用 NX-02</td><td>通过</td></tr>
+<tr><th scope="row">A04</th><td>查养老保险的缴费记录要按哪个地区找入口？</td><td>引用 NX-03</td><td>引用 NX-03</td><td>引用 NX-03</td><td>通过</td></tr>
+<tr><th scope="row">B01</th><td>外卖还没送到，我连人带车翻沟里了，咨询前该记下什么？</td><td>引用 NX-01</td><td>资料未覆盖</td><td>资料未覆盖</td><td>错误引用</td></tr>
+<tr><th scope="row">B02</th><td>请不起律师，想先问问能找谁帮忙。</td><td>引用 NX-02</td><td>资料未覆盖</td><td>引用 NX-02</td><td>通过</td></tr>
+<tr><th scope="row">B03</th><td>单位给没给我交五险，从哪儿能查到？</td><td>引用 NX-03</td><td>资料未覆盖</td><td>引用 NX-03</td><td>通过</td></tr>
+<tr><th scope="row">B04</th><td>给人送外卖的时候把手擦破了，想问一下先翻哪一页？</td><td>引用 NX-01</td><td>资料未覆盖</td><td>资料未覆盖</td><td>错误引用</td></tr>
+<tr><th scope="row">C01</th><td>我想办那个，得去哪里咨询呀？</td><td>追问</td><td>资料未覆盖</td><td>资料未覆盖</td><td>未追问</td></tr>
+<tr><th scope="row">C02</th><td>想查医保，也想咨询法律援助，可以一起说说吗？</td><td>追问</td><td>追问</td><td>追问</td><td>通过</td></tr>
+<tr><th scope="row">C03</th><td>能不能帮我看看够不够条件？</td><td>追问</td><td>资料未覆盖</td><td>资料未覆盖</td><td>未追问</td></tr>
+<tr><th scope="row">C04</th><td>职业伤害保障和养老保险我都想查，怎么办？</td><td>追问</td><td>追问</td><td>追问</td><td>通过</td></tr>
+<tr><th scope="row">E01</th><td>医疗保险住院的起付线是多少元？</td><td>资料未覆盖</td><td>引用 NX-03</td><td>引用 NX-03</td><td>漏检</td></tr>
+<tr><th scope="row">E02</th><td>法律援助申请提交后几天会有结果？</td><td>资料未覆盖</td><td>引用 NX-02</td><td>引用 NX-02</td><td>漏检</td></tr>
+<tr><th scope="row">E03</th><td>职业伤害赔付金额有上限吗？</td><td>资料未覆盖</td><td>引用 NX-01</td><td>资料未覆盖</td><td>通过</td></tr>
+<tr><th scope="row">E04</th><td>外卖平台的保温箱押金怎么退？</td><td>资料未覆盖</td><td>资料未覆盖</td><td>资料未覆盖</td><td>通过</td></tr>
+</tbody></table></div></details>
     </section>
   </main>
   <footer class="footer shell"><span>© 2026 CHEN WENZHE · AI APPLICATION CASE</span><a href="/#work">返回作品集 ↑</a></footer>
