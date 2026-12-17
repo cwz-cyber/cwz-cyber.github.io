@@ -1,0 +1,153 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#f7f9fa">
+  <meta name="description" content="同利气体数字化运营案例：运输派单、司机接单、回单审核与工资对账的需求、方案和阶段性交付。">
+  <title>同利气体｜运输调度与对账案例 · 陈文哲</title>
+  <link rel="stylesheet" href="./site-theme.css?v=20261214b">
+  <style>
+    * { box-sizing: border-box; }
+    body { margin: 0; }
+    .shell { margin-inline: auto; }
+    .top { position: sticky; top: 0; z-index: 5; backdrop-filter: blur(12px); }
+    .top-inner { display: flex; align-items: center; justify-content: space-between; gap: 12px; }
+    a { color: inherit; text-decoration: none; }
+    a:focus-visible { outline: 3px solid var(--blue); outline-offset: 4px; }
+    .hero, .section-head { display: grid; grid-template-columns: 1fr 1fr; gap: 34px; }
+    .case-page .hero h1 { font-size: clamp(2.6rem, 5.1vw, 4.15rem); margin: 0 0 16px; }
+    .hero h1 em { display: block; font-style: normal; }
+    .hero p { max-width: 36rem; margin: 0; }
+    .brief h2 { margin: 0 0 16px; font-size: 1.18rem; }
+    .brief dl { margin: 0; }
+    .brief dl > div { display: grid; grid-template-columns: 5.2rem minmax(0, 1fr); gap: 12px; padding: 12px 0; border-top: 1px solid rgba(255,255,255,.15); }
+    .brief dd { margin: 0; }
+    .section-head { align-items: end; }
+    .section-head h2, .section-head p { margin: 0; }
+    h3 { line-height: 1.4; }
+    .card p, .step p { color: var(--muted); margin: 0; }
+    .case-page .card h3 { margin: 0 0 10px; }
+    .grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 14px; }
+    .flow { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 12px; list-style: none; margin: 20px 0 0; padding: 0; }
+    .step { padding: 18px; }
+    .step h3 { margin: 0 0 6px; font-size: 1rem; }
+    .flow li { position: relative; }
+    .flow li + li::before { content: "→"; position: absolute; left: -11px; top: 18px; color: var(--orange); font-size: .8rem; }
+    .status { display: inline-block; margin: 0 0 10px; color: var(--green); font-size: .8rem; font-weight: 750; }
+    .stage-list { margin: 8px 0 0; padding-left: 1.2rem; }
+    .stage-list li + li { margin-top: 7px; }
+    .footer { display: flex; justify-content: space-between; gap: 12px; flex-wrap: wrap; padding: 22px 0 32px; font-size: .85rem; }
+    .footer a { text-decoration: underline; text-underline-offset: .2em; }
+    @media (max-width: 850px) {
+      .section-head { grid-template-columns: 1fr; gap: 10px; }
+    }
+    @media (max-width: 680px) {
+      .grid { grid-template-columns: 1fr; }
+      .flow { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+      .flow li:nth-child(odd)::before { display: none; }
+    }
+    @media (max-width: 360px) {
+      .flow { grid-template-columns: 1fr; }
+      .flow li + li::before { display: none; }
+      .brief dl > div { grid-template-columns: 1fr; gap: 3px; }
+    }
+  </style>
+</head>
+<body class="case-page">
+  <header class="top">
+    <div class="top-inner shell">
+      <a class="brand" href="./index.html" aria-label="陈文哲作品集首页">
+        <span class="brand-mark">CW</span><span class="brand-label">陈文哲作品集</span>
+      </a>
+      <a class="back" href="./index.html#work">← 返回作品集</a>
+    </div>
+  </header>
+  <main>
+    <section class="hero shell" aria-labelledby="case-title">
+      <div>
+        <h1 id="case-title">同利气体<em>运输调度与对账</em></h1>
+        <p>把采购和销售订单接到车辆派单、司机接单和回单审核，再推进司机工资对账。</p>
+      </div>
+      <aside class="brief" aria-label="项目概览">
+        <h2>项目概览</h2>
+        <dl>
+          <div><dt>服务对象</dt><dd>气体运输企业的调度员、司机、文员和财务人员</dd></div>
+          <div><dt>我的角色</dt><dd>项目负责人，参与后端开发</dd></div>
+          <div><dt>我的职责</dt><dd>对接需求、设计调度方案、协调开发和阶段交付</dd></div>
+        </dl>
+      </aside>
+    </section>
+
+    <section class="section shell" aria-labelledby="needs-title">
+      <div class="section-head">
+        <h2 id="needs-title">两个业务需求</h2>
+        <p>客户在需求阶段提出的重点是运输调度与司机工资核算。</p>
+      </div>
+      <div class="grid">
+        <article class="card">
+          <h3>派车时看清时效和成本</h3>
+          <p>订单的交付约束不同。时效紧的任务要先判断能否按时送达，常规任务还要比较运输成本。调度员需要在确认派车前看到这些信息。</p>
+        </article>
+        <article class="card">
+          <h3>从运输记录追到工资明细</h3>
+          <p>一趟运输可能换车、换司机或多点卸货。文员和财务对账时需要查清哪段运输、哪位司机和哪条明细对应，才能处理差异。</p>
+        </article>
+      </div>
+    </section>
+
+    <section class="section shell" aria-labelledby="decisions-title">
+      <div class="section-head">
+        <h2 id="decisions-title">从需求到方案</h2>
+        <p>先让一次运输任务在系统里流转起来，再推进工资对账和更细的核算规则。</p>
+      </div>
+      <div class="grid">
+        <article class="card">
+          <h3>将方案对比放在派车确认前</h3>
+          <p>我在调度方案中把候选方案、成本、预计送达时间和风险提示放在一起，由调度员比较后确认派车。</p>
+        </article>
+        <article class="card">
+          <h3>将收车状态与回单审核分开</h3>
+          <p>在流程讨论中，团队将司机收车与回单复核拆为不同环节。司机可以在收车后补传回单，后台继续审核，车辆状态独立流转。</p>
+        </article>
+      </div>
+      <ol class="flow" aria-label="一期交付流程">
+        <li class="step"><h3>订单进入调度</h3><p>承接采购和销售运输任务。</p></li>
+        <li class="step"><h3>调度派单</h3><p>下发任务，支持撤销。</p></li>
+        <li class="step"><h3>司机接单</h3><p>同步司机端任务状态。</p></li>
+        <li class="step"><h3>后台审核回单</h3><p>单独处理运输回单。</p></li>
+      </ol>
+    </section>
+
+    <section class="section shell" aria-labelledby="delivery-title">
+      <div class="section-head">
+        <h2 id="delivery-title">阶段交付</h2>
+        <p>一期先覆盖派单与回单流程，二期推进司机工资对账。</p>
+      </div>
+      <div class="grid">
+        <article class="card">
+          <span class="status">一期交付</span>
+          <h3>调度与回单流程</h3>
+          <ul class="stage-list">
+            <li>采购、销售调度与基础派单</li>
+            <li>司机接单与任务状态同步</li>
+            <li>回单审核与库存台账</li>
+          </ul>
+        </article>
+        <article class="card">
+          <span class="status">二期进度</span>
+          <h3>司机工资对账单</h3>
+          <ul class="stage-list">
+            <li>司机工资对账单已完成</li>
+            <li>分段里程工资规则在当期仍需业务确认</li>
+          </ul>
+        </article>
+      </div>
+    </section>
+  </main>
+  <footer class="footer shell">
+    <span>陈文哲</span>
+    <a href="./index.html#work">查看其他案例</a>
+  </footer>
+</body>
+</html>
