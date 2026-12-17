@@ -37,7 +37,7 @@
         <div class="links">
           <a class="button" href="../credit-workbench.html?from=product">体验信调助手 ↗</a>
           <a class="text-link" href="../credit-knowledge.html">知识库后台 ↗</a>
-          <a class="text-link" href="#nuanxin">查看 AI 评测 ↓</a>
+          <a class="text-link" href="../credit-evaluation.html">30 题模型实测 ↗</a>
         </div>
       </div>
       <div class="showcase" aria-label="信调智能体原型预览">
@@ -59,21 +59,24 @@
       </div>
       <article id="credit">
         <div>
-          <small>01 / 需求调研与原型设计</small>
+          <small>01 / 调查助手与模型评测</small>
           <h3>信调智能体</h3>
-          <p>出发前可以问“养老机构的收入怎么核实？”走访后，客户经理还能针对一家企业追问“这笔收入有依据吗？”</p>
-          <p class="scope">团队项目开发中 · 虚构案例 · 本地模拟问答</p>
+          <p>客户经理问线上销量，助手却报出全店销量。怎样让回答既切题，又能回查依据？</p>
+          <p class="scope">团队项目开发中 · 个人原型与评测均使用虚构案例</p>
           <a class="text-link mobile-flow" href="../credit-workbench.html?from=product&amp;view=tasks">从访前准备开始体验 ↗</a>
         </div>
         <div>
           <dl>
+            <div><dt>模型实测</dt><dd>在 3 个行业的 30 道固定题上，规则版通过 <strong>12/30</strong>，模型版通过 <strong>28/30</strong>。18 题改善，2 题退步。模型两次算对却引用了内部字段，后端会拦截这类回答。</dd></div>
             <div><dt>智能问答</dt><dd>通用咨询提供行业知识和走访清单。选择企业后，助手按当前调查进度回答。点击来源编号可查原文，修改记录后可重新提问。</dd></div>
             <div><dt>知识管理</dt><dd>个人延伸设计。用模拟样稿演示切片、检索与版本审核。发布后可到移动端试问，分别查看方法指引和企业证据。</dd></div>
             <div><dt>调查流程</dt><dd>根据企业背景准备走访提纲。首访分别记录负责人口述、双人现场核验和材料，按疑点补访，最后复核报告并模拟归档。</dd></div>
-            <div><dt>人机分工</dt><dd>通信门店选择佣金结算方式后，下一问随收款渠道变化。养老机构若有月中入住，原型会追问服务天数。追问和成稿均由本地规则模拟，证据由客户经理确认。</dd></div>
+            <div><dt>人机分工</dt><dd>本地后端把当前调查记录、计算结果和行业指引交给模型生成答复、追问或报告段落。调查员核实后再采用。公开页面提供规则交互与模型实测回放。</dd></div>
             <div><dt>验收用例</dt><dd>访谈说 12 台，清单写 10 台。选择“待核实”后，草稿应保留两处来源。修改原记录后，旧结论应自动清空。</dd></div>
           </dl>
           <div class="links">
+            <a class="text-link" href="../credit-evaluation.html">逐题对照 30 份回答 ↗</a>
+            <a class="text-link" href="../credit-evaluation.html#R01">查看模型误引 ↗</a>
             <a class="text-link" href="../credit-knowledge.html">PC 知识库后台 ↗</a>
             <a class="text-link" href="../credit-knowledge.html#plan">AI 产品方案与能力架构 ↗</a>
             <a class="text-link" href="../credit-workbench.html?from=product&amp;step=verify&amp;view=chat">星野包装 · 追问设备差异 ↗</a>

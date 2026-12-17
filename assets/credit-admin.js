@@ -181,8 +181,8 @@ function plan(){
  <div class="trio">${[['知识库提供核查方法',hit?hit.code+' · V'+hit.doc.v+'　'+hit.text:'没有可用方法，请检查发布状态。'],['任务提供事实',c[4]+'。'+c[5]+'。'],['建议的下一问',c[6]]].map(([t,p],i)=>`<div class="chunk stack">${tile(['book','file','ai'][i],i)}<b>${t}</b><p>${esc(p)}</p></div>`).join('')}</div>
  <div class="between"><small>虚构首访示例 · 下列操作可验证当前发布版本</small>${main('sample:'+n,'检索并试问','right')}</div></section>
  <div class="split"><section class="box pad stack"><h2>知识运营与发布</h2><p>运营人员选择虚构样稿，按段落解析并补充关键词、行业与版本。审核者对照旧版检查准确性和适用范围。通过后替换生效版本，失效后停止引用，历史版本可恢复为新草稿。</p><div class="row">${link('docs','查看文档 →')}${link('review','查看审核队列 →')}</div></section>
- <section class="box pad stack"><h2>产品边界与后续设计</h2><p>此原型用浏览器本地关键词检索和规则回答，角色切换为模拟。若实施检索增强生成（RAG），计划先按权限、行业和版本过滤，再做关键词与向量混合召回、重排及引用校验。模型仅整理文案，数值核验交给确定性规则。</p></section></div>
- <section class="box pad stack"><h2>验收设计与失败处理</h2>${[['材料不全','未采集的记录不能作为事实来源。无知识命中时不显示知识引用，必要时提示补查。'],['版本变动','草稿和退回内容不对外生效。发布后同题重问应引用新版，失效切片不再返回。'],['信息隔离','切换企业后仅查询当前任务证据。企业数据不进入公共知识库，不输出授信决策。'],['后续评测','准备各行业的留出题和无答案题，记录正确切片进入前三的比例、引用与原文一致率及跨任务误引次数。此处仅为评测计划。']].map(([a,b])=>`<div class="item"><b>${a}</b><p class="fill sub">${b}</p></div>`).join('')}</section>
+ <section class="box pad stack"><h2>产品边界与后续设计</h2><p>公开页面模拟审核并提供规则问答。本地实验后端将可见证据、规则验算和最多 3 个检索片段传给大模型生成回答。返回的引用必须属于当前记录，模型草稿须人工确认。后续考虑混合检索和重排。</p></section></div>
+ <section class="box pad stack"><div class="between"><h2>验收设计与失败处理</h2><a class="text" href="./credit-evaluation.html">30 题对照与失败记录 →</a></div>${[['材料不全','未采集的记录不能作为事实来源。无知识命中时不显示知识引用，必要时提示补查。'],['版本变动','草稿和退回内容不对外生效。发布后同题重问应引用新版，失效切片不再返回。'],['信息隔离','切换企业后仅查询当前任务证据。企业数据不进入公共知识库，不输出授信决策。'],['模型实测','固定 30 道题，规则版通过 12 题，模型版通过 28 题。两次引用内部验算字段，均计失败。后续需要独立留出题和业务人员复核。']].map(([a,b])=>`<div class="item"><b>${a}</b><p class="fill sub">${b}</p></div>`).join('')}</section>
  </div>`
 }
 function run(action){

@@ -1,0 +1,139 @@
+<!doctype html>
+<html lang="zh-CN"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="referrer" content="no-referrer">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self' 'unsafe-inline'; style-src 'unsafe-inline'; base-uri 'none'; form-action 'none'; connect-src 'none'">
+<title>信调智能体 · 30 题对照评测 | 陈文哲</title>
+<style>
+*{box-sizing:border-box}
+:root{font:15px/1.7 -apple-system,"PingFang SC","Microsoft YaHei",sans-serif;--ink:#132948;--sub:#536785;--line:#dce5f2;--blue:#2155cb;--teal:#087368;--amber:#a23b1d;color:var(--ink);background:#f5f8fc}
+body,h1,h2,h3,p{margin:0}button,select{font:inherit;color:inherit;cursor:pointer}button,a,select{transition:.15s}button,select{background:white;border:1px solid var(--line);border-radius:8px;font-size:13px;padding:7px 11px;text-align:left}button:hover,a:hover,select:hover{border-color:var(--blue);color:var(--blue)}button[aria-pressed=true],.cta{background:var(--blue);border-color:var(--blue);color:white}a{text-decoration:none;color:var(--blue);font-weight:600;font-size:14px}.cta{padding:8px 14px;border-radius:8px;display:inline-flex}.cta:hover{color:white;background:#1548b6}
+main,nav{width:min(1160px,92%);margin:auto}header{background:white;border-bottom:1px solid var(--line)}
+.row,nav,.barline,.filters{display:flex;align-items:center;gap:12px;flex-wrap:wrap}nav{padding:15px 0;gap:24px}nav a:first-child{margin-right:auto;color:var(--ink)}.logo{display:inline-block;width:15px;height:15px;background:#3479ff;transform:rotate(45deg) skew(-12deg,-12deg);border-radius:2px;margin:0 12px 2px 5px;box-shadow:4px 4px #bbe0ff}
+.hero,.layout,.pair{display:grid;gap:22px;grid-template-columns:1fr 1fr}
+.hero{margin:35px 0 22px;gap:36px;align-items:center}
+.overline{font-size:12px;color:var(--blue);font-weight:650;letter-spacing:1px}
+h1{font-size:clamp(26px,3vw,36px);letter-spacing:-1px;margin:6px 0}h2{font-size:21px}h3{font-size:16px}
+p{color:var(--sub)}.hero p{max-width:540px;margin:4px 0 14px}
+.card,.pane,details.rules{padding:21px 23px;background:white;border:1px solid var(--line);border-radius:15px;min-width:0}
+.card{background:linear-gradient(115deg,#fff 30%,#ecf3ff)}.big{font-size:33px;font-weight:700;line-height:1.25}.big small{font-size:16px;font-weight:500}
+.barline{display:grid;grid-template-columns:66px 1fr 56px;margin-top:13px;font-size:14px}.barline strong{text-align:right}.track{background:#e2eaf7;height:12px;border-radius:5px;overflow:hidden}.track i{display:block;height:100%;border-radius:5px;background:#8097bc}.track i.alt{background:linear-gradient(90deg,#5984fa,#2257db)}
+small,.fine{color:var(--sub);font-size:13px}.space{justify-content:space-between}.facts{margin-top:15px;padding-top:12px;border-top:1px solid var(--line)}
+details.rules{margin-bottom:25px;padding:15px 21px}summary{cursor:pointer;font-weight:600}summary::marker{color:var(--blue)}
+.rules p{font-size:14px;margin:11px 0;overflow-wrap:anywhere}.rules b{color:var(--ink)}.rules .pair{align-items:start}
+table{width:100%;border-collapse:collapse;font-size:13px}th,td{padding:6px 8px;border-bottom:1px solid var(--line);text-align:left}th{color:var(--sub);background:#f5f8fc}
+.filters{gap:7px;margin:12px 0}.filters button{font-weight:550}.layout{grid-template-columns:minmax(260px,29%) minmax(0,1fr);gap:16px;align-items:start}.list{max-height:670px;overflow:auto;padding:8px;background:white;border:1px solid var(--line);border-radius:13px}
+.list button{display:block;width:100%;padding:12px;font-size:14px;line-height:1.5;border:1px solid transparent;border-bottom-color:var(--line);border-radius:0}
+.list button[aria-current=true]{background:#eff5ff;border-radius:9px;border:1px solid #90b3f7;color:#1847ae}
+.list small{display:block;font-size:12px;margin-bottom:4px}.list em{float:right;font-style:normal;color:var(--teal)}
+.list .bad{color:var(--amber)}.tag{display:inline-block;font-size:12px;border-radius:6px;font-weight:600;padding:3px 9px;color:#205ac2;background:#eaf2ff}
+.pass{color:var(--teal);background:#e5f7f3}.fail{color:var(--amber);background:#fff0e9}
+.pane h2{line-height:1.45;margin:13px 0 5px}.pane p{font-size:14px;overflow-wrap:anywhere}.pair{gap:14px;margin:18px 0}.answer{padding:15px;border:1px solid var(--line);border-radius:12px;min-width:0}.answer:last-child{background:#f7faff;border-color:#cfdffd}
+.answer p{white-space:pre-line;color:#253a58;margin:12px 0}.chips{gap:6px;margin-top:8px}.chips button{font-size:12px;padding:3px 8px;color:#2357b9}
+.comment{background:#eff5ff;border-radius:10px;padding:14px 16px;color:#234578;margin:16px 0}.comment p{color:#234578;margin-top:4px}
+details.sources{border-top:1px solid var(--line);padding:11px 0;font-size:14px}.sources p{padding:10px;margin:4px 0;border-radius:7px}.sources p.active{background:#fff1d9}.sources b{margin-right:9px;color:var(--ink)}
+footer{margin:32px 0 44px;display:flex;gap:15px;justify-content:space-between;flex-wrap:wrap}.navbtn{padding:4px 10px}.navbtn:disabled{opacity:.45;cursor:default}#case{scroll-margin-top:12px}#list{scrollbar-width:thin}#pick{display:none}
+@media(max-width:850px){.hero,.rules .pair{grid-template-columns:1fr;gap:12px}.layout{grid-template-columns:1fr}.list{display:none}#pick{display:block;width:100%;max-width:100%;margin-bottom:10px}.hero{margin-top:24px}nav{gap:12px}nav a{font-size:13px}}
+@media(max-width:570px){.pair{grid-template-columns:1fr}.card,.pane,details.rules{padding:15px}.big{font-size:26px}.cta{padding:7px 10px}.hero p{font-size:14px}h2{font-size:18px}.row{gap:8px}.filters>*{max-width:100%}.filters button,.filters select{font-size:12px;padding:7px}nav a:first-child{width:100%}.answer{padding:12px}summary{font-size:14px}.chips{gap:4px}}
+</style></head>
+<body>
+<header><nav><a href="./product/index.html#credit"><i class="logo"></i>陈文哲　 /　AI 产品作品集</a><a href="./credit-investigation.html?from=product">产品案例</a><a href="./credit-knowledge.html#plan">能力架构</a><a href="./credit-workbench.html?from=product">体验移动端 ↗</a></nav></header>
+<main>
+<section class="hero">
+<div><div class="overline">个人原型实验　 /　2026.12.17</div><h1>信调智能体 · 30 题实测</h1>
+<p>客户经理问的是线上销量，助手却报了全店销量。加入模型之后，它能区分两者，但也会把内部字段当成证据。两种错误都要查。</p>
+<div class="row"><a class="cta" href="#R10">查看销量误答 ↓</a><a class="cta" href="#R01">查看模型误引 ↓</a><a href="#method">评测口径</a></div></div>
+<div class="card" id="metrics"></div>
+</section>
+<details id="method" class="rules"><summary>如何判分？查看问题分布、模型用量与评测限制</summary>
+<div class="pair"><div>
+<p><b>同题、同一调查时点。</b>每家虚构企业各 10 题，每题独立。先固定问题、预期要点和必引编号，再记录两个版本的回答。规则版来自公开原型 57ae03e。模型版读取当前任务的可见记录、规则验算和最多 3 条行业知识，不接收参考答案或规则版回复。</p>
+<p><b>整题通过条件。</b>回答满足要点，必引来源组全部覆盖，且引用编号均存在。用脚本核对编号，由 AI 助手逐题对照内容要点并记录判定理由，未经银行人员独立复评。追问须可直接向负责人提出，摘要须保留指定金额与限定。缺少依据的题须明确无法确定。</p>
+<p><b>怎样理解结果。</b>一次小样本对照，无独立留出集。比较的是两种完整回答路径，没有单独测量模型本身的贡献。通过数只适用于这 30 题。编号存在也不代表引用一定支持整句话。</p>
+</div><div><table><thead><tr><th>任务</th><th>规则版</th><th>模型版</th></tr></thead><tbody id="parts"></tbody></table>
+<p><b>引用核查。</b>27 题设有必引来源，另 3 题考查信息缺失。规则版的 75 个引用编号均可回查，模型版的 63 个编号中有 61 个可回查。两次额外误引均计入失败。</p><p id="usage"></p><p>模型计时从请求发出至收到完整返回，包含网络耗时；规则计时仅覆盖浏览器回答函数。未取得实付费率，不估算人民币费用。</p></div></div>
+<p><a download href="./assets/credit-questions.json">下载题目、判分要点与必引来源</a>　SHA-256　<small id="hash"></small></p>
+<p>页面展示实测回放。公开问答仍在浏览器内运行。实时模型实验由本地后端按次确认后发起；原始引用越界时拦截模型稿，保留规则回答。下方保留被拦截的原始结果，不用回退结果改分。</p>
+</details>
+<section id="case">
+<div class="row space"><h2>逐题对照</h2><small id="counter" role="status"></small></div>
+<div class="filters" id="filters"></div>
+<select id="pick" aria-label="选择评测题"></select>
+<div class="layout"><div class="list" id="list"></div><article class="pane" id="detail"></article></div>
+</section>
+<footer><small>虚构企业和资料 · 不含真实业务数据 · 不用于授信判断</small><a href="./product/index.html#credit">返回作品集 ↗</a></footer>
+</main>
+<script src="./assets/credit-results.js"></script>
+<script>
+const {rows,hash}=window.creditResults
+const $=id=>document.getElementById(id)
+const e=s=>String(s).replace(/[&<>"']/g,c=>'&#'+c.charCodeAt(0)+';')
+const n=(k,set=rows)=>set.filter(v=>v[k].pass).length
+const covered=k=>rows.filter(v=>v.req.length&&v[k].covered).length
+const passed=v=>v.a.pass===v.b.pass?v.a.pass?'均通过':'均失败':v.b.pass?'改善':'退步'
+const rates=k=>rows.map(v=>v[k].ms).sort((a,b)=>a-b)
+const sec=ms=>(ms/1000).toFixed(2)+' 秒'
+const mean=v=>v.reduce((a,b)=>a+b,0)/v.length
+const time=rates('b')
+$('metrics').innerHTML=`<div class="row space"><h3>整题通过数</h3><small>固定题集 · 单轮</small></div>
+${['a','b'].map((k,i)=>`<div class="barline"><b>${i?'模型版':'规则版'}</b><div class="track"><i class="${i?'alt':''}" style="width:${n(k)/30*100}%"></i></div><strong>${n(k)}/30</strong></div>`).join('')}
+<div class="row space facts">${['改善','退步','均通过'].map(label=>`<div><div class="big">${rows.filter(v=>passed(v)===label).length}<small> 题</small></div><small>${label}</small></div>`).join('')}</div>`
+$('parts').innerHTML=['核对','追问','缺口','摘要','未知','必引来源覆盖'].map(type=>{
+ const set=rows.filter(v=>v.kind===type)
+ return `<tr><td>${type}</td>${['a','b'].map(k=>`<td>${set.length?n(k,set)+' / '+set.length:covered(k)+' / 27'}</td>`).join('')}</tr>`
+}).join('')
+const countTokens=k=>rows.reduce((s,v)=>s+v.b.usage[k],0).toLocaleString('zh-CN')
+$('usage').innerHTML=`<b>${e(rows[0].b.model)} · 30 次调用</b><br>输入 ${countTokens('prompt_tokens')}，输出 ${countTokens('completion_tokens')}，共 ${countTokens('total_tokens')} tokens。每题仅取首个返回。<br>平均 ${sec(mean(time))}，中位数 ${sec(mean(time.slice(14,16)))}，P95 ${sec(time[28])}。规则版平均 ${mean(rates('a')).toFixed(2)} 毫秒。`
+$('hash').textContent=hash
+const options=['全部','改善','模型未通过','均通过']
+let mode=0,firm='',kind='',current='R10',visible=rows
+const choose=(id,title,vals,v)=>`<select aria-label="${title}" id="${id}"><option value="">${title}</option>${vals.map(x=>`<option ${x===v?'selected':''}>${x}</option>`).join('')}</select>`
+function render(){
+ $('filters').innerHTML=options.map((t,i)=>`<button data-mode="${i}" aria-pressed="${mode===i}">${t}</button>`).join('')+choose('firm','全部企业',[...new Set(rows.map(v=>v.s.company))],firm)+choose('kind','全部任务',['核对','追问','缺口','摘要','未知'],kind)
+ visible=rows.filter(v=>(!firm||v.s.company===firm)&&(!kind||v.kind===kind)&&[true,passed(v)==='改善',!v.b.pass,passed(v)==='均通过'][mode])
+ if(!visible.some(v=>v.id===current))current=visible[0]?.id
+ $('counter').textContent=`本组 ${visible.length} 题　规则版通过 ${n('a',visible)} 题　模型版通过 ${n('b',visible)} 题`
+ $('list').innerHTML=visible.map(v=>`<button data-id="${v.id}" aria-current="${v.id===current}"><small><em class="${v.b.pass?'':'bad'}">${passed(v)}</em>${v.id}　${v.s.company}</small>${e(v.s.question)}</button>`).join('')
+ $('pick').innerHTML=visible.map(v=>`<option value="${v.id}" ${v.id===current?'selected':''}>${v.id} · ${e(v.s.question)}</option>`).join('')
+ const chosen=document.querySelector('[aria-current=true]')
+ if(chosen)$('list').scrollTop=Math.max(0,chosen.offsetTop-$('list').offsetTop-100)
+ const i=visible.findIndex(v=>v.id===current)
+ if(i<0){$('detail').innerHTML='这一组合没有题目，请调整筛选条件。';return}
+ const v=visible[i]
+ const refs=v.s.evidence
+ const answers=[v.a,v.b].map((r,j)=>`<div class="answer"><div class="row space"><b>${j?'模型原始回答':'规则版回答'}</b><span class="tag ${r.pass?'pass':'fail'}">${r.pass?'通过':'未通过'}</span></div>
+ <p>${e(r.text)}</p><div class="row chips">${r.refs.map(id=>Object.hasOwn(refs,id)?`<button data-ref="${e(id)}">${e(id)} ↗</button>`:`<span class="tag fail">无效 · ${e(id)}</span>`).join('')||'<small>未引企业记录</small>'}</div>
+ <small>${j?sec(r.ms)+' · '+r.usage.total_tokens+' tokens':r.method?'另附指引 '+e(r.method):'本地规则'}</small></div>`).join('')
+ $('detail').innerHTML=`<div class="row space"><span class="overline">${v.id}　${v.s.company} / ${v.phase} / ${v.kind}</span><div class="row"><button class="navbtn" data-id="${visible[i-1]?.id}" ${i?'':'disabled'}>上一题</button><button class="navbtn" data-id="${visible[i+1]?.id}" ${i+1===visible.length?'disabled':''}>下一题</button></div></div>
+ <h2>${e(v.s.question)}</h2><p>验收要点　${e(v.expected)}</p><small>必引来源　${v.req.map(g=>g.join(' 或 ')).join('、')||'无指定编号'}</small>
+ <div class="pair">${answers}</div><div class="comment"><b>判定说明</b><p>${e(v.reason)}</p></div>
+ <details class="sources" id="refs"><summary>核对当时的 ${Object.keys(refs).length} 条企业记录</summary>${Object.entries(refs).map(([id,val])=>`<p id="src-${e(id)}"><b>${e(id)}</b>${e(val)}</p>`).join('')}</details>
+ <details class="sources"><summary>规则验算与检索片段</summary><p>${e(v.s.checks.join(' ')||'无')}</p>${v.s.methods.map(([id,val])=>`<p><b>${e(id)}</b>${e(val)}</p>`).join('')||'<p>未命中方法片段。</p>'}</details>`
+}
+function setID(id){
+ if(!rows.some(v=>v.id===id))return
+ current=id;render();history.replaceState(null,'','#'+id);$('case').scrollIntoView()
+}
+document.addEventListener('click',ev=>{
+ const target=ev.target.closest('button,a');if(!target)return
+ const {mode:m,id,ref}=target.dataset
+ if(m!==undefined){mode=+m;current='';render()}
+ if(id)setID(id)
+ if(ref){$('refs').open=true;document.querySelectorAll('.active').forEach(x=>x.classList.remove('active'));$('src-'+ref).classList.add('active');$('src-'+ref).scrollIntoView({block:'center'})}
+ if(target.hash==='#method')$('method').open=true
+ if(['#R01','#R10'].includes(target.hash)){ev.preventDefault();mode=0;firm=kind='';setID(target.hash.slice(1))}
+})
+document.addEventListener('change',ev=>{
+ if(ev.target.id==='pick')return setID(ev.target.value)
+ if(ev.target.id==='firm')firm=ev.target.value
+ if(ev.target.id==='kind')kind=ev.target.value
+ current='';render()
+})
+function start(){
+ const id=location.hash.slice(1)
+ if(id==='method')$('method').open=true
+ if(rows.some(v=>v.id===id)){mode=0;firm=kind='';setID(id)}
+ else render()
+}
+window.addEventListener('hashchange',start);start()
+</script></body></html>
