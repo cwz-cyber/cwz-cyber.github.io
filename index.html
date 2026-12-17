@@ -598,7 +598,7 @@
 
       .proof-grid {
         display: grid;
-        grid-template-columns: repeat(3, 1fr);
+        grid-template-columns: repeat(2, minmax(0, 1fr));
         gap: 15px;
       }
 
@@ -831,7 +831,7 @@
         .hero-panel { width: min(100%, 620px); justify-self: center; }
         .project-copy, .project-proof { min-height: auto; }
         .proof-grid { grid-template-columns: repeat(2, 1fr); }
-        .proof-card:last-child { grid-column: 1 / -1; }
+
         .contact-side { max-width: 560px; justify-self: start; }
       }
 
@@ -979,6 +979,10 @@
       .section-heading h2 { font-size: clamp(2rem, 3.5vw, 3.4rem); }
       .section-heading > p { line-height: 1.7; }
       .project-list { gap: 18px; }
+      .module-summary h4 { display:flex; flex-wrap:wrap; align-items:baseline; justify-content:space-between; gap:4px 12px; font-size:1rem; margin:0; }
+      .module-summary small { color:var(--green); font:600 .76rem/1.6 ui-monospace,monospace; }
+      .module-summary p { color:var(--muted); font-size:.88rem; margin:7px 0 0; line-height:1.75; }
+      .module-summary + .module-summary { border-top:1px solid var(--line); padding-top:18px; }
       .project { grid-template-columns: minmax(0, 0.86fr) minmax(0, 1.14fr); box-shadow: 0 8px 28px rgba(25, 48, 62, 0.04); }
       .project-copy, .project-proof { min-height: 0; padding: clamp(27px, 3.1vw, 38px); }
       .project-copy { background: #fff; }
@@ -1133,28 +1137,22 @@
           <article class="project" aria-labelledby="nuanxin-wiki-title">
             <div class="project-copy">
               <div>
-                <div class="kicker">2026.08 — 2026.09 / 企业导师项目</div>
-                <h3 class="project-title" id="nuanxin-wiki-title">暖心权益智能问答</h3>
-                <p>骑手说“送单时滑了一跤”，手册写的是“职业伤害”。如何找到相关条目，又避免引用答不了问题的材料？</p>
+                <div class="kicker">企业导师项目</div>
+                <h3 class="project-title" id="nuanxin-wiki-title">暖心社区服务平台</h3>
+                <p>平台为新就业群体提供权益问答与职业认证服务，在 3 个区县分批上线，覆盖 2 万+ 用户、2400+ 商户。</p>
               </div>
-              <div class="project-role"><strong>角色：知识库建设与问答评测</strong><span>知识切分 · 来源引用 · 失败样例分析</span></div>
+              <div class="project-role"><strong>角色：项目成员</strong><span>知识库建设与问答评测 · OCR 接入与审核规则设计</span></div>
             </div>
             <div class="project-proof">
-              <ul class="contribution-list">
-                <li><b>01</b><span>将 15 个主题整理为 80 个检索片段，让问答可以回看来源，并接入小程序。</span></li>
-                <li><b>02</b><span>公开 Demo 同时核对答复状态和来源。组合配送场景与受伤线索后，30 道回归题从 12 道通过增至 29 道。</span></li>
-                <li><b>03</b><span>另测 16 道新题，旧版通过 7 道，新版通过 10 道。仍有 2 次错误引用，下一步优先检查资料能否支持具体回答。</span></li>
-              </ul>
-              <div>
-                <div class="flow" aria-label="暖心问答流程">
-                  <div class="flow-step"><span>01 / input</span><strong>问题澄清</strong></div>
-                  <div class="flow-step"><span>02 / route</span><strong>意图路由</strong></div>
-                  <div class="flow-step"><span>03 / retrieve</span><strong>资料检索</strong></div>
-                  <div class="flow-step"><span>04 / answer</span><strong>引用回答</strong></div>
-                </div>
-                <div class="project-tags"><span class="tag">30 道回归题</span><span class="tag">16 道新题</span></div>
-                <a class="button button-primary" href="./nuanxin-rights.html" style="margin-top:22px">查看问答案例与评测 ↗</a>
+              <div class="module-summary">
+                <h4><span>暖心权益智能问答</span><small>2026.08 — 2026.09</small></h4>
+                <p>将 15 个权益主题拆成 80 个检索片段，接入小程序并保留来源。公开 Demo 离线评测中，回归题通过数从 12/30 提升至 29/30，新题从 7/16 提升至 10/16。</p>
               </div>
+              <div class="module-summary">
+                <h4><span>职业认证</span><small>2025.04 — 2026.01</small></h4>
+                <p>接入 OCR，识别职业证件或自拍中工服上的文字。制定自动通过和转人工复核的规则，处理识别异常，支持多地上线与培训。</p>
+              </div>
+              <div><a class="button button-primary" href="./nuanxin-rights.html">查看平台案例与评测 ↗</a></div>
             </div>
           </article>
 
@@ -1219,24 +1217,18 @@
       <section class="section shell" id="proof" aria-labelledby="proof-title">
         <div class="section-heading">
           <div><div class="kicker">02 / delivery proof</div><h2 id="proof-title">其他产品与技术实践</h2></div>
-          <p>社区服务保留人工复核，创作工具显示生成进度。另附一个可复现的开源检索问题。</p>
+          <p>参与短剧创作工具的流程编排，并在开源项目中复现和定位检索问题。</p>
         </div>
 
         <div class="proof-grid">
           <article class="proof-card">
-            <div class="proof-index"><span>production</span><span>01</span></div>
-            <h3>暖心社区的自动审核与人工转接</h3>
-            <p>在暖心社区服务平台，用 Go 实现职业认证自动审核，支持转人工复核，并支持用户从 AI 问答转向人工求助。</p>
-            <a class="card-link" href="#experience">查看项目经历 <span>↓</span></a>
-          </article>
-          <article class="proof-card">
-            <div class="proof-index"><span>multimodal AI</span><span>02</span></div>
+            <div class="proof-index"><span>multimodal AI</span><span>01</span></div>
             <h3>Lumos AI 短剧创作</h3>
             <p>参与从剧本拆分到分镜生成的流程编排，接入多种图像和视频模型，让创作者看到生成进度，并参与排查客户反馈的失败任务。</p>
             <a class="card-link" href="#experience">查看项目经历 <span>↓</span></a>
           </article>
           <article class="proof-card">
-            <div class="proof-index"><span>open source</span><span>03</span></div>
+            <div class="proof-index"><span>open source</span><span>02</span></div>
             <h3>OpenViking 问题定位</h3>
             <p>在真实环境中复现语义检索异常，定位目录摘要抽取将 Markdown 分隔线写入 sidecar 的根因，并提交完整复现步骤与原因分析。</p>
             <a class="card-link" href="https://github.com/volcengine/OpenViking/issues/4336" target="_blank" rel="noopener noreferrer">查看 Issue #4336 <span>↗</span></a>
@@ -1260,19 +1252,14 @@
             <p class="timeline-copy">参与企业导师项目，将线下流程转成 Lark 审批和台账，编写中英双语操作材料，支持客户试用与交接。</p>
           </article>
           <article class="timeline-item">
-            <div class="timeline-date">2026.08 — 2026.09</div>
-            <div class="timeline-name"><strong>暖心权益智能问答</strong><span>知识库建设与问答评测</span></div>
-            <p class="timeline-copy">负责知识库与来源引用流程，支持小程序问答接入，并用固定题集验证公开 Demo 的检索改动。</p>
+            <div class="timeline-date"><span>2026.08 — 2026.09</span><br /><span>2025.04 — 2026.01</span></div>
+            <div class="timeline-name"><strong>暖心社区服务平台</strong><span>权益智能问答与职业认证</span></div>
+            <p class="timeline-copy"><span>权益问答 · 建设知识库，接入来源引用，评测检索效果。</span><br /><span>职业认证 · 接入 OCR，制定审核规则，支持转人工复核。</span></p>
           </article>
           <article class="timeline-item">
             <div class="timeline-date">2025.12 — 2026.05</div>
             <div class="timeline-name"><strong>Lumos AI</strong><span>AI 创作流程编排</span></div>
             <p class="timeline-copy">参与编排剧本到分镜的创作流程，接入多模型服务，支持生成进度回传和线上异常处理。</p>
-          </article>
-          <article class="timeline-item">
-            <div class="timeline-date">2025.04 — 2026.01</div>
-            <div class="timeline-name"><strong>暖心社区服务平台</strong><span>职业认证审核与人工转接</span></div>
-            <p class="timeline-copy">交付职业认证的自动审核与人工回退，支持 AI 问答接续人工求助，并参与多地上线支持。</p>
           </article>
         </div>
       </section>
@@ -1325,13 +1312,10 @@
     <script>
       (() => {
         const translations = new Map([
-          ["社区服务保留人工复核，创作工具显示生成进度。另附一个可复现的开源检索问题。", "Manual review for community services, progress tracking for creators, and a reproducible retrieval issue in an open-source project."],
-          ["资料检索", "Retrieve sources"],
           ["参与企业导师项目，将线下流程转成 Lark 审批和台账，编写中英双语操作材料，支持客户试用与交接。", "As a contributor to an industry mentor’s project, I moved paper workflows to Lark, prepared bilingual guides, and supported trials and handover."],
           ["实测冲突、一致、缺失与负数 4 类输入。访谈记为 12 台、清单列出 10 台时，草稿保留两处来源并标记待核实。", "Tested conflicting, equal, missing, and negative counts. If the interview says 12 and the list says 10, the draft preserves both sources for review."],
           ["客户经理访谈时听到的数字和清单不一致，报告该怎么写？团队项目正在开发，以下为使用模拟材料重构的公开原型。", "What should go into a report when interview and inventory counts conflict? The team project is in development. This public prototype uses fictional materials."],
           ["2026.07 — 至今 / 导师团队横向项目", "Jul 2026 — Present / Faculty-led client project"],
-          ["2026.08 — 2026.09 / 企业导师项目", "Aug–Sep 2026 / Industry mentor project"],
           ["2026.10 — 至今 / 导师团队横向项目", "Oct 2026 — Present / Faculty-led client project"],
           ["业务流程设计", "Workflow Design"],
           ["AI 效果评测", "AI Evaluation"],
@@ -1354,11 +1338,6 @@
           ["企业流程设计与分期交付", "Enterprise workflow design and phased delivery"],
           ["Go / Python 接口与系统集成", "Go/Python APIs and system integration"],
           ["master · 2027", "Master's · 2027"],
-          ["角色：知识库建设与问答评测", "Role: Knowledge Base Curation and Q&A Evaluation"],
-          ["将 15 个主题整理为 80 个检索片段，让问答可以回看来源，并接入小程序。", "Organized 15 topics into 80 searchable passages, made sources accessible in answers, and integrated the flow into the mini program."],
-          ["问题澄清", "Clarify"],
-          ["意图路由", "Route"],
-          ["引用回答", "Answer"],
           ["信调智能体", "Credit Investigation Assistant"],
           ["贷前调查辅助工作台", "Pre-loan Investigation Workbench"],
           ["角色：参与需求调研与产品方案", "Role: Requirements Research and Product Concept Contributor"],
@@ -1371,8 +1350,6 @@
           ["模拟原型", "Mock Prototype"],
           ["人工审核", "Human Review"],
           ["查看完整案例 ↗", "View full case ↗"],
-          ["暖心社区的自动审核与人工转接", "Automated Verification and Human Handoff"],
-          ["在暖心社区服务平台，用 Go 实现职业认证自动审核，支持转人工复核，并支持用户从 AI 问答转向人工求助。", "Implemented automated worker verification in Go with manual review as a fallback and supported handoff from AI Q&A to human assistance."],
           ["查看项目经历", "View project experience"],
           ["OpenViking 问题定位", "OpenViking Bug Investigation"],
           ["在真实环境中复现语义检索异常，定位目录摘要抽取将 Markdown 分隔线写入 sidecar 的根因，并提交完整复现步骤与原因分析。", "Reproduced a semantic-search failure in a real environment, traced it to Markdown separators leaking into a sidecar during directory-summary extraction, and submitted a complete reproduction and root-cause analysis."],
@@ -1380,7 +1357,6 @@
           ["项目经历与个人贡献", "Project Experience and Contributions"],
           ["2026.08 — 2026.09", "Aug–Sep 2026"],
           ["知识库建设与问答评测", "Knowledge Base Curation and Q&A Evaluation"],
-          ["负责知识库与来源引用流程，支持小程序问答接入，并用固定题集验证公开 Demo 的检索改动。", "Built the knowledge base and citation workflow, supported mini-program integration, and evaluated retrieval changes in the public demo on a fixed test suite."],
           ["2026.07 — 至今", "2026.07 — Present"],
           ["同利气体数字化运营平台", "Tongli Gas Digital Operations Platform"],
           ["项目负责人", "Project Lead"],
@@ -1390,10 +1366,8 @@
           ["2025.07 — 2026.11", "Jul 2025 — Nov 2026"],
           ["WIOC 数字化运营平台", "WIOC Digital Operations Platform"],
           ["Lark 流程配置与交付", "Lark Workflow Configuration and Delivery"],
-          ["2025.04 — 2026.01", "Apr 2025 — Jan 2026"],
+          ["2025.04 — 2026.01", "Apr 2025 – Jan 2026"],
           ["暖心社区服务平台", "Nuanxin Community Service Platform"],
-          ["职业认证审核与人工转接", "Worker Verification and Human Handoff"],
-          ["交付职业认证的自动审核与人工回退，支持 AI 问答接续人工求助，并参与多地上线支持。", "Delivered automated occupational verification with manual fallback, connected AI Q&A to human assistance, and supported multi-location rollouts."],
           ["产品能力与技术基础", "Product Skills and Technical Foundations"],
           ["把需求落实到流程、原型和验收标准，用技术实践判断方案是否可交付。", "I translate requirements into workflows, prototypes, and acceptance criteria, and use technical experience to assess what can be delivered."],
           ["河北建筑工程学院 · 硕士", "Hebei University of Architecture · Master's"],
@@ -1419,15 +1393,8 @@
           ["更多实践", "More work"],
           ["其他产品与技术实践", "Other product and engineering work"],
           ["暖心权益智能问答", "Nuanxin Rights Q&A"],
-          ["骑手说“送单时滑了一跤”，手册写的是“职业伤害”。如何找到相关条目，又避免引用答不了问题的材料？", "A rider says “I slipped on a delivery.” The handbook says “occupational injury.” How can we find the right section and avoid citing material that cannot answer the question?"],
-          ["知识切分 · 来源引用 · 失败样例分析", "Knowledge chunking · Citations · Failure analysis"],
-          ["公开 Demo 同时核对答复状态和来源。组合配送场景与受伤线索后，30 道回归题从 12 道通过增至 29 道。", "The demo checks response status and citations. Combining delivery context with injury clues increased passes from 12 to 29 on 30 regression questions."],
-          ["另测 16 道新题，旧版通过 7 道，新版通过 10 道。仍有 2 次错误引用，下一步优先检查资料能否支持具体回答。", "On 16 additional questions, passes rose from 7 to 10. Two unsupported citations remain. The next priority is checking whether the source answers the specific question."],
           ["参与需求讨论，梳理客户经理从走访准备到报告复核的工作，标出待确认的行业规则。", "Mapped the loan officer’s workflow from visit planning to draft review and flagged unresolved industry rules during discovery."],
           ["公开方案用表单核对固定字段，拟由 AI 从访谈中提取候选值和原句，交由调查员确认。", "The concept uses forms for fixed fields and proposes AI extraction of values and supporting quotes for human review."],
-          ["30 道回归题", "30 regression questions"],
-          ["16 道新题", "16 additional questions"],
-          ["查看问答案例与评测 ↗", "Explore the case and results ↗"],
           ["成本最低的车辆可能赶不上交付时间。怎样让调度员看清取舍，又让财务能追溯到每趟任务？", "The lowest-cost vehicle may arrive late. How can dispatchers weigh trade-offs while keeping each trip traceable for finance?"],
           ["角色：项目负责人", "Role: Project Lead"],
           ["需求对接 · 方案比较 · 分期交付", "Discovery · Option comparison · Phased delivery"],
@@ -1446,7 +1413,19 @@
           ["一期交付派单、接单与回单审核。二期完成司机工资对账单，分段里程规则当时仍待确认。", "Phase one covered dispatch, acceptance, and receipt review. Phase two added wage statements while mileage allocation rules awaited confirmation."],
           ["Lumos AI 短剧创作", "Lumos AI for short dramas"],
           ["参与从剧本拆分到分镜生成的流程编排，接入多种图像和视频模型，让创作者看到生成进度，并参与排查客户反馈的失败任务。", "Helped orchestrate script-to-storyboard workflows, integrated image and video models, surfaced progress for creators, and investigated failed jobs reported by customers."],
-          ["回到顶部 ↑", "Back to top ↑"]
+          ["回到顶部 ↑", "Back to top ↑"],
+          ["企业导师项目", "Industry mentor project"],
+          ["平台为新就业群体提供权益问答与职业认证服务，在 3 个区县分批上线，覆盖 2 万+ 用户、2400+ 商户。", "The platform offers rights information and occupational verification for gig workers. Phased rollout covered three districts and counties, with 20,000+ users and 2,400+ merchants."],
+          ["角色：项目成员", "Role: Project contributor"],
+          ["知识库建设与问答评测 · OCR 接入与审核规则设计", "Knowledge base and Q&A evaluation · OCR integration and review rules"],
+          ["将 15 个权益主题拆成 80 个检索片段，接入小程序并保留来源。公开 Demo 离线评测中，回归题通过数从 12/30 提升至 29/30，新题从 7/16 提升至 10/16。", "Indexed 80 passages across 15 topics and linked mini-program answers to sources. In offline demo tests, passes rose from 12/30 to 29/30 on regression questions and from 7/16 to 10/16 on new questions."],
+          ["职业认证", "Occupational verification"],
+          ["接入 OCR，识别职业证件或自拍中工服上的文字。制定自动通过和转人工复核的规则，处理识别异常，支持多地上线与培训。", "Integrated OCR to read credentials and text on uniforms in selfies. Defined auto-approval and manual review rules, handled recognition errors, and supported training and rollout."],
+          ["查看平台案例与评测 ↗", "View case and evaluation ↗"],
+          ["参与短剧创作工具的流程编排，并在开源项目中复现和定位检索问题。", "Creative workflows for short dramas and retrieval debugging in an open-source project."],
+          ["权益智能问答与职业认证", "Rights Q&A and occupational verification"],
+          ["权益问答 · 建设知识库，接入来源引用，评测检索效果。", "Rights Q&A · Built the knowledge base, linked sources and evaluated retrieval."],
+          ["职业认证 · 接入 OCR，制定审核规则，支持转人工复核。", "Verification · Integrated OCR and defined rules for manual review."]
         ]);
 
         const attributeTranslations = new Map([
