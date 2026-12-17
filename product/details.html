@@ -1,0 +1,1522 @@
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="theme-color" content="#f7f9fa" />
+    <meta
+      name="description"
+      content="陈文哲的 B 端 AI 产品经理作品集，展示企业智能体、知识库问答、业务流程设计与交付实践。"
+    />
+    <meta property="og:type" content="website" />
+    <meta property="og:title" content="陈文哲 · B 端 AI 产品经理作品集" />
+    <meta
+      property="og:description"
+      content="从企业需求、产品原型到 AI 评测与阶段交付。"
+    />
+    <meta property="og:url" content="https://cwz-cyber.github.io/product/details.html" />
+    <meta property="og:image" content="https://cwz-cyber.github.io/assets/og-ai-product.png" />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="630" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:title" content="陈文哲 · B 端 AI 产品经理作品集" />
+    <meta
+      name="twitter:description"
+      content="从企业需求、产品原型到 AI 评测与阶段交付。"
+    />
+    <meta name="twitter:image" content="https://cwz-cyber.github.io/assets/og-ai-product.png" />
+    <title>陈文哲 · B 端 AI 产品经理作品集</title>
+    <link
+      rel="icon"
+      href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='32' fill='%23172129'/%3E%3Ctext x='32' y='40' text-anchor='middle' font-family='Georgia' font-size='25' fill='%23f5f3ee'%3ECW%3C/text%3E%3C/svg%3E"
+    />
+    <style>
+      :root {
+        --paper: #f5f3ee;
+        --paper-strong: #ece9e1;
+        --surface: rgba(255, 255, 255, 0.58);
+        --ink: #172129;
+        --muted: #667078;
+        --line: rgba(23, 33, 41, 0.14);
+        --line-strong: rgba(23, 33, 41, 0.24);
+        --orange: #f0643b;
+        --orange-soft: #f7d9cb;
+        --blue: #315ce8;
+        --blue-soft: #dfe6ff;
+        --green: #196753;
+        --green-soft: #dcebe4;
+        --purple: #6d4fd3;
+        --purple-soft: #e7e0f7;
+        --dark: #182423;
+        --shadow: 0 24px 70px rgba(23, 33, 41, 0.1);
+        --radius-lg: 28px;
+        --radius-md: 18px;
+      }
+
+      * { box-sizing: border-box; }
+      html { scroll-behavior: smooth; }
+
+      body {
+        margin: 0;
+        color: var(--ink);
+        background: var(--paper);
+        font-family: Inter, ui-sans-serif, -apple-system, BlinkMacSystemFont,
+          "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", sans-serif;
+        line-height: 1.65;
+        text-rendering: optimizeLegibility;
+      }
+
+      body::before {
+        position: fixed;
+        inset: 0;
+        z-index: -2;
+        pointer-events: none;
+        content: "";
+        opacity: 0.34;
+        background-image: radial-gradient(rgba(23, 33, 41, 0.14) 0.65px, transparent 0.65px);
+        background-size: 8px 8px;
+      }
+
+      body::after {
+        position: fixed;
+        top: -28rem;
+        right: -22rem;
+        z-index: -1;
+        width: 54rem;
+        height: 54rem;
+        pointer-events: none;
+        content: "";
+        background: rgba(240, 100, 59, 0.1);
+        border-radius: 50%;
+        filter: blur(4px);
+      }
+
+      a { color: inherit; text-decoration: none; }
+      img { display: block; max-width: 100%; }
+      button, a { -webkit-tap-highlight-color: transparent; }
+      button { font: inherit; }
+
+      :focus-visible {
+        outline: 3px solid rgba(49, 92, 232, 0.35);
+        outline-offset: 4px;
+      }
+
+      .skip-link {
+        position: fixed;
+        top: 12px;
+        left: 12px;
+        z-index: 100;
+        padding: 10px 14px;
+        color: white;
+        background: var(--ink);
+        border-radius: 8px;
+        transform: translateY(-160%);
+      }
+
+      .skip-link:focus { transform: translateY(0); }
+
+      .shell {
+        width: min(1180px, calc(100% - 40px));
+        margin: 0 auto;
+      }
+
+      .topbar-wrap {
+        position: sticky;
+        top: 0;
+        z-index: 50;
+        background: rgba(245, 243, 238, 0.88);
+        border-bottom: 1px solid var(--line);
+        backdrop-filter: blur(18px);
+      }
+
+      .topbar {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        min-height: 72px;
+      }
+
+      .brand {
+        display: inline-flex;
+        align-items: center;
+        gap: 11px;
+        font-family: "SFMono-Regular", Consolas, monospace;
+        font-size: 0.78rem;
+        font-weight: 800;
+        letter-spacing: 0.08em;
+        text-transform: uppercase;
+      }
+
+      .brand-mark {
+        display: grid;
+        width: 31px;
+        height: 31px;
+        place-items: center;
+        color: var(--paper);
+        background: var(--ink);
+        border-radius: 50%;
+        font-family: Georgia, serif;
+        font-size: 0.96rem;
+        letter-spacing: 0;
+      }
+
+      .nav {
+        display: flex;
+        align-items: center;
+        gap: 25px;
+        color: var(--muted);
+        font-size: 0.76rem;
+        font-weight: 750;
+      }
+
+      .nav a { transition: color 160ms ease; }
+      .nav a:hover { color: var(--orange); }
+
+      .lang-toggle {
+        display: inline-grid;
+        min-width: 38px;
+        height: 32px;
+        padding: 0 9px;
+        place-items: center;
+        color: var(--ink);
+        background: transparent;
+        border: 1px solid var(--line-strong);
+        border-radius: 999px;
+        cursor: pointer;
+        font-family: "SFMono-Regular", Consolas, monospace;
+        font-size: 0.68rem;
+        font-weight: 850;
+        letter-spacing: 0.04em;
+        transition: color 160ms ease, background 160ms ease, border-color 160ms ease;
+      }
+
+      .lang-toggle:hover {
+        color: white;
+        background: var(--orange);
+        border-color: var(--orange);
+      }
+
+      .nav-contact {
+        padding: 7px 12px;
+        color: var(--paper);
+        background: var(--ink);
+        border-radius: 999px;
+      }
+
+      .nav-contact:hover {
+        color: white !important;
+        background: var(--orange);
+      }
+
+      .hero {
+        display: grid;
+        grid-template-columns: minmax(0, 1.16fr) minmax(340px, 0.84fr);
+        gap: clamp(44px, 7vw, 96px);
+        align-items: center;
+        min-height: calc(100vh - 72px);
+        padding: 76px 0 92px;
+      }
+
+      .eyebrow, .kicker, .mono {
+        color: var(--orange);
+        font-family: "SFMono-Regular", Consolas, "Liberation Mono", monospace;
+        font-size: 0.68rem;
+        font-weight: 800;
+        letter-spacing: 0.13em;
+        text-transform: uppercase;
+      }
+
+      .availability {
+        display: inline-flex;
+        align-items: center;
+        gap: 9px;
+        color: var(--green);
+      }
+
+      .availability::before {
+        width: 8px;
+        height: 8px;
+        content: "";
+        background: #2ca77c;
+        border-radius: 50%;
+        box-shadow: 0 0 0 5px rgba(44, 167, 124, 0.12);
+      }
+
+      .hero h1 {
+        max-width: 760px;
+        margin: 23px 0 24px;
+        font-family: Georgia, "Songti SC", "STSong", serif;
+        font-size: clamp(3.7rem, 7.4vw, 7.1rem);
+        font-weight: 400;
+        letter-spacing: -0.075em;
+        line-height: 0.95;
+      }
+
+      .hero h1 em { color: var(--orange); font-style: normal; }
+
+      .hero-lead {
+        max-width: 660px;
+        margin: 0;
+        color: #48535a;
+        font-size: clamp(1.04rem, 1.6vw, 1.22rem);
+        line-height: 1.9;
+      }
+
+      .hero-actions {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 11px;
+        margin-top: 34px;
+      }
+
+      .button {
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        gap: 8px;
+        min-height: 45px;
+        padding: 10px 17px;
+        border: 1px solid var(--line-strong);
+        border-radius: 999px;
+        font-size: 0.82rem;
+        font-weight: 800;
+        transition: transform 160ms ease, background 160ms ease, color 160ms ease;
+      }
+
+      .button:hover { transform: translateY(-2px); }
+
+      .button-primary {
+        color: white;
+        background: var(--ink);
+        border-color: var(--ink);
+      }
+
+      .button-primary:hover { background: var(--orange); border-color: var(--orange); }
+      .button-ghost:hover { background: rgba(255, 255, 255, 0.7); }
+
+      .hero-tags {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 8px;
+        margin-top: 31px;
+      }
+
+      .tag {
+        display: inline-flex;
+        align-items: center;
+        min-height: 29px;
+        padding: 4px 9px;
+        color: #536068;
+        border: 1px solid var(--line);
+        border-radius: 7px;
+        font-family: "SFMono-Regular", Consolas, monospace;
+        font-size: 0.64rem;
+        font-weight: 650;
+      }
+
+      .hero-panel {
+        position: relative;
+        padding: 22px;
+        overflow: hidden;
+        color: #f4f3ed;
+        background: var(--dark);
+        border-radius: 30px;
+        box-shadow: var(--shadow);
+        transform: rotate(1.4deg);
+      }
+
+      .hero-panel::before {
+        position: absolute;
+        right: -150px;
+        bottom: -170px;
+        width: 380px;
+        height: 380px;
+        content: "";
+        border: 1px solid rgba(244, 243, 237, 0.12);
+        border-radius: 50%;
+      }
+
+      .panel-head {
+        position: relative;
+        z-index: 1;
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        padding-bottom: 17px;
+        color: rgba(244, 243, 237, 0.5);
+        border-bottom: 1px solid rgba(244, 243, 237, 0.14);
+        font-family: "SFMono-Regular", Consolas, monospace;
+        font-size: 0.62rem;
+        letter-spacing: 0.1em;
+        text-transform: uppercase;
+      }
+
+      .panel-profile {
+        position: relative;
+        z-index: 1;
+        display: grid;
+        grid-template-columns: 84px 1fr;
+        gap: 18px;
+        align-items: center;
+        padding: 29px 0 26px;
+      }
+
+      .avatar {
+        width: 84px;
+        height: 84px;
+        object-fit: cover;
+        border: 3px solid rgba(244, 243, 237, 0.74);
+        border-radius: 22px;
+        filter: grayscale(8%);
+      }
+
+      .panel-profile h2 {
+        margin: 0 0 5px;
+        font-family: Georgia, "Songti SC", serif;
+        font-size: 1.65rem;
+        font-weight: 400;
+      }
+
+      .panel-profile p {
+        margin: 0;
+        color: rgba(244, 243, 237, 0.58);
+        font-size: 0.75rem;
+      }
+
+      .build-log {
+        position: relative;
+        z-index: 1;
+        display: grid;
+        gap: 9px;
+      }
+
+      .log-line {
+        display: grid;
+        grid-template-columns: 74px 1fr;
+        gap: 13px;
+        padding: 12px 13px;
+        background: rgba(244, 243, 237, 0.055);
+        border: 1px solid rgba(244, 243, 237, 0.1);
+        border-radius: 11px;
+        font-family: "SFMono-Regular", Consolas, monospace;
+        font-size: 0.66rem;
+      }
+
+      .log-line span { color: #91deb9; }
+      .log-line strong { color: rgba(244, 243, 237, 0.78); font-weight: 600; }
+
+      .panel-foot {
+        position: relative;
+        z-index: 1;
+        display: flex;
+        justify-content: space-between;
+        gap: 20px;
+        margin-top: 26px;
+        padding-top: 18px;
+        color: rgba(244, 243, 237, 0.45);
+        border-top: 1px solid rgba(244, 243, 237, 0.14);
+        font-family: "SFMono-Regular", Consolas, monospace;
+        font-size: 0.6rem;
+        text-transform: uppercase;
+      }
+
+      .section { padding: 92px 0; border-top: 1px solid var(--line); }
+
+      .section-heading {
+        display: flex;
+        align-items: end;
+        justify-content: space-between;
+        gap: 40px;
+        margin-bottom: 43px;
+      }
+
+      .section-heading h2 {
+        max-width: 800px;
+        margin: 12px 0 0;
+        font-family: Georgia, "Songti SC", "STSong", serif;
+        font-size: clamp(2.4rem, 4.9vw, 4.8rem);
+        font-weight: 400;
+        letter-spacing: -0.065em;
+        line-height: 1.02;
+      }
+
+      .section-heading > p {
+        max-width: 360px;
+        margin: 0;
+        color: var(--muted);
+        font-size: 0.88rem;
+        line-height: 1.8;
+      }
+
+      .project-list { display: grid; gap: 20px; }
+
+      .project {
+        display: grid;
+        grid-template-columns: minmax(0, 0.82fr) minmax(0, 1.18fr);
+        overflow: hidden;
+        border: 1px solid var(--line);
+        border-radius: var(--radius-lg);
+        box-shadow: 0 10px 36px rgba(23, 33, 41, 0.055);
+      }
+
+      .project-copy {
+        display: flex;
+        flex-direction: column;
+        justify-content: space-between;
+        min-height: 515px;
+        padding: clamp(28px, 4.6vw, 52px);
+        background: rgba(255, 255, 255, 0.5);
+      }
+
+      .project:nth-child(2) .project-copy {
+        color: #f5f3f8;
+        background: #252533;
+      }
+
+      .project:nth-child(2) .project-copy p { color: rgba(245, 243, 248, 0.67); }
+      .project:nth-child(2) .kicker { color: #b8a7ff; }
+
+      .project-title {
+        margin: 17px 0 16px;
+        font-family: Georgia, "Songti SC", "STSong", serif;
+        font-size: clamp(2rem, 3.6vw, 3.5rem);
+        font-weight: 400;
+        letter-spacing: -0.055em;
+        line-height: 1.05;
+      }
+
+      .project-copy p {
+        margin: 0;
+        color: var(--muted);
+        font-size: 0.92rem;
+        line-height: 1.88;
+      }
+
+      .project-role {
+        margin-top: 31px;
+        padding-top: 22px;
+        border-top: 1px solid var(--line);
+      }
+
+      .project:nth-child(2) .project-role { border-color: rgba(245, 243, 248, 0.15); }
+      .project-role strong { display: block; margin-bottom: 6px; font-size: 0.9rem; }
+      .project-role span { color: var(--muted); font-size: 0.76rem; }
+      .project:nth-child(2) .project-role span { color: rgba(245, 243, 248, 0.54); }
+
+      .project-proof {
+        display: flex;
+        flex-direction: column;
+        justify-content: space-between;
+        min-height: 515px;
+        padding: clamp(27px, 4.5vw, 48px);
+        background: var(--green-soft);
+      }
+
+      .project:nth-child(2) .project-proof { background: var(--purple-soft); }
+
+      .contribution-list {
+        display: grid;
+        gap: 18px;
+        margin: 0;
+        padding: 0;
+        list-style: none;
+      }
+
+      .contribution-list li {
+        display: grid;
+        grid-template-columns: 32px 1fr;
+        gap: 13px;
+        color: #3f4c52;
+        font-size: 0.87rem;
+        line-height: 1.75;
+      }
+
+      .contribution-list b {
+        display: grid;
+        width: 29px;
+        height: 29px;
+        place-items: center;
+        color: var(--green);
+        border: 1px solid rgba(25, 103, 83, 0.25);
+        border-radius: 50%;
+        font-family: "SFMono-Regular", Consolas, monospace;
+        font-size: 0.58rem;
+      }
+
+      .project:nth-child(2) .contribution-list b {
+        color: var(--purple);
+        border-color: rgba(109, 79, 211, 0.25);
+      }
+
+      .flow {
+        display: grid;
+        grid-template-columns: repeat(4, 1fr);
+        gap: 7px;
+        margin-top: 38px;
+      }
+
+      .flow-step {
+        position: relative;
+        min-height: 104px;
+        padding: 13px 11px;
+        background: rgba(255, 255, 255, 0.46);
+        border: 1px solid rgba(23, 33, 41, 0.11);
+        border-radius: 12px;
+      }
+
+      .flow-step:not(:last-child)::after {
+        position: absolute;
+        top: 50%;
+        right: -8px;
+        z-index: 2;
+        width: 8px;
+        height: 1px;
+        content: "";
+        background: rgba(23, 33, 41, 0.34);
+      }
+
+      .flow-step span {
+        display: block;
+        margin-bottom: 19px;
+        color: var(--green);
+        font-family: "SFMono-Regular", Consolas, monospace;
+        font-size: 0.56rem;
+        text-transform: uppercase;
+      }
+
+      .project:nth-child(2) .flow-step span { color: var(--purple); }
+      .flow-step strong { font-size: 0.73rem; line-height: 1.35; }
+
+      .project-tags {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 7px;
+        margin-top: 30px;
+      }
+
+      .project-tags .tag { background: rgba(255, 255, 255, 0.38); }
+
+      .proof-grid {
+        display: grid;
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: 15px;
+      }
+
+      .proof-card {
+        display: flex;
+        flex-direction: column;
+        min-height: 350px;
+        padding: 28px;
+        border: 1px solid var(--line);
+        border-radius: var(--radius-md);
+        background: rgba(255, 255, 255, 0.52);
+      }
+
+      .proof-card:nth-child(2) { background: var(--blue-soft); }
+      .proof-card:nth-child(3) { background: var(--orange-soft); }
+
+      .proof-index {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        color: var(--muted);
+        font-family: "SFMono-Regular", Consolas, monospace;
+        font-size: 0.62rem;
+        text-transform: uppercase;
+      }
+
+      .proof-card h3 {
+        margin: 45px 0 13px;
+        font-family: Georgia, "Songti SC", serif;
+        font-size: 1.75rem;
+        font-weight: 400;
+        letter-spacing: -0.04em;
+        line-height: 1.15;
+      }
+
+      .proof-card p {
+        margin: 0;
+        color: var(--muted);
+        font-size: 0.84rem;
+        line-height: 1.8;
+      }
+
+      .proof-card .card-link {
+        display: inline-flex;
+        align-items: center;
+        gap: 7px;
+        margin-top: auto;
+        padding-top: 28px;
+        font-size: 0.76rem;
+        font-weight: 800;
+      }
+
+      .proof-card .card-link:hover { color: var(--orange); }
+      .timeline { border-top: 1px solid var(--line-strong); }
+
+      .timeline-item {
+        display: grid;
+        grid-template-columns: 170px 0.75fr 1.55fr;
+        gap: 32px;
+        padding: 27px 0;
+        border-bottom: 1px solid var(--line);
+      }
+
+      .timeline-date {
+        color: var(--muted);
+        font-family: "SFMono-Regular", Consolas, monospace;
+        font-size: 0.72rem;
+      }
+
+      .timeline-name strong { display: block; margin-bottom: 5px; font-size: 0.91rem; }
+      .timeline-name span { color: var(--muted); font-size: 0.75rem; }
+
+      .timeline-copy {
+        margin: 0;
+        color: #4c575e;
+        font-size: 0.84rem;
+        line-height: 1.8;
+      }
+
+      .skills-layout {
+        display: grid;
+        grid-template-columns: 1fr;
+        gap: 0;
+      }
+
+      .skills-intro {
+        display: grid;
+        grid-template-columns: minmax(0, 1.15fr) minmax(280px, 0.85fr);
+        gap: 0 clamp(32px, 5vw, 72px);
+        align-items: end;
+        margin-bottom: 34px;
+      }
+
+      .skills-intro .kicker { grid-column: 1 / -1; }
+
+      .skills-intro h2 {
+        margin: 16px 0 0;
+        font-family: Georgia, "Songti SC", serif;
+        font-size: clamp(2.2rem, 3.4vw, 3.2rem);
+        font-weight: 400;
+        letter-spacing: -0.04em;
+        line-height: 1.18;
+      }
+
+      .skills-intro p {
+        margin: 0 0 4px;
+        color: var(--muted);
+        font-size: 0.88rem;
+        line-height: 1.8;
+      }
+
+      .skill-table {
+        display: grid;
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        column-gap: clamp(32px, 5vw, 72px);
+        border-top: 1px solid var(--line-strong);
+      }
+
+      .skill-row {
+        padding: 22px 0 24px;
+        border-bottom: 1px solid var(--line);
+      }
+
+      .skill-row strong {
+        display: block;
+        margin-bottom: 8px;
+        font-size: 0.88rem;
+      }
+
+      .skill-row span {
+        color: var(--muted);
+        font-family: "SFMono-Regular", Consolas, monospace;
+        font-size: 0.79rem;
+        line-height: 1.75;
+      }
+
+      .education {
+        display: grid;
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: clamp(32px, 5vw, 72px);
+        margin-top: 34px;
+        border-top: 1px solid var(--line-strong);
+      }
+
+      .education-card {
+        padding: 18px 0 0;
+      }
+
+      .education-card span {
+        color: var(--orange);
+        font-family: "SFMono-Regular", Consolas, monospace;
+        font-size: 0.64rem;
+      }
+
+      .education-card h3 { margin: 10px 0 6px; font-size: 1rem; }
+
+      .education-card p {
+        margin: 0;
+        color: var(--muted);
+        font-size: 0.79rem;
+        line-height: 1.7;
+      }
+
+      .contact {
+        display: grid;
+        grid-template-columns: 1.15fr 0.85fr;
+        gap: 50px;
+        align-items: end;
+        padding: 102px 0 112px;
+        border-top: 1px solid var(--line);
+      }
+
+      .contact h2 {
+        max-width: 760px;
+        margin: 12px 0 0;
+        font-family: Georgia, "Songti SC", serif;
+        font-size: clamp(3rem, 6vw, 6rem);
+        font-weight: 400;
+        letter-spacing: -0.075em;
+        line-height: 0.98;
+      }
+
+      .contact h2 em { color: var(--orange); font-style: normal; }
+
+      .contact-side {
+        max-width: 390px;
+        justify-self: end;
+      }
+
+      .contact-side p {
+        margin: 0 0 24px;
+        color: var(--muted);
+        font-size: 0.9rem;
+        line-height: 1.85;
+      }
+
+      .contact-links { display: grid; gap: 9px; }
+
+      .contact-links a {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        gap: 20px;
+        padding: 14px 0;
+        border-bottom: 1px solid var(--line);
+        font-size: 0.82rem;
+        font-weight: 800;
+      }
+
+      .contact-links a:hover { color: var(--orange); }
+
+      .footer {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        min-height: 72px;
+        color: var(--muted);
+        border-top: 1px solid var(--line);
+        font-family: "SFMono-Regular", Consolas, monospace;
+        font-size: 0.65rem;
+        letter-spacing: 0.06em;
+        text-transform: uppercase;
+      }
+
+      .footer a { color: var(--orange); font-weight: 800; }
+
+      @media (max-width: 920px) {
+        .hero, .project, .skills-layout, .contact { grid-template-columns: 1fr; }
+        .hero { min-height: auto; }
+        .hero-panel { width: min(100%, 620px); justify-self: center; }
+        .project-copy, .project-proof { min-height: auto; }
+        .proof-grid { grid-template-columns: repeat(2, 1fr); }
+
+        .contact-side { max-width: 560px; justify-self: start; }
+      }
+
+      @media (max-width: 700px) {
+        .shell { width: min(100% - 28px, 1180px); }
+        .topbar { min-height: 64px; }
+        .brand span:last-child { display: none; }
+
+        .nav {
+          max-width: calc(100vw - 90px);
+          gap: 16px;
+          overflow-x: auto;
+          scrollbar-width: none;
+        }
+
+        .nav::-webkit-scrollbar { display: none; }
+        .nav a:nth-child(3), .nav a:nth-child(4) { display: none; }
+        .hero { padding: 55px 0 72px; }
+        .hero h1 { font-size: clamp(3.25rem, 18vw, 5.4rem); }
+        .hero-panel { padding: 17px; transform: none; }
+        .panel-profile { grid-template-columns: 68px 1fr; }
+
+        .avatar {
+          width: 68px;
+          height: 68px;
+          border-radius: 18px;
+        }
+
+        .log-line { grid-template-columns: 64px 1fr; font-size: 0.61rem; }
+        .section { padding: 70px 0; }
+        .section-heading { display: block; margin-bottom: 29px; }
+        .section-heading > p { margin-top: 18px; }
+        .project-copy, .project-proof { padding: 27px 22px; }
+        .flow { grid-template-columns: repeat(2, 1fr); }
+        .flow-step:not(:last-child)::after { display: none; }
+        .proof-grid, .education { grid-template-columns: 1fr; }
+        .proof-card:last-child { grid-column: auto; }
+        .proof-card { min-height: 295px; }
+        .timeline-item { grid-template-columns: 1fr; gap: 8px; }
+        .skill-row { grid-template-columns: 1fr; gap: 6px; }
+        .contact { padding: 74px 0 82px; }
+
+        .footer {
+          display: block;
+          padding: 18px 0;
+          line-height: 1.8;
+        }
+
+        .footer a { display: block; }
+      }
+
+      @media (prefers-reduced-motion: reduce) {
+        html { scroll-behavior: auto; }
+        *, *::before, *::after {
+          transition-duration: 0.01ms !important;
+          animation-duration: 0.01ms !important;
+          animation-iteration-count: 1 !important;
+        }
+      }
+
+      html { scroll-padding-top: 80px; }
+
+      /* Portfolio visual refresh */
+      :root {
+        --paper: #f7f9fa;
+        --paper-strong: #edf2f4;
+        --surface: #fff;
+        --ink: #19303e;
+        --muted: #647782;
+        --line: rgba(25, 48, 62, 0.12);
+        --line-strong: rgba(25, 48, 62, 0.2);
+        --orange: #137785;
+        --orange-soft: #ebf5f6;
+        --blue: #376fb0;
+        --blue-soft: #edf3fa;
+        --green: #176e68;
+        --green-soft: #edf7f5;
+        --purple: #625c9f;
+        --purple-soft: #f1f0fa;
+        --dark: #193949;
+        --shadow: 0 20px 48px rgba(25, 48, 62, 0.12);
+        --radius-lg: 20px;
+        --radius-md: 16px;
+      }
+
+      body::before, body::after, .hero-panel::before { display: none; }
+      .shell { width: min(1120px, calc(100% - 48px)); }
+      .topbar-wrap { background: rgba(255, 255, 255, 0.92); }
+      .topbar { min-height: 68px; }
+      .brand { font-family: inherit; font-size: 0.8rem; letter-spacing: 0.025em; }
+      .brand-mark { background: var(--orange); border-radius: 9px; font-family: inherit; font-weight: 800; }
+      .nav { font-size: 0.82rem; }
+      .nav-contact { border-radius: 8px; }
+
+      .hero {
+        grid-template-columns: minmax(0, 1.12fr) minmax(320px, 0.88fr);
+        gap: clamp(36px, 5vw, 70px);
+        min-height: auto;
+        padding: 94px 0 86px;
+      }
+      .eyebrow, .kicker, .mono { font-size: 0.7rem; letter-spacing: 0.09em; }
+      .hero h1 {
+        margin: 24px 0 22px;
+        font-family: inherit;
+        font-size: clamp(3.4rem, 5.8vw, 5.5rem);
+        font-weight: 800;
+        letter-spacing: -0.055em;
+        line-height: 1.12;
+      }
+      .hero-lead { color: var(--muted); font-size: 1rem; line-height: 1.85; }
+      .hero-actions { margin-top: 28px; }
+      .button { border-radius: 9px; font-size: 0.82rem; }
+      .button-primary { background: var(--orange); border-color: var(--orange); }
+      .button-primary:hover { background: #0d5f6b; border-color: #0d5f6b; }
+      .button-ghost { background: #fff; }
+      .hero-tags { margin-top: 22px; }
+      .tag {
+        min-height: 28px;
+        padding: 3px 10px;
+        background: #fff;
+        border-radius: 7px;
+        font-family: inherit;
+        font-size: 0.7rem;
+      }
+
+      .hero-panel {
+        padding: 26px;
+        background: var(--dark);
+        border-radius: 20px;
+        transform: none;
+      }
+      .panel-profile { padding: 25px 0 22px; }
+      .panel-profile h2 { font-family: inherit; font-size: 1.4rem; font-weight: 750; }
+      .log-line { font-family: inherit; font-size: 0.73rem; }
+      .log-line span { color: #93ddd1; font-family: "SFMono-Regular", Consolas, monospace; }
+
+      .section { padding: 76px 0; }
+      .section-heading { margin-bottom: 32px; }
+      .section-heading h2, .skills-intro h2, .contact h2 {
+        font-family: inherit;
+        font-weight: 750;
+        letter-spacing: -0.045em;
+        line-height: 1.18;
+      }
+      .section-heading h2 { font-size: clamp(2rem, 3.5vw, 3.4rem); }
+      .section-heading > p { line-height: 1.7; }
+      .project-list { gap: 18px; }
+      .module-summary h4 { display:flex; flex-wrap:wrap; align-items:baseline; justify-content:space-between; gap:4px 12px; font-size:1rem; margin:0; }
+      .module-summary small { color:var(--green); font:600 .76rem/1.6 ui-monospace,monospace; }
+      .module-summary p { color:var(--muted); font-size:.88rem; margin:7px 0 0; line-height:1.75; }
+      .module-summary + .module-summary { border-top:1px solid var(--line); padding-top:18px; }
+      .project { grid-template-columns: minmax(0, 0.86fr) minmax(0, 1.14fr); box-shadow: 0 8px 28px rgba(25, 48, 62, 0.04); }
+      .project-copy, .project-proof { min-height: 0; padding: clamp(27px, 3.1vw, 38px); }
+      .project-copy { background: #fff; }
+      .project:nth-child(2) .project-copy { color: var(--ink); background: #fff; }
+      .project:nth-child(2) .project-copy p, .project:nth-child(2) .project-role span { color: var(--muted); }
+      .project:nth-child(2) .project-role { border-color: var(--line); }
+      .project:nth-child(2) .kicker { color: var(--orange); }
+      .project-title {
+        margin: 13px 0 14px;
+        font-family: inherit;
+        font-size: clamp(1.8rem, 2.8vw, 2.55rem);
+        font-weight: 750;
+        letter-spacing: -0.04em;
+        line-height: 1.22;
+      }
+      .project-copy p { line-height: 1.76; }
+      .project-role { margin-top: 24px; padding-top: 18px; }
+      .project-proof { gap: 22px; }
+      .project:nth-child(3) .project-proof { background: #f2f6f9; }
+      .contribution-list { gap: 12px; }
+      .contribution-list li { font-size: 0.83rem; line-height: 1.65; }
+      .flow {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 8px 20px;
+        margin-top: 16px;
+        padding-top: 17px;
+        border-top: 1px solid var(--line);
+      }
+      .flow-step {
+        min-height: 0;
+        padding: 0 10px 0 0;
+        background: transparent;
+        border: 0;
+        border-radius: 0;
+      }
+      .flow-step span { display: none; }
+      .flow-step strong { font-size: 0.72rem; font-weight: 700; }
+      .flow-step:not(:last-child)::after {
+        top: 3px;
+        right: -9px;
+        width: auto;
+        height: auto;
+        content: "→";
+        color: var(--muted);
+        background: none;
+      }
+      .project-tags { margin-top: 17px; }
+      .project-tags .tag { background: rgba(255, 255, 255, 0.7); }
+
+      .proof-card { min-height: 265px; padding: 25px; background: #fff; }
+      .proof-card h3 { margin: 27px 0 10px; font-family: inherit; font-size: 1.42rem; font-weight: 750; letter-spacing: -0.03em; }
+      .proof-card .card-link { padding-top: 18px; }
+      .timeline-item { padding: 21px 0; }
+      .skills-intro h2 { font-size: clamp(2.2rem, 3.4vw, 3.2rem); }
+      .skill-row span { font-family: inherit; font-size: 0.8rem; }
+      .education-card { background: transparent; border: 0; }
+      .contact { padding: 76px 0 88px; }
+      .contact h2 { font-size: clamp(2.8rem, 5vw, 5rem); }
+
+      @media (max-width: 920px) {
+        .hero, .project, .skills-layout, .contact { grid-template-columns: 1fr; }
+        .hero { padding: 68px 0 72px; }
+        .project-copy, .project-proof { min-height: 0; }
+        .skills-intro { grid-template-columns: 1fr; gap: 0; }
+        .skills-intro .kicker { grid-column: auto; }
+        .skills-intro p { max-width: 620px; margin-top: 16px; }
+      }
+      @media (max-width: 700px) {
+        .shell { width: min(100% - 28px, 1120px); }
+        .hero { gap: 32px; padding: 52px 0 58px; }
+        .hero h1 { font-size: clamp(2.75rem, 11.5vw, 4.3rem); }
+        .hero-panel { padding: 20px; }
+        .section { padding: 56px 0; }
+        .section-heading h2 { font-size: 2rem; }
+        .project-copy, .project-proof { padding: 25px 21px; }
+        .project-title { font-size: 1.9rem; }
+        .flow-step:not(:last-child)::after { display: block; }
+        .proof-card { min-height: 220px; }
+        .skill-table, .education { grid-template-columns: 1fr; }
+        .skills-intro { margin-bottom: 28px; }
+        .education { gap: 18px; }
+        .contact { padding: 60px 0 70px; }
+      }
+    </style>
+  <link rel="stylesheet" href="../site-theme.css?v=20261214b">
+  </head>
+  <body>
+    <a class="skip-link" href="#main">跳到主要内容</a>
+
+    <div class="topbar-wrap">
+      <header class="topbar shell">
+        <a class="brand" href="./index.html" aria-label="返回产品作品集">
+          <span class="brand-mark">CW</span>
+          <span>陈文哲作品集</span>
+        </a>
+        <nav class="nav" aria-label="页面导航">
+          <a href="#work">代表项目</a>
+          <a href="#proof">更多实践</a>
+          <a href="#experience">项目经历</a>
+          <a href="#skills">技能</a>
+          <button class="lang-toggle" id="language-toggle" type="button" aria-label="Switch to English" title="English">EN</button>
+          <a class="nav-contact" href="#contact">联系我</a>
+        </nav>
+      </header>
+    </div>
+
+    <main id="main">
+      <section class="hero shell" id="top" aria-labelledby="hero-title">
+        <div>
+          <div class="eyebrow availability">2027 届硕士 · 校招求职方向</div>
+          <h1 id="hero-title">陈文哲<br /><em>B 端 AI 产品经理</em></h1>
+          <p class="hero-lead">
+            计算机本科，2027 届硕士。做过权益问答检索评测，参与贷前调查辅助方案设计，负责运输调度项目的分期交付。希望继续做企业智能体和知识库产品。
+          </p>
+          <div class="hero-actions">
+            <a class="button button-primary" href="#work">查看代表项目 ↓</a>
+            <a class="button button-ghost" href="https://github.com/cwz-cyber" target="_blank" rel="noopener noreferrer">GitHub ↗</a>
+            <a class="button button-ghost" href="mailto:15628923278@163.com">邮件联系 ↗</a>
+          </div>
+          <div class="hero-tags" aria-label="核心能力方向">
+            <span class="tag">需求调研</span><span class="tag">原型与验收</span>
+            <span class="tag">AI 效果评测</span><span class="tag">业务流程设计</span>
+          </div>
+        </div>
+
+        <aside class="hero-panel" aria-label="个人能力概览">
+          <div class="panel-head">
+            <span>profile / focus</span><span class="availability">available</span>
+          </div>
+          <div class="panel-profile">
+            <img class="avatar" src="https://avatars.githubusercontent.com/u/185365766?v=4" alt="陈文哲的 GitHub 头像" width="84" height="84" />
+            <div><h2>陈文哲</h2><p>B 端 AI 产品经理</p></div>
+          </div>
+          <div class="build-log" aria-label="能力构建记录">
+            <div class="log-line"><span>[solution]</span><strong>需求梳理与原型设计</strong></div>
+            <div class="log-line"><span>[ai]</span><strong>知识库问答与回归评测</strong></div>
+            <div class="log-line"><span>[delivery]</span><strong>企业流程设计与分期交付</strong></div>
+            <div class="log-line"><span>[tech]</span><strong>Go / Python 接口与系统集成</strong></div>
+          </div>
+          <div class="panel-foot"><span>Hebei · China</span><span>master · 2027</span></div>
+        </aside>
+      </section>
+
+      <section class="section shell" id="work" aria-labelledby="work-title">
+        <div class="section-heading">
+          <div><div class="kicker">01 / selected work</div><h2 id="work-title">三个项目中的产品决策</h2></div>
+          <p>问答何时该追问，调查材料如何核对，派车时谁做决定？</p>
+        </div>
+
+        <div class="project-list">
+          <article class="project" aria-labelledby="nuanxin-wiki-title">
+            <div class="project-copy">
+              <div>
+                <div class="kicker">2025.04 — 2026.09 / 企业导师项目</div>
+                <h3 class="project-title" id="nuanxin-wiki-title">暖心社区服务平台</h3>
+                <p>参与平台在北京市朝阳区、海淀区及浙江省舟山市普陀区的分批上线与培训。平台面向新就业群体，覆盖 2 万+ 用户、2400+ 商户。</p>
+              </div>
+              <div class="project-role"><strong>角色：项目成员</strong><span>知识库建设与问答评测 · OCR 接入与审核规则设计</span></div>
+            </div>
+            <div class="project-proof">
+              <div class="module-summary">
+                <h4><span>暖心权益智能问答</span><small>2026.08 — 2026.09</small></h4>
+                <p>将 15 个权益主题拆成 80 个检索片段，接入小程序并保留来源。公开 Demo 离线评测中，回归题通过数从 12/30 提升至 29/30，新题从 7/16 提升至 10/16。</p>
+              </div>
+              <div class="module-summary">
+                <h4><span>职业认证</span><small>2025.10 — 2026.01</small></h4>
+                <p>接入 OCR，识别职业证件或自拍中工服上的文字。制定自动通过和转人工复核的规则，处理识别异常，支持多地上线与培训。</p>
+              </div>
+              <div><a class="button button-primary" href="../nuanxin-rights.html?from=product">查看平台案例与评测 ↗</a></div>
+            </div>
+          </article>
+
+          <article class="project" aria-labelledby="credit-agent-title">
+            <div class="project-copy">
+              <div>
+                <div class="kicker">2026.10 — 至今 / 导师团队横向项目</div>
+                <h3 class="project-title" id="credit-agent-title">信调智能体<br />贷前调查辅助工作台</h3>
+                <p>客户经理访谈时听到的数字和清单不一致，报告该怎么写？团队项目正在开发，以下为使用模拟材料重构的公开原型。</p>
+              </div>
+              <div class="project-role"><strong>角色：参与需求调研与产品方案</strong><span>需求拆解 · MVP 范围 · 交互原型 · 验收用例</span></div>
+            </div>
+            <div class="project-proof">
+              <ul class="contribution-list">
+                <li><b>01</b><span>参与需求讨论，梳理客户经理从走访准备到报告复核的工作，标出待确认的行业规则。</span></li>
+                <li><b>02</b><span>公开方案用表单核对固定字段，拟由 AI 从访谈中提取候选值和原句，交由调查员确认。</span></li>
+                <li><b>03</b><span>实测冲突、一致、缺失与负数 4 类输入。访谈记为 12 台、清单列出 10 台时，草稿保留两处来源并标记待核实。</span></li>
+              </ul>
+              <div>
+                <div class="flow" aria-label="信调智能体产品流程">
+                  <div class="flow-step"><span>01 / prep</span><strong>调查准备</strong></div>
+                  <div class="flow-step"><span>02 / visit</span><strong>现场访谈</strong></div>
+                  <div class="flow-step"><span>03 / check</span><strong>证据核对</strong></div>
+                  <div class="flow-step"><span>04 / draft</span><strong>草稿审核</strong></div>
+                </div>
+                <div class="project-tags"><span class="tag">产品方案</span><span class="tag">模拟原型</span><span class="tag">人工审核</span></div>
+                <div style="display:flex;flex-wrap:wrap;gap:10px;margin-top:22px">
+                  <a class="button button-primary" href="../credit-workbench.html">体验交互原型 ↗</a>
+                  <a class="button button-ghost" href="../credit-investigation.html?from=product">查看完整案例 ↗</a>
+                </div>
+              </div>
+            </div>
+          </article>
+
+          <article class="project" aria-labelledby="tongli-title">
+            <div class="project-copy">
+              <div>
+                <div class="kicker">2026.07 — 2026.11 / 导师团队横向项目</div>
+                <h3 class="project-title" id="tongli-title">同利气体<br />运输调度与对账</h3>
+                <p>成本最低的车辆可能赶不上交付时间。怎样让调度员看清取舍，又让财务能追溯到每趟任务？</p>
+              </div>
+              <div class="project-role"><strong>角色：项目负责人</strong><span>需求对接 · 方案比较 · 分期交付</span></div>
+            </div>
+            <div class="project-proof">
+              <ul class="contribution-list">
+                <li><b>01</b><span>我把预计送达时间、成本和风险放在一起供调度员比较，紧急订单先判断能否按时送达。</span></li>
+                <li><b>02</b><span>团队把司机收车和后台审核分开，允许先收车后补回单，避免等待单据影响车辆状态。</span></li>
+                <li><b>03</b><span>一期交付派单、接单与回单审核。二期完成司机工资对账单，分段里程规则当时仍待确认。</span></li>
+              </ul>
+              <div>
+                <div class="flow" aria-label="同利调度流程">
+                  <div class="flow-step"><span>01 / order</span><strong>订单进入</strong></div>
+                  <div class="flow-step"><span>02 / dispatch</span><strong>调度派单</strong></div>
+                  <div class="flow-step"><span>03 / accept</span><strong>司机接单</strong></div>
+                  <div class="flow-step"><span>04 / review</span><strong>回单审核</strong></div>
+                </div>
+                <div class="project-tags"><span class="tag">调度决策</span><span class="tag">任务状态</span><span class="tag">工资对账</span></div>
+                <a class="button button-primary" href="../tongli-transport.html?from=product" style="margin-top:22px">查看同利案例 ↗</a>
+              </div>
+            </div>
+          </article>
+        </div>
+      </section>
+
+      <section class="section shell" id="proof" aria-labelledby="proof-title">
+        <div class="section-heading">
+          <div><div class="kicker">02 / delivery proof</div><h2 id="proof-title">其他产品与技术实践</h2></div>
+          <p>参与短剧创作工具的流程编排，并在开源项目中复现和定位检索问题。</p>
+        </div>
+
+        <div class="proof-grid">
+          <article class="proof-card">
+            <div class="proof-index"><span>multimodal AI</span><span>01</span></div>
+            <h3>Lumos AI 短剧创作</h3>
+            <p>参与从剧本拆分到分镜生成的流程编排，接入多种图像和视频模型，让创作者看到生成进度，并参与排查客户反馈的失败任务。</p>
+            <a class="card-link" href="#experience">查看项目经历 <span>↓</span></a>
+          </article>
+          <article class="proof-card">
+            <div class="proof-index"><span>open source</span><span>02</span></div>
+            <h3>OpenViking 问题定位</h3>
+            <p>在真实环境中复现语义检索异常，定位目录摘要抽取将 Markdown 分隔线写入 sidecar 的根因，并提交完整复现步骤与原因分析。</p>
+            <a class="card-link" href="https://github.com/volcengine/OpenViking/issues/4336" target="_blank" rel="noopener noreferrer">查看 Issue #4336 <span>↗</span></a>
+          </article>
+        </div>
+      </section>
+
+      <section class="section shell" id="experience" aria-labelledby="experience-title">
+        <div class="section-heading">
+          <div><div class="kicker">03 / experience</div><h2 id="experience-title">项目经历与个人贡献</h2></div>
+        </div>
+        <div class="timeline">
+          <article class="timeline-item">
+            <div class="timeline-date">2026.07 — 2026.11</div>
+            <div class="timeline-name"><strong>同利气体数字化运营平台</strong><span>项目负责人</span></div>
+            <p class="timeline-copy">对接调度、司机和财务的需求，设计派车方案比较，协调一期交付及后续核算需求确认。</p>
+          </article>
+          <article class="timeline-item">
+            <div class="timeline-date">2025.07 — 2026.11</div>
+            <div class="timeline-name"><strong>WIOC 数字化运营平台</strong><span>Lark 流程配置与交付</span></div>
+            <p class="timeline-copy">参与企业导师项目，将线下流程转成 Lark 审批和台账，编写中英双语操作材料，支持客户试用与交接。</p>
+          </article>
+          <article class="timeline-item">
+            <div class="timeline-date">2025.04 — 2026.09</div>
+            <div class="timeline-name"><strong>暖心社区服务平台</strong><span>权益智能问答与职业认证</span></div>
+            <p class="timeline-copy"><span>权益问答 · 建设知识库，接入来源引用，评测检索效果。</span><br /><span>职业认证 · 接入 OCR，制定审核规则，支持转人工复核。</span></p>
+          </article>
+          <article class="timeline-item">
+            <div class="timeline-date">2025.12 — 2026.05</div>
+            <div class="timeline-name"><strong>Lumos AI</strong><span>AI 创作流程编排</span></div>
+            <p class="timeline-copy">参与编排剧本到分镜的创作流程，接入多模型服务，支持生成进度回传和线上异常处理。</p>
+          </article>
+        </div>
+      </section>
+
+      <section class="section shell" id="skills" aria-labelledby="skills-title">
+        <div class="skills-layout">
+          <div class="skills-intro">
+            <div class="kicker">04 / capabilities</div>
+            <h2 id="skills-title">产品能力与技术基础</h2>
+            <p>把需求落实到流程、原型和验收标准，用技术实践判断方案是否可交付。</p>
+          </div>
+          <div class="skill-table" aria-label="专业技能">
+            <div class="skill-row"><strong>产品设计与交付</strong><span>需求调研 · 流程设计 · MVP 范围 · 交互原型 · 验收用例 · 用户培训</span></div>
+            <div class="skill-row"><strong>AI 应用</strong><span>LangGraph · Dify · RAG · Agent · Agent Skills · OpenAI 兼容 API</span></div>
+            <div class="skill-row"><strong>检索与评估</strong><span>固定题集 · 回归评测 · 来源核验 · 失败样例分析</span></div>
+            <div class="skill-row"><strong>后端开发</strong><span>Go · Python · Gin · FastAPI · GORM · RESTful API · SSE</span></div>
+            <div class="skill-row"><strong>数据与中间件</strong><span>MySQL · Redis · Elasticsearch · SQLite · 对象存储</span></div>
+            <div class="skill-row"><strong>工程实践</strong><span>Docker · Git · Linux · Langfuse · Sentry · 联调排障 · 技术文档</span></div>
+          </div>
+          <div class="education" aria-label="教育背景">
+            <article class="education-card">
+              <span>2024.09 — 2027.06</span><h3>河北建筑工程学院 · 硕士</h3>
+              <p>机械专业 · 人工智能研究方向</p>
+            </article>
+            <article class="education-card">
+              <span>2019.09 — 2023.06</span><h3>齐鲁师范学院 · 本科</h3>
+              <p>计算机科学与技术｜数据结构、数据库、操作系统与计算机网络</p>
+            </article>
+          </div>
+        </div>
+      </section>
+
+      <section class="contact shell" id="contact" aria-labelledby="contact-title">
+        <div><div class="kicker">05 / contact</div><h2 id="contact-title">校招<em>联系</em></h2></div>
+        <div class="contact-side">
+          <p>主投 B 端 AI 产品经理校招，关注企业智能体、知识库问答和业务流程自动化。欢迎通过邮箱联系。</p>
+          <div class="contact-links">
+            <a href="mailto:15628923278@163.com"><span>Email</span><span>15628923278@163.com ↗</span></a>
+            <a href="https://github.com/cwz-cyber" target="_blank" rel="noopener noreferrer"><span>GitHub</span><span>@cwz-cyber ↗</span></a>
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <footer class="footer shell">
+      <span>© 2026 CHEN WENZHE · B2B AI PRODUCT PORTFOLIO</span>
+      <a href="#top">回到顶部 ↑</a>
+    </footer>
+
+    <script>
+      (() => {
+        const translations = new Map([
+          ["参与企业导师项目，将线下流程转成 Lark 审批和台账，编写中英双语操作材料，支持客户试用与交接。", "As a contributor to an industry mentor’s project, I moved paper workflows to Lark, prepared bilingual guides, and supported trials and handover."],
+          ["实测冲突、一致、缺失与负数 4 类输入。访谈记为 12 台、清单列出 10 台时，草稿保留两处来源并标记待核实。", "Tested conflicting, equal, missing, and negative counts. If the interview says 12 and the list says 10, the draft preserves both sources for review."],
+          ["客户经理访谈时听到的数字和清单不一致，报告该怎么写？团队项目正在开发，以下为使用模拟材料重构的公开原型。", "What should go into a report when interview and inventory counts conflict? The team project is in development. This public prototype uses fictional materials."],
+          ["2026.07 — 2026.11 / 导师团队横向项目", "Jul–Nov 2026 / Faculty-led client project"],
+          ["2026.10 — 至今 / 导师团队横向项目", "Oct 2026 — Present / Faculty-led client project"],
+          ["业务流程设计", "Workflow Design"],
+          ["AI 效果评测", "AI Evaluation"],
+          ["原型与验收", "Prototypes & Acceptance"],
+          ["需求调研", "Requirements Research"],
+          ["陈文哲作品集", "Chen Wenzhe · Portfolio"],
+          ["跳到主要内容", "Skip to main content"],
+          ["代表项目", "Work"],
+          ["工程实践", "Engineering Practice"],
+          ["项目经历", "Project Experience"],
+          ["技能", "Skills"],
+          ["联系我", "Contact"],
+          ["2027 届硕士 · 校招求职方向", "Master's Candidate 2027 · Campus Recruitment"],
+          ["查看代表项目 ↓", "View selected work ↓"],
+          ["邮件联系 ↗", "Email me ↗"],
+          ["陈文哲", "Chen Wenzhe"],
+          ["B 端 AI 产品经理", "B2B AI Product Manager"],
+          ["需求梳理与原型设计", "Requirements and prototyping"],
+          ["知识库问答与回归评测", "Knowledge-base Q&A and regression evaluation"],
+          ["企业流程设计与分期交付", "Enterprise workflow design and phased delivery"],
+          ["Go / Python 接口与系统集成", "Go/Python APIs and system integration"],
+          ["master · 2027", "Master's · 2027"],
+          ["信调智能体", "Credit Investigation Assistant"],
+          ["贷前调查辅助工作台", "Pre-loan Investigation Workbench"],
+          ["角色：参与需求调研与产品方案", "Role: Requirements Research and Product Concept Contributor"],
+          ["需求拆解 · MVP 范围 · 交互原型 · 验收用例", "Problem Framing · MVP Scope · Prototype · Acceptance Cases"],
+          ["调查准备", "Prepare"],
+          ["现场访谈", "Visit"],
+          ["证据核对", "Check"],
+          ["草稿审核", "Review"],
+          ["产品方案", "Product Concept"],
+          ["模拟原型", "Mock Prototype"],
+          ["人工审核", "Human Review"],
+          ["体验交互原型 ↗", "Try the interactive prototype ↗"],
+          ["查看完整案例 ↗", "View full case ↗"],
+          ["查看项目经历", "View project experience"],
+          ["OpenViking 问题定位", "OpenViking Bug Investigation"],
+          ["在真实环境中复现语义检索异常，定位目录摘要抽取将 Markdown 分隔线写入 sidecar 的根因，并提交完整复现步骤与原因分析。", "Reproduced a semantic-search failure in a real environment, traced it to Markdown separators leaking into a sidecar during directory-summary extraction, and submitted a complete reproduction and root-cause analysis."],
+          ["查看 Issue #4336", "View Issue #4336"],
+          ["项目经历与个人贡献", "Project Experience and Contributions"],
+          ["2026.08 — 2026.09", "Aug–Sep 2026"],
+          ["知识库建设与问答评测", "Knowledge Base Curation and Q&A Evaluation"],
+          ["2026.07 — 2026.11", "Jul–Nov 2026"],
+          ["同利气体数字化运营平台", "Tongli Gas Digital Operations Platform"],
+          ["项目负责人", "Project Lead"],
+          ["对接调度、司机和财务的需求，设计派车方案比较，协调一期交付及后续核算需求确认。", "Aligned dispatchers, drivers, and finance on requirements, designed dispatch-option comparisons, and coordinated first-phase delivery and follow-up reconciliation requirements."],
+          ["AI 创作流程编排", "AI Creative Workflow Orchestration"],
+          ["参与编排剧本到分镜的创作流程，接入多模型服务，支持生成进度回传和线上异常处理。", "Helped implement script-to-storyboard workflows, integrated multiple model services, and supported progress updates and production troubleshooting."],
+          ["2025.07 — 2026.11", "Jul 2025 — Nov 2026"],
+          ["WIOC 数字化运营平台", "WIOC Digital Operations Platform"],
+          ["Lark 流程配置与交付", "Lark Workflow Configuration and Delivery"],
+          ["2025.10 — 2026.01", "Oct 2025 – Jan 2026"],
+          ["暖心社区服务平台", "Nuanxin Community Service Platform"],
+          ["产品能力与技术基础", "Product Skills and Technical Foundations"],
+          ["把需求落实到流程、原型和验收标准，用技术实践判断方案是否可交付。", "I translate requirements into workflows, prototypes, and acceptance criteria, and use technical experience to assess what can be delivered."],
+          ["河北建筑工程学院 · 硕士", "Hebei University of Architecture · Master's"],
+          ["机械专业 · 人工智能研究方向", "Mechanical Engineering · Research focus in Artificial Intelligence"],
+          ["齐鲁师范学院 · 本科", "Qilu Normal University · Bachelor's"],
+          ["计算机科学与技术｜数据结构、数据库、操作系统与计算机网络", "Computer Science and Technology | Data Structures, Databases, Operating Systems, and Computer Networks"],
+          ["AI 应用", "AI Applications"],
+          ["LangGraph · Dify · RAG · Agent · Agent Skills · OpenAI 兼容 API", "LangGraph · Dify · RAG · Agent · Agent Skills · OpenAI-compatible APIs"],
+          ["检索与评估", "Retrieval and Evaluation"],
+          ["固定题集 · 回归评测 · 来源核验 · 失败样例分析", "Fixed Test Suites · Regression Evaluation · Citation Checks · Failure Analysis"],
+          ["后端开发", "Backend Development"],
+          ["数据与中间件", "Data and Middleware"],
+          ["MySQL · Redis · Elasticsearch · SQLite · 对象存储", "MySQL · Redis · Elasticsearch · SQLite · Object Storage"],
+          ["Docker · Git · Linux · Langfuse · Sentry · 联调排障 · 技术文档", "Docker · Git · Linux · Langfuse · Sentry · Integration Debugging · Technical Documentation"],
+          ["产品设计与交付", "Product Design and Delivery"],
+          ["需求调研 · 流程设计 · MVP 范围 · 交互原型 · 验收用例 · 用户培训", "Research · Workflow Design · MVP Scope · Prototypes · Acceptance Cases · User Training"],
+          ["校招", "Campus Recruitment "],
+          ["联系", "Contact"],
+          ["主投 B 端 AI 产品经理校招，关注企业智能体、知识库问答和业务流程自动化。欢迎通过邮箱联系。", "I am applying for campus-hire B2B AI Product Manager roles focused on enterprise agents, knowledge-base Q&A, and workflow automation. Please reach out by email."],
+          ["计算机本科，2027 届硕士。做过权益问答检索评测，参与贷前调查辅助方案设计，负责运输调度项目的分期交付。希望继续做企业智能体和知识库产品。", "CS graduate and 2027 master’s candidate focused on enterprise agents and knowledge products. I evaluated Q&A retrieval, contributed to a credit investigation prototype, and led phased delivery of a transport dispatch project."],
+          ["三个项目中的产品决策", "Product decisions across three projects"],
+          ["问答何时该追问，调查材料如何核对，派车时谁做决定？", "When should a service ask a follow-up? How do we check conflicting evidence? Who makes the final dispatch decision?"],
+          ["更多实践", "More work"],
+          ["其他产品与技术实践", "Other product and engineering work"],
+          ["暖心权益智能问答", "Nuanxin Rights Q&A"],
+          ["参与需求讨论，梳理客户经理从走访准备到报告复核的工作，标出待确认的行业规则。", "Mapped the loan officer’s workflow from visit planning to draft review and flagged unresolved industry rules during discovery."],
+          ["公开方案用表单核对固定字段，拟由 AI 从访谈中提取候选值和原句，交由调查员确认。", "The concept uses forms for fixed fields and proposes AI extraction of values and supporting quotes for human review."],
+          ["成本最低的车辆可能赶不上交付时间。怎样让调度员看清取舍，又让财务能追溯到每趟任务？", "The lowest-cost vehicle may arrive late. How can dispatchers weigh trade-offs while keeping each trip traceable for finance?"],
+          ["角色：项目负责人", "Role: Project Lead"],
+          ["需求对接 · 方案比较 · 分期交付", "Discovery · Option comparison · Phased delivery"],
+          ["订单进入", "Order"],
+          ["调度派单", "Dispatch"],
+          ["司机接单", "Accept"],
+          ["回单审核", "Review"],
+          ["调度决策", "Dispatch decisions"],
+          ["任务状态", "Task status"],
+          ["工资对账", "Wage reconciliation"],
+          ["查看同利案例 ↗", "Explore Tongli ↗"],
+          ["同利气体", "Tongli Gas"],
+          ["运输调度与对账", "Transport dispatch and reconciliation"],
+          ["我把预计送达时间、成本和风险放在一起供调度员比较，紧急订单先判断能否按时送达。", "I grouped arrival estimates, cost, and risk for dispatchers. Urgent orders are checked against deadlines first."],
+          ["团队把司机收车和后台审核分开，允许先收车后补回单，避免等待单据影响车辆状态。", "The team separated trip completion from receipt review so paperwork would not block vehicle availability."],
+          ["一期交付派单、接单与回单审核。二期完成司机工资对账单，分段里程规则当时仍待确认。", "Phase one covered dispatch, acceptance, and receipt review. Phase two added wage statements while mileage allocation rules awaited confirmation."],
+          ["Lumos AI 短剧创作", "Lumos AI for short dramas"],
+          ["参与从剧本拆分到分镜生成的流程编排，接入多种图像和视频模型，让创作者看到生成进度，并参与排查客户反馈的失败任务。", "Helped orchestrate script-to-storyboard workflows, integrated image and video models, surfaced progress for creators, and investigated failed jobs reported by customers."],
+          ["回到顶部 ↑", "Back to top ↑"],
+          ["2025.04 — 2026.09 / 企业导师项目", "Apr 2025 – Sep 2026 / Industry mentor project"],
+          ["2025.04 — 2026.09", "Apr 2025 – Sep 2026"],
+          ["参与平台在北京市朝阳区、海淀区及浙江省舟山市普陀区的分批上线与培训。平台面向新就业群体，覆盖 2 万+ 用户、2400+ 商户。", "I supported phased rollout and training in Beijing’s Chaoyang and Haidian districts and in Putuo District, Zhoushan, Zhejiang. The platform serves gig workers and reaches 20,000+ users and 2,400+ merchants."],
+          ["角色：项目成员", "Role: Project contributor"],
+          ["知识库建设与问答评测 · OCR 接入与审核规则设计", "Knowledge base and Q&A evaluation · OCR integration and review rules"],
+          ["将 15 个权益主题拆成 80 个检索片段，接入小程序并保留来源。公开 Demo 离线评测中，回归题通过数从 12/30 提升至 29/30，新题从 7/16 提升至 10/16。", "Indexed 80 passages across 15 topics and linked mini-program answers to sources. In offline demo tests, passes rose from 12/30 to 29/30 on regression questions and from 7/16 to 10/16 on new questions."],
+          ["职业认证", "Occupational verification"],
+          ["接入 OCR，识别职业证件或自拍中工服上的文字。制定自动通过和转人工复核的规则，处理识别异常，支持多地上线与培训。", "Integrated OCR to read credentials and text on uniforms in selfies. Defined auto-approval and manual review rules, handled recognition errors, and supported training and rollout."],
+          ["查看平台案例与评测 ↗", "View case and evaluation ↗"],
+          ["参与短剧创作工具的流程编排，并在开源项目中复现和定位检索问题。", "Creative workflows for short dramas and retrieval debugging in an open-source project."],
+          ["权益智能问答与职业认证", "Rights Q&A and occupational verification"],
+          ["权益问答 · 建设知识库，接入来源引用，评测检索效果。", "Rights Q&A · Built the knowledge base, linked sources and evaluated retrieval."],
+          ["职业认证 · 接入 OCR，制定审核规则，支持转人工复核。", "Verification · Integrated OCR and defined rules for manual review."]
+        ]);
+
+        const attributeTranslations = new Map([
+          ["同利调度流程", "Tongli dispatch workflow"],
+          ["信调智能体产品流程", "Credit investigation workflow"],
+          ["返回页面顶部", "Back to top"],
+          ["页面导航", "Page navigation"],
+          ["核心能力方向", "Core capabilities"],
+          ["个人能力概览", "Profile overview"],
+          ["陈文哲的 GitHub 头像", "Chen Wenzhe's GitHub avatar"],
+          ["能力构建记录", "Capability summary"],
+          ["暖心问答流程", "Nuanxin Q&A workflow"],
+          ["Lumos AI 创作链路", "Lumos AI creation workflow"],
+          ["教育背景", "Education"],
+          ["专业技能", "Professional skills"]
+        ]);
+
+        const normalize = (value) => value.trim().replace(/\s+/g, " ");
+        const textNodes = [];
+        const walker = document.createTreeWalker(document.body, NodeFilter.SHOW_TEXT);
+        let node;
+
+        while ((node = walker.nextNode())) {
+          const zh = normalize(node.nodeValue || "");
+          const en = translations.get(zh);
+          if (!zh || !en) continue;
+          textNodes.push({ node, zh, en });
+        }
+
+        const translatedAttributes = [];
+        document.querySelectorAll("[aria-label], [alt]").forEach((element) => {
+          ["aria-label", "alt"].forEach((attribute) => {
+            const zh = element.getAttribute(attribute);
+            const en = attributeTranslations.get(zh);
+            if (zh && en) translatedAttributes.push({ element, attribute, zh, en });
+          });
+        });
+
+        const toggle = document.getElementById("language-toggle");
+        const meta = {
+          zh: {
+            title: "陈文哲 · B 端 AI 产品经理作品集",
+            description: "陈文哲的 B 端 AI 产品经理作品集，展示企业智能体、知识库问答、业务流程设计与交付实践。",
+            social: "从企业需求、产品原型到 AI 评测与阶段交付。"
+          },
+          en: {
+            title: "Chen Wenzhe · B2B AI Product Portfolio",
+            description: "Chen Wenzhe's B2B AI product portfolio, covering enterprise agents, knowledge-base Q&A, and business workflow design and delivery.",
+            social: "From enterprise needs and prototypes to AI evaluation and delivery."
+          }
+        };
+
+        const updateMeta = (language) => {
+          document.title = meta[language].title;
+          document.querySelector('meta[name="description"]').content = meta[language].description;
+          document.querySelector('meta[property="og:title"]').content = meta[language].title;
+          document.querySelector('meta[property="og:description"]').content = meta[language].social;
+          document.querySelector('meta[name="twitter:title"]').content = meta[language].title;
+          document.querySelector('meta[name="twitter:description"]').content = meta[language].social;
+        };
+
+        const applyLanguage = (language) => {
+          const isEnglish = language === "en";
+          document.documentElement.lang = isEnglish ? "en" : "zh-CN";
+          textNodes.forEach((item) => { item.node.nodeValue = isEnglish ? item.en : item.zh; });
+          translatedAttributes.forEach((item) => {
+            item.element.setAttribute(item.attribute, isEnglish ? item.en : item.zh);
+          });
+          toggle.textContent = isEnglish ? "中" : "EN";
+          toggle.setAttribute("aria-label", isEnglish ? "切换到中文" : "Switch to English");
+          toggle.title = isEnglish ? "中文" : "English";
+          updateMeta(language);
+          try { localStorage.setItem("portfolio-language", language); } catch (_) {}
+        };
+
+        let currentLanguage = "zh";
+        try {
+          currentLanguage = localStorage.getItem("portfolio-language") === "en" ? "en" : "zh";
+        } catch (_) {}
+
+        applyLanguage(currentLanguage);
+        toggle.addEventListener("click", () => {
+          currentLanguage = currentLanguage === "zh" ? "en" : "zh";
+          applyLanguage(currentLanguage);
+        });
+      })();
+    </script>
+  </body>
+</html>

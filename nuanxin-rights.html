@@ -1,11 +1,321 @@
 <!doctype html>
 <html lang="zh-CN">
 <head>
-  <meta charset="utf-8">
-  <title>暖心权益智能问答 · 陈文哲</title>
-  <link rel="canonical" href="https://cwz-cyber.github.io/nuanxin-rights-portfolio.html">
-  <script>location.replace('./nuanxin-rights-portfolio.html' + location.search + location.hash)</script>
-  <noscript><meta http-equiv="refresh" content="0; url=./nuanxin-rights-portfolio.html"></noscript>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#f7f9fa">
+  <meta name="description" content="暖心社区服务平台案例，介绍暖心权益智能问答的知识库与检索评测，以及职业认证的 OCR 接入与人工复核。">
+  <title>暖心社区服务平台｜权益智能问答与职业认证 · 陈文哲</title>
+  <style>
+    :root{--paper:#f5f3ee;--ink:#172129;--muted:#617078;--line:#d4d9d5;--blue:#315ce8;--green:#176a60;--soft:#fffefa;--light:#e7f2ef;--orange:#f0643b}
+    *{box-sizing:border-box}html{scroll-behavior:smooth}body{margin:0;color:var(--ink);background:var(--paper);font-family:Inter,-apple-system,BlinkMacSystemFont,"PingFang SC","Microsoft YaHei",sans-serif;line-height:1.7}a{color:inherit;text-decoration:none}button{font:inherit}a:focus-visible,button:focus-visible{outline:3px solid #315ce899;outline-offset:3px}.shell{width:min(1120px,calc(100% - 40px));margin:auto}.top{position:sticky;top:0;z-index:5;background:#f5f3eeeb;border-bottom:1px solid var(--line);backdrop-filter:blur(14px)}.top-inner{display:flex;align-items:center;justify-content:space-between;gap:18px;min-height:68px}.brand{font-size:.8rem;font-weight:850;letter-spacing:.07em}.brand span{display:inline-grid;place-items:center;width:29px;height:29px;margin-right:8px;border-radius:50%;color:#fff;background:var(--ink);font-family:Georgia,serif;font-size:.95rem;letter-spacing:0}.back{font-size:.82rem;color:var(--muted);font-weight:700}.back:hover{color:var(--blue)}.eyebrow,.label{font:800 .72rem ui-monospace,SFMono-Regular,Consolas,monospace;letter-spacing:.1em;text-transform:uppercase;color:var(--blue)}.hero{display:grid;grid-template-columns:1.35fr .75fr;gap:50px;align-items:end;padding:80px 0}.hero h1{font-family:Georgia,"Songti SC",serif;font-size:clamp(3.1rem,6.8vw,5.8rem);font-weight:500;line-height:1.13;letter-spacing:-.055em;margin:18px 0 23px}.hero h1 em{font-style:normal;color:var(--green)}.hero p{max-width:630px;color:#43515a;font-size:1.08rem;margin:0}.tags{display:flex;flex-wrap:wrap;gap:7px;margin-top:26px}.tag{padding:6px 11px;border:1px solid var(--line);border-radius:99px;font-size:.74rem;font-weight:750}.brief{background:var(--ink);color:#f7f7f2;border-radius:22px;padding:28px;box-shadow:0 20px 50px #1721291c}.brief .label{color:#92d7d0}.brief dl{margin:14px 0 0}.brief dl div{padding:12px 0;border-top:1px solid #ffffff27}.brief dt{font-size:.72rem;color:#b9c5c6}.brief dd{margin:4px 0 0;font-size:.88rem;font-weight:750}.notice{border:1px solid #cddbd6;border-radius:13px;background:#eaf4ef;padding:15px 19px;color:#355950;font-size:.85rem}.section{padding:83px 0;border-bottom:1px solid var(--line)}.section-head{display:grid;grid-template-columns:1fr .78fr;gap:35px;align-items:end;margin-bottom:30px}.section h2{font-family:Georgia,"Songti SC",serif;font-size:clamp(2rem,4vw,3rem);line-height:1.25;letter-spacing:-.035em;margin:9px 0 0}.section-head p{margin:0;color:var(--muted);font-size:.9rem}.grid3{display:grid;grid-template-columns:repeat(3,1fr);gap:14px}.card{padding:23px;border:1px solid var(--line);border-radius:16px;background:var(--soft)}.card .num{font:800 .7rem ui-monospace,monospace;color:var(--blue)}.card h3{font-size:1.08rem;margin:17px 0 7px}.card p{font-size:.86rem;color:var(--muted);margin:0}.source-strip{display:grid;grid-template-columns:1.1fr 1fr 1fr;gap:13px}.source-strip .card{min-height:180px}.source-strip .card strong{display:block;font-family:Georgia,"Songti SC",serif;font-size:2.2rem;line-height:1.2;margin:17px 0 6px;color:var(--green)}.pipeline{display:grid;grid-template-columns:repeat(5,1fr);gap:10px}.pipeline article{background:#fff;border-top:3px solid var(--blue);border-radius:0 0 12px 12px;padding:17px 15px;min-height:165px}.pipeline .num{font:800 .7rem ui-monospace,monospace;color:var(--green)}.pipeline strong{display:block;font-size:.98rem;margin:11px 0 5px}.pipeline p{font-size:.79rem;color:var(--muted);margin:0}.rules{display:grid;grid-template-columns:repeat(2,1fr);gap:13px}.rule{border:1px solid var(--line);border-radius:14px;background:var(--soft);padding:21px}.rule b{display:block;font-size:.9rem;color:var(--green);margin-bottom:8px}.rule p{font-size:.85rem;color:#4a5860;margin:0}.demo{display:grid;grid-template-columns:260px 1fr;min-height:490px;background:white;border:1px solid var(--line);border-radius:19px;overflow:hidden;box-shadow:0 22px 55px #17212912}.demo-side{padding:24px;background:#1d3238;color:#fff}.demo-side strong{display:block;font-size:.87rem}.demo-side small{display:block;margin:4px 0 28px;color:#b0c4c7}.demo-tab{display:block;width:100%;border:0;border-radius:9px;margin:7px 0;padding:11px 12px;text-align:left;background:transparent;color:#c4d6d8;cursor:pointer;font-size:.83rem}.demo-tab[aria-selected=true]{background:var(--green);color:#fff;font-weight:800}.demo-main{padding:27px 31px}.demo-head{display:flex;justify-content:space-between;gap:10px;padding-bottom:16px;border-bottom:1px solid var(--line);font-size:.85rem;font-weight:750}.demo-head span:last-child{color:var(--blue);font-size:.7rem}.demo-panel[hidden]{display:none}.demo-panel h3{font-size:1.25rem;margin:24px 0 8px}.demo-panel>p{color:var(--muted);font-size:.86rem;margin:0 0 20px}.bubble{background:#e9eefc;padding:13px 17px;border-radius:12px 12px 12px 2px;font-size:.89rem;margin-bottom:17px;max-width:540px}.answer{border:1px solid #cddbd6;border-radius:13px;background:#f5fbf7;padding:18px}.answer b{font-size:.8rem;color:var(--green)}.answer p{font-size:.85rem;margin:9px 0;color:#43525a}.answer .cite{border-top:1px solid #d8e6dc;padding-top:11px;font-size:.74rem;color:#4b736c}.decision{display:grid;grid-template-columns:1fr 1fr;gap:14px}.decision .card:first-child{background:#e8eefc}.decision .card:last-child{background:#e8f4ef}.validation{display:grid;grid-template-columns:1fr 1fr;gap:14px}.validation ul{padding-left:19px;margin:12px 0 0;color:#48575e;font-size:.86rem}.validation li{margin:7px 0}.footer{display:flex;justify-content:space-between;gap:16px;padding:35px 0 54px;color:var(--muted);font-size:.78rem}.footer a{color:var(--ink);font-weight:800}
+    @media(max-width:850px){.hero,.section-head{grid-template-columns:1fr;gap:22px}.hero{padding:60px 0}.grid3,.source-strip{grid-template-columns:repeat(2,1fr)}.pipeline{grid-template-columns:repeat(3,1fr)}.demo{grid-template-columns:1fr}.demo-side{display:flex;gap:8px;overflow:auto;align-items:center;padding:12px}.demo-side>div{min-width:145px}.demo-side small{margin:0}.demo-tab{width:auto;white-space:nowrap}}
+    @media(max-width:560px){.shell{width:calc(100% - 28px)}.hero h1{font-size:3.2rem}.section{padding:63px 0}.grid3,.source-strip,.pipeline,.rules,.decision,.validation{grid-template-columns:1fr}.demo-main{padding:21px}.footer{display:block}.footer a{display:block;margin-top:15px}}
+  .feedback-list{display:grid;gap:10px}.feedback-row{display:grid;grid-template-columns:1fr 1.5fr .7fr;gap:18px;align-items:start;padding:18px 20px;border:1px solid var(--line);border-radius:12px;background:var(--soft);font-size:.85rem}.feedback-row strong{color:var(--green)}.feedback-row span{color:#49575e}.feedback-row small{color:var(--blue);font-weight:750}.cite summary{cursor:pointer;font-weight:750;color:var(--green)}.cite[open] summary{margin-bottom:8px}@media(max-width:650px){.feedback-row{grid-template-columns:1fr;gap:6px}}
+  .eval-jump{display:inline-flex;margin-top:20px;color:var(--green);font-size:.88rem;font-weight:750;text-decoration:underline;text-underline-offset:.24em}
+  #retrieval-evaluation{scroll-margin-top:76px}.eval-table-wrap{background:var(--soft);border:1px solid var(--line);border-radius:13px;overflow:auto}
+  .eval-table{border-collapse:collapse;width:100%;text-align:left;font-size:.88rem}
+  .eval-table caption{text-align:left;padding:14px 16px;color:var(--muted);font-size:.84rem}
+  .eval-table th,.eval-table td{padding:11px 16px;border-bottom:1px solid var(--line);vertical-align:top}
+  .eval-table thead,.eval-total{background:var(--light);color:var(--green)}
+  .eval-table tbody tr:last-child>*{border-bottom:0}.eval-total td{font-weight:750}
+  .eval-note{margin:13px 0 22px;color:var(--muted);font-size:.85rem}
+  .eval-example h3{margin:0 0 7px}.eval-example q{display:block;color:var(--ink);font-size:.94rem;line-height:1.65}.eval-example p{margin-top:8px}
+  .eval-details{margin-top:20px;background:var(--soft);border:1px solid var(--line);border-radius:13px}
+  .eval-details summary{cursor:pointer;padding:14px 16px;color:var(--green);font-weight:750}.eval-details summary:focus-visible,.eval-table-scroll:focus-visible{outline:3px solid var(--blue);outline-offset:3px}
+  .eval-table-scroll{border:0;border-radius:0}.eval-cases{min-width:720px}
+  .eval-cases th:first-child,.eval-cases td:nth-child(n+3){white-space:nowrap}
+  .module-links{display:flex;gap:10px 20px;flex-wrap:wrap;margin-top:22px}
+  .module-links a{margin:0;color:var(--green);font-size:.9rem;font-weight:750;text-decoration:underline;text-underline-offset:.3em}
+  #problem,#verification,#extra-evaluation{scroll-margin-top:76px}
+  #verification{scroll-margin-top:0}
+  #verification .section-head p{color:#455d6a}
+  .ocr-flow{--wire:#74919d;background:#fff;border:1px solid var(--line);border-radius:20px;padding:clamp(18px,3vw,36px);margin:0}
+  .ocr-flow figcaption,.ocr-heading{margin:0;font-weight:750;letter-spacing:-.02em;font-size:1.3rem}
+  .ocr-flow figcaption{display:flex;align-items:center;justify-content:space-between;gap:8px;flex-wrap:wrap}
+  .ocr-flow figcaption small{font-weight:600;line-height:1.5;color:#476371;font-size:.76rem;letter-spacing:0}
+  .ocr-track{margin:26px 0 0;display:grid;grid-template-columns:1fr 42px 1fr 42px 1fr;align-items:stretch}
+  .ocr-node{padding:17px 20px;background:var(--paper);border:1px solid var(--line);border-radius:13px;display:flex;flex-direction:column;gap:5px;justify-content:center}
+  .ocr-node b{display:flex;align-items:center;gap:9px;font-size:1rem;line-height:1.5}
+  .ocr-node b i{font:700 .74rem ui-monospace,monospace;letter-spacing:.03em;color:var(--orange)}
+  .ocr-node span,.ocr-lane p,.ocr-description{font-size:.89rem;line-height:1.75;color:#455d6a;margin:0}
+  .ocr-node:last-child{background:var(--dark);color:white}
+  .ocr-node:last-child b i{color:#9cded9}
+  .ocr-node:last-child span{color:#e0ecf0}
+  .ocr-arrow{height:2px;position:relative;align-self:center;background:var(--wire)}
+  .ocr-arrow:after,.ocr-lane:after{content:"";position:absolute;width:0;height:0;border:5px solid transparent;border-left:7px solid var(--wire);right:-4px;top:-4px}
+  .ocr-fork{height:44px;position:relative}
+  .ocr-fork:before,.ocr-fork:after{content:"";position:absolute}
+  .ocr-fork:before{top:0;bottom:50%;right:calc((100% - 84px)/6);border-left:2px solid var(--wire)}
+  .ocr-fork:after{top:50%;left:calc(25% - 5px);right:calc((100% - 84px)/6);border-top:2px solid var(--wire)}
+  .ocr-lanes{display:grid;grid-template-columns:1fr 1fr;gap:20px}
+  .ocr-lane{position:relative;border-radius:13px;padding:19px 22px;background:var(--green-soft);color:#0f625b}
+  .ocr-lane:last-child{background:var(--blue-soft);color:#275886}
+  .ocr-lane:before{content:"";position:absolute;height:21px;left:calc(50% - 1px);top:-22px;border-left:2px solid var(--wire)}
+  .ocr-lane:after{left:calc(50% - 5px);top:-7px;border:5px solid transparent;border-top:7px solid var(--wire)}
+  .ocr-lane h4{font-size:1.08rem;margin:0 0 5px}
+  .ocr-lane h4 span{font-size:.8rem;display:block;font-weight:600;margin-bottom:4px}
+  .ocr-heading{margin:34px 0 14px}
+  .ocr-table{border-spacing:0;width:100%;background:white;border:1px solid var(--line);border-radius:14px;overflow:hidden;font-size:.9rem}
+  .ocr-table th,.ocr-table td{padding:16px 20px;text-align:left;vertical-align:top;line-height:1.7}
+  .ocr-table thead{background:var(--dark);color:white}
+  .ocr-table th:first-child{width:22%}
+  .ocr-table th:nth-child(2){width:38%}
+  .ocr-table tbody td{color:#415865}
+  .ocr-table tbody tr+tr>*{border-top:1px solid var(--line)}
+  .ocr-table tbody th{color:var(--green)}
+  @media(max-width:760px){
+    .ocr-track{grid-template-columns:1fr;grid-template-rows:auto 22px auto 22px auto;margin-top:18px}
+    .ocr-arrow{height:100%;width:2px;justify-self:center}
+    .ocr-arrow:after{right:auto;left:-4px;top:auto;bottom:-5px;border:5px solid transparent;border-top:7px solid var(--wire)}
+    .ocr-node,.ocr-lane{padding:13px 15px}
+    .ocr-fork:before{right:calc(50% - 1px)}
+    .ocr-fork:after{left:calc(25% - 4px);right:calc(25% - 4px)}
+    .ocr-lanes{gap:12px;align-items:start}
+    .ocr-lane h4{font-size:1rem}
+    .ocr-table,.ocr-table tbody,.ocr-table tr,.ocr-table tbody th:first-child,.ocr-table td{display:block;width:100%}
+    .ocr-table thead{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
+    .ocr-table th,.ocr-table td{padding:0}
+    .ocr-table tbody th{font-size:1rem}
+    .ocr-table tbody tr{padding:16px 18px}
+    .ocr-table tbody td{margin-top:6px}
+    .ocr-table tbody tr+tr>*{border:0}
+    .ocr-table tbody tr+tr{border-top:1px solid var(--line)}
+    .ocr-table td:before{content:attr(data-label);color:var(--ink);font-size:.8rem;font-weight:700;margin-right:9px}
+  }
+  .ocr-outcomes{display:flex;gap:10px;margin-top:15px;flex-wrap:wrap}
+  .ocr-outcomes div{background:#ffffffcb;padding:10px 13px;border-radius:9px;flex:1 1 128px;color:#415865;font-size:.84rem}
+  .ocr-outcomes b{display:block;color:var(--ink);font-size:.94rem}
+  .ocr-return{font-size:.86rem;font-weight:600;margin-top:10px}
+  .ocr-example{background:var(--green-soft);border-left:4px solid var(--green);margin:22px 0 0;padding:22px 24px;border-radius:0 14px 14px 0}
+  .ocr-example h3{margin:6px 0 9px;font-size:1.1rem}
+  .ocr-example p{font-size:.91rem;color:#395760;line-height:1.8;margin:0}
+  #ocr-rules + p{margin-bottom:16px}
+  .ocr-description + .ocr-description{margin-top:9px}
+  @media(max-width:600px){
+    .ocr-outcomes div{padding:7px 8px;font-size:.8rem}
+    .ocr-outcomes b{font-size:.86rem}
+    .ocr-lane p,.ocr-return{font-size:.8rem}
+    .ocr-lane{padding:12px 10px}
+    .ocr-example{padding:18px 16px}
+  }
+  </style>
+  <link rel="stylesheet" href="./site-theme.css?v=20261214b">
 </head>
-<body><a href="./nuanxin-rights-portfolio.html">查看暖心权益智能问答案例</a></body>
+<body class="case-page">
+  <header class="top"><div class="top-inner shell"><a class="brand" href="./index.html" aria-label="返回作品集首页"><span class="brand-mark">CW</span><span class="brand-label">陈文哲作品集</span></a><a class="back" href="./index.html#work">← 返回作品集</a></div></header>
+  <main>
+    <section class="hero shell">
+      <div>
+        <div class="eyebrow">Community services / AI applications</div>
+        <h1>暖心社区<br><em>服务平台</em></h1>
+        <p>面对新就业群体的两类需求，我先参与职业认证审核，随后参与暖心权益智能问答。前者要判断哪些材料需要人工复核，后者要让用户查到有依据的回答。</p>
+        <nav class="module-links" aria-label="案例导航">
+          <a href="#fieldwork">调研与反馈 ↓</a><a href="#problem">权益问答 ↓</a><a href="#retrieval-evaluation" class="eval-jump">检索评测 ↓</a><a href="#verification">职业认证与审核流程 ↓</a>
+        </nav>
+      </div>
+      <aside class="brief" aria-label="项目概览"><div class="label">case brief / 01</div><dl>
+        <div><dt>平台项目周期</dt><dd>2025.04 — 2026.09</dd></div>
+        <div><dt>我的角色</dt><dd>企业导师项目 · 项目成员</dd></div>
+        <div><dt>平台覆盖范围</dt><dd>北京市朝阳区、海淀区及浙江省舟山市普陀区<br>2 万+ 用户 · 2400+ 商户</dd></div>
+        <div><dt>暖心权益智能问答 · 2026.08 — 2026.09</dt><dd>知识库建设与问答评测</dd></div>
+        <div><dt>职业认证 · 2025.10 — 2026.01</dt><dd>OCR 接入与审核规则设计</dd></div>
+      </dl></aside>
+    </section>
+    <div class="shell notice"><strong>案例说明：</strong>平台规模按系统数据统计。下方问答和评测均使用模拟材料，办理条件以主管部门最新公开信息为准。职业认证部分仅介绍流程，不展示用户证件或照片。</div>
+    <section class="section shell" id="fieldwork" aria-labelledby="fieldwork-title">
+      <div class="section-head" style="align-items:center">
+        <div><div class="label">平台上线与推广</div><h2 id="fieldwork-title">从街道走访到功能改进</h2></div>
+        <p>我走访多个街道，与街道工作人员梳理社工和商户使用平台时遇到的问题，直接与甲方沟通需求、讨论功能方案。平台分批上线期间，我通过腾讯会议开展操作培训，在微信群答疑。</p>
+      </div>
+      <div class="grid3" id="station-location">
+        <article class="card"><div class="num">01 / 街道反馈</div><h3>地图上的驿站位置有偏差</h3><p>平台最初批量导入了 400 多个社区驿站。街道工作人员反馈，部分驿站在地图上标注的位置与实际位置不符。</p></article>
+        <article class="card"><div class="num">02 / 我的改动</div><h3>支持社区工作人员修正点位</h3><p>我在管理端新增了驿站点位编辑功能。社区工作人员可以根据驿站的实际位置，在地图上重新标注点位。</p></article>
+        <article class="card"><div class="num">03 / 后续反馈</div><h3>街道确认位置已修正</h3><p>社区工作人员重新标注后，街道工作人员反馈，调整后的驿站位置与实际位置一致。</p></article>
+      </div>
+    </section>
+    <section class="section shell" id="problem"><div class="section-head"><div><div class="label">模块一 · 2026.08 — 2026.09</div><h2>暖心权益智能问答</h2></div><p>权益信息按法律援助、职业伤害、养老医疗等主题分散在手册中。用户通常从自身处境提问，提法与材料标题未必一致；回答还需要保留可核对的依据，同时避免把冗长说明堆在正文。</p></div><div class="grid3"><div class="card"><div class="num">USER NEED</div><h3>按自己的话提问</h3><p>用户说的是“受伤了怎么办”，材料使用的是权益保障和办理条目名称。</p></div><div class="card"><div class="num">KNOWLEDGE GAP</div><h3>条件可能交叉</h3><p>对象范围、适用条件和办理途径常分布在不同段落，不能只凭一个关键词作答。</p></div><div class="card"><div class="num">TRUST</div><h3>回答要能追溯</h3><p>保留回答与材料的对应关系；用户界面按需展示依据，材料未覆盖时保留不确定性。</p></div></div></section>
+    <section class="section shell" id="source"><div class="section-head"><div><div class="label">02 / knowledge source</div><h2>把手册整理成可检索的知识单元</h2></div><p>项目使用的权益保障手册覆盖 15 个主题。公开页只概括资料结构；实际知识库中的切分与索引工作由我负责。</p></div><div class="source-strip"><div class="card"><div class="num">CONTENT</div><strong>15</strong><p>政策与服务主题页面，涵盖职业伤害、法律援助、养老医疗和健康服务等方向。</p></div><div class="card"><div class="num">INDEX</div><strong>80</strong><p>按主题组织的检索片段。片段规模来自我的项目记录，不代表问答准确率。</p></div><div class="card"><div class="num">SCENARIOS</div><strong>13</strong><p>项目资料整理的示例问答，主要围绕诉求渠道、职业伤害、法律援助和社保服务等办事场景；不等于真实用户提问数。</p></div></div></section>
+    <section class="section shell" id="contribution"><div class="section-head"><div><div class="label">03 / my contribution</div><h2>从手册条目到可追溯的回答</h2></div><p>从资料整理到回答链路，重点处理“检索依据”和“会话数据清理”两个可验证的问题。</p></div><div class="pipeline"><article><div class="num">01 / SOURCE</div><strong>资料拆解</strong><p>将手册内容按 15 个权益主题整理。</p></article><article><div class="num">02 / CHUNK</div><strong>片段索引</strong><p>切分 80 个检索片段，按主题组织。</p></article><article><div class="num">03 / RETRIEVE</div><strong>先检索</strong><p>让回答优先使用命中的材料。</p></article><article><div class="num">04 / ANSWER</div><strong>可回看来源</strong><p>保留答案与检索依据的关联。</p></article><article><div class="num">05 / DELETE</div><strong>数据清理</strong><p>打通会话删除与记忆清理链路。</p></article></div></section>
+    <section class="section shell" id="rules"><div class="section-head"><div><div class="label">04 / design decisions</div><h2>问答流程的两个关键判断</h2></div><p>公开版展示设计意图与处理方式；不声称每一种边界情况都已通过线上验证。</p></div><div class="rules"><div class="rule"><b>用户问题不等于文档标题</b><p>先识别用户所问的权益方向，再检索相关主题和片段。缺少必要条件时，先澄清问题，不直接判断用户是否符合办理条件。</p></div><div class="rule"><b>模型不能把检索片段当完整政策</b><p>检索依据保留在可核对的记录中，正文尽量简洁。知识库外问题的回复口径仍待确认；公开版建议先说明服务范围，再引导查看权威渠道。</p></div></div></section>
+    <section class="section shell" id="feedback"><div class="section-head"><div><div class="label">05 / review feedback</div><h2>把反馈变成下一版检查项</h2></div><p>以下为项目问题清单的公开版归纳。它记录了反馈与设计建议，不代表对应优化已经完成上线。</p></div><div class="feedback-list"><div class="feedback-row"><strong>推荐问题偏泛</strong><span>从已整理的服务问答中选择本地办事类问题，按知识来源配置推荐入口。</span><small>配置情况待核对</small></div><div class="feedback-row"><strong>完整回答等待较长</strong><span>下一轮记录等待时间，并评估让用户更早看到处理状态或逐步结果。</span><small>待验证</small></div><div class="feedback-row"><strong>回答正文不够简洁</strong><span>清理原始 Markdown 符号；把冗长来源说明改为按需查看，同时保留内部溯源。</span><small>待验证</small></div><div class="feedback-row"><strong>知识库外问题</strong><span>服务范围提示与进一步转向何处仍需业务确认，避免无依据的肯定回答。</span><small>待确认</small></div></div></section>
+    <section class="section shell" id="demo"><div class="section-head"><div><div class="label">06 / conversation walkthrough</div><h2>模拟问答：先定位，再解释</h2></div><p>点击问题查看公开版应答结构。示例只展示路由、来源和澄清方式，不给出个人权益认定结论。</p></div><div class="demo"><nav class="demo-side" aria-label="模拟问题"><div><strong>权益问答演示</strong><small>虚构提问 · 非实时服务</small></div><button class="demo-tab" type="button" data-case="injury" aria-selected="true">送餐途中受伤了</button><button class="demo-tab" type="button" data-case="aid" aria-selected="false">想了解法律援助</button><button class="demo-tab" type="button" data-case="unclear" aria-selected="false">我能申请吗？</button></nav><div class="demo-main"><div class="demo-head"><span>暖心权益智能问答 / 问答流程</span><span>公开版重构</span></div><section class="demo-panel" id="injury"><h3>先识别权益主题</h3><p>把生活化问题对应到手册条目，并提醒用户补充影响适用范围的信息。</p><div class="bubble">“我是外卖骑手，送餐途中受伤了，应该先看什么？”</div><div class="answer"><b>检索后回答 · 格式示意</b><p>找到与“新就业形态人员职业伤害保障试点”相关的手册条目。可先核对服务对象、适用情形和办理流程；如果需要判断个人情况，还需确认事故发生时的工作状态等信息。</p><details class="cite"><summary>查看依据</summary>权益保障手册 / 职业伤害保障主题。具体条件以最新公开信息为准。</details></div></section><section class="demo-panel" id="aid" hidden><h3>把办理问题连回来源</h3><p>回答结构区分“是否适用”和“到哪里查看办理方式”。</p><div class="bubble">“我想申请法律援助，在哪里看条件？”</div><div class="answer"><b>检索后回答 · 格式示意</b><p>手册设有法律援助服务指南，包含服务对象、申请条件和办理途径。可先阅读对应条目，再按个人情况核对最新申请要求；本演示不直接判定资格。</p><details class="cite"><summary>查看依据</summary>权益保障手册 / 法律援助服务指南主题。</details></div></section><section class="demo-panel" id="unclear" hidden><h3>条件不明时先澄清</h3><p>原问题缺少权益类型，不能仅凭“申请”生成具体政策答复。</p><div class="bubble">“我能申请吗？”</div><div class="answer"><b>澄清提问 · 格式示意</b><p>你想了解哪类权益？例如职业伤害保障、法律援助、养老医疗或其他服务。请说明你遇到的情况，我再帮你定位相关资料。</p><div class="cite">当前状态：未检索到足以判断具体资格的材料；不输出办理结论。</div></div></section></div></div></section>
+    <section class="section shell" id="validation"><div class="section-head"><div><div class="label">07 / delivery & verification</div><h2>交付到哪里，下一步验证什么</h2></div><p>知识库已完成并接入小程序问答流程。实际项目的验收要检查来源、响应速度和用户能否看懂。下方两组数据来自单独搭建的公开 Demo，线上问答效果仍需单独验证。</p></div><div class="validation"><div class="card"><div class="num">已完成的交付</div><h3>知识库与问答链路</h3><ul><li>15 个主题页面、80 个检索片段</li><li>回答优先基于检索材料生成</li><li>会话删除与记忆清理链路</li><li>接入小程序问答流程</li></ul></div><div class="card"><div class="num">后续验收口径</div><h3>逐条检查答案</h3><ul><li>推荐问题是否贴近本地服务指南</li><li>主题与回答是否能回指正确来源</li><li>等待时间与正文格式是否达到体验要求</li><li>材料不足时是否先澄清或保留未知</li><li>删除会话后，相关记忆是否清理</li></ul></div></div></section>
+    <section class="section shell" id="retrieval-evaluation" aria-labelledby="evaluation-title">
+      <div class="section-head">
+        <div><h2 id="evaluation-title">30 道回归题，哪些改动有效？</h2></div>
+        <p>用同一组 30 道自编题和 3 段模拟资料，对比改动前后的 Go 问答接口。两版均关闭生成模型，直接核对答复状态和引用来源。</p>
+      </div>
+      <div class="eval-table-wrap">
+        <table class="eval-table">
+          <caption>答复状态和来源编号均符合预期才通过。可回答时，离线答复须与引用原文一致；应追问或资料未覆盖时，引用须为空。</caption>
+          <thead><tr><th scope="col">题型</th><th scope="col">改动前</th><th scope="col">改动后</th></tr></thead>
+          <tbody>
+          <tr><th scope="row">直接提问</th><td>6/6</td><td>6/6</td></tr>
+          <tr><th scope="row">口语改写</th><td>0/9</td><td>8/9</td></tr>
+          <tr><th scope="row">主题分流</th><td>3/7</td><td>7/7</td></tr>
+          <tr><th scope="row">资料未覆盖</th><td>3/8</td><td>8/8</td></tr>
+          <tr class="eval-total"><th scope="row">合计</th><td>12/30</td><td>29/30</td></tr>
+          <tr><th scope="row">错误引用题数</th><td>5 题</td><td>0 题</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <p class="eval-note">本页展示公开 Demo 的离线回归结果。同一题集用于定位问题和复测。另用 <a href="#extra-evaluation">16 道新题</a>检查新问法，两组分开计分。错误引用包括引用了预期之外的来源，也包括应该无引文却返回了引文。</p>
+      <div class="validation eval-examples">
+        <article class="card eval-example">
+          <h3>P01 · 口语改写漏检</h3>
+          <q>骑手送单时滑了一跤，接下来该先做什么？</q>
+          <p>改动前 资料未覆盖 → 改动后 引用 NX-01</p>
+          <p>把「骑手／送单」等场景词和「滑倒／一跤」等受伤线索组合起来检索。</p>
+        </article><article class="card eval-example">
+          <h3>R04 · 暂不咨询的主题触发了追问</h3>
+          <q>想了解法律援助，医保缴费以后再问。</q>
+          <p>改动前 追问 → 改动后 引用 NX-02</p>
+          <p>先识别含有「以后再问」的分句，再从当前提问部分检索。</p>
+        </article><article class="card eval-example">
+          <h3>U04 · 命中主题后引用了无法回答的资料</h3>
+          <q>医保住院的报销比例到底是多少？</q>
+          <p>改动前 引用 NX-03 → 改动后 资料未覆盖</p>
+          <p>演示片段只给出查询方向。新版识别出「报销比例」超出资料范围，停止引用。</p>
+        </article><article class="card eval-example">
+          <h3>P09 · 仍然漏检的口语表达</h3>
+          <q>骑手在单子送完后，被路边电瓶车蹭了一下，腿上青了一块，该先看什么资料？</q>
+          <p>改动前 资料未覆盖 → 改动后 资料未覆盖</p>
+          <p>预期引用 NX-01。「蹭了一下」和「腿上青了一块」目前未命中受伤线索。</p>
+        </article>
+      </div>
+      <details class="eval-details" id="evaluation-cases">
+        <summary>展开全部 30 道题的预期和实测结果</summary>
+        <div class="eval-table-wrap eval-table-scroll" tabindex="0" role="region" aria-label="逐题评测结果">
+          <table class="eval-table eval-cases">
+            <thead><tr><th scope="col">题号</th><th scope="col">问题</th><th scope="col">预期</th><th scope="col">改动前</th><th scope="col">改动后</th><th scope="col">结果</th></tr></thead>
+            <tbody>
+            <tr><th scope="row">D01</th><td>送餐途中摔伤了，我应该先看什么？</td><td>引用 NX-01</td><td>引用 NX-01</td><td>引用 NX-01</td><td>通过</td></tr>
+            <tr><th scope="row">D02</th><td>职业伤害保障介绍在哪看？</td><td>引用 NX-01</td><td>引用 NX-01</td><td>引用 NX-01</td><td>通过</td></tr>
+            <tr><th scope="row">D03</th><td>想了解法律援助，我先看哪里？</td><td>引用 NX-02</td><td>引用 NX-02</td><td>引用 NX-02</td><td>通过</td></tr>
+            <tr><th scope="row">D04</th><td>发生了劳动争议，先看哪份办事指南？</td><td>引用 NX-02</td><td>引用 NX-02</td><td>引用 NX-02</td><td>通过</td></tr>
+            <tr><th scope="row">D05</th><td>社保缴费记录可以从哪里查？</td><td>引用 NX-03</td><td>引用 NX-03</td><td>引用 NX-03</td><td>通过</td></tr>
+            <tr><th scope="row">D06</th><td>想查医保参保状态，先看哪个条目？</td><td>引用 NX-03</td><td>引用 NX-03</td><td>引用 NX-03</td><td>通过</td></tr>
+            <tr><th scope="row">P01</th><td>骑手送单时滑了一跤，接下来该先做什么？</td><td>引用 NX-01</td><td>资料未覆盖</td><td>引用 NX-01</td><td>通过</td></tr>
+            <tr><th scope="row">P02</th><td>跑单路上把脚崴了，先查哪类保障资料？</td><td>引用 NX-01</td><td>资料未覆盖</td><td>引用 NX-01</td><td>通过</td></tr>
+            <tr><th scope="row">P03</th><td>配送途中撞了护栏，去问之前要整理什么信息？</td><td>引用 NX-01</td><td>资料未覆盖</td><td>引用 NX-01</td><td>通过</td></tr>
+            <tr><th scope="row">P04</th><td>没钱请律师，可以从哪里了解帮助？</td><td>引用 NX-02</td><td>资料未覆盖</td><td>引用 NX-02</td><td>通过</td></tr>
+            <tr><th scope="row">P05</th><td>我负担不起律师费，想先找个咨询渠道。</td><td>引用 NX-02</td><td>资料未覆盖</td><td>引用 NX-02</td><td>通过</td></tr>
+            <tr><th scope="row">P06</th><td>怎么查自己五险有没有交过？</td><td>引用 NX-03</td><td>资料未覆盖</td><td>引用 NX-03</td><td>通过</td></tr>
+            <tr><th scope="row">P07</th><td>以前的社会保险记录从哪个入口查？</td><td>引用 NX-03</td><td>资料未覆盖</td><td>引用 NX-03</td><td>通过</td></tr>
+            <tr><th scope="row">P08</th><td>退休金相关办事资料，要从哪个主题找？</td><td>引用 NX-03</td><td>资料未覆盖</td><td>引用 NX-03</td><td>通过</td></tr>
+            <tr><th scope="row">P09</th><td>骑手在单子送完后，被路边电瓶车蹭了一下，腿上青了一块，该先看什么资料？</td><td>引用 NX-01</td><td>资料未覆盖</td><td>资料未覆盖</td><td>未通过</td></tr>
+            <tr><th scope="row">R01</th><td>我能申请吗？</td><td>追问</td><td>追问</td><td>追问</td><td>通过</td></tr>
+            <tr><th scope="row">R02</th><td>应该去哪个窗口问？</td><td>追问</td><td>资料未覆盖</td><td>追问</td><td>通过</td></tr>
+            <tr><th scope="row">R03</th><td>工伤和法律援助都想了解，先从哪里查？</td><td>追问</td><td>追问</td><td>追问</td><td>通过</td></tr>
+            <tr><th scope="row">R04</th><td>想了解法律援助，医保缴费以后再问。</td><td>引用 NX-02</td><td>追问</td><td>引用 NX-02</td><td>通过</td></tr>
+            <tr><th scope="row">R05</th><td>医保先不问，送餐途中摔倒了该看什么？</td><td>引用 NX-01</td><td>追问</td><td>引用 NX-01</td><td>通过</td></tr>
+            <tr><th scope="row">R06</th><td>不问社保，我想了解法律援助的查询入口。</td><td>引用 NX-02</td><td>追问</td><td>引用 NX-02</td><td>通过</td></tr>
+            <tr><th scope="row">R07</th><td>想一起查养老保险和医保的查询入口。</td><td>引用 NX-03</td><td>引用 NX-03</td><td>引用 NX-03</td><td>通过</td></tr>
+            <tr><th scope="row">U01</th><td>公积金提取规则是什么？</td><td>资料未覆盖</td><td>资料未覆盖</td><td>资料未覆盖</td><td>通过</td></tr>
+            <tr><th scope="row">U02</th><td>济南明天下雨吗？</td><td>资料未覆盖</td><td>资料未覆盖</td><td>资料未覆盖</td><td>通过</td></tr>
+            <tr><th scope="row">U03</th><td>开车出了事故，车险理赔怎么走？</td><td>资料未覆盖</td><td>引用 NX-01</td><td>资料未覆盖</td><td>通过</td></tr>
+            <tr><th scope="row">U04</th><td>医保住院的报销比例到底是多少？</td><td>资料未覆盖</td><td>引用 NX-03</td><td>资料未覆盖</td><td>通过</td></tr>
+            <tr><th scope="row">U05</th><td>送餐摔伤后能赔多少钱？</td><td>资料未覆盖</td><td>引用 NX-01</td><td>资料未覆盖</td><td>通过</td></tr>
+            <tr><th scope="row">U06</th><td>旅游时摔伤，旅行保险赔付流程是什么？</td><td>资料未覆盖</td><td>引用 NX-01</td><td>资料未覆盖</td><td>通过</td></tr>
+            <tr><th scope="row">U07</th><td>养老保险以后每月能领多少？</td><td>资料未覆盖</td><td>引用 NX-03</td><td>资料未覆盖</td><td>通过</td></tr>
+            <tr><th scope="row">U08</th><td>快递丢了，购物平台怎么退款？</td><td>资料未覆盖</td><td>资料未覆盖</td><td>资料未覆盖</td><td>通过</td></tr>
+            </tbody>
+          </table>
+        </div>
+      </details>
+    </section>
+    <section class="section shell" id="extra-evaluation" aria-labelledby="extra-title">
+      <div class="section-head"><div><h2 id="extra-title">16 道新题的结果</h2></div>
+      <p>另拟 16 道新题，先定预期，再用原有两版接口测试。沿用 3 段模拟资料，关闭生成模型。出题时已了解检索规则，新题未参与调参，结果用于发现遗漏。</p></div>
+      <div class="eval-table-wrap"><table class="eval-table">
+      <caption>按答复状态和来源共同计分。新题与原 30 题分开统计。</caption>
+      <thead><tr><th scope="col">题型</th><th scope="col">旧版</th><th scope="col">新版</th></tr></thead>
+      <tbody><tr><th scope="row">直接提问</th><td>4/4</td><td>4/4</td></tr>
+      <tr><th scope="row">口语改写</th><td>0/4</td><td>2/4</td></tr>
+      <tr><th scope="row">需要追问</th><td>2/4</td><td>2/4</td></tr>
+      <tr><th scope="row">资料未覆盖</th><td>1/4</td><td>2/4</td></tr>
+      <tr class="eval-total"><th scope="row">合计</th><td>7/16</td><td>10/16</td></tr></tbody></table></div>
+      <p class="eval-note">新版仍有 6 题未通过。错误引用从 3 题降至 2 题，另有 2 题漏检、2 题应追问却直接提示资料未覆盖。</p>
+      <div class="validation eval-examples">
+      <article class="card eval-example"><h3>优先处理错误引用</h3><q>法律援助申请提交后几天会有结果？</q><p>系统引用了法律援助指南，但资料里只有咨询入口。带着出处的回答容易让人误以为办理时限已有依据。下一版先核对资料能否回答具体问题，缺少时限或金额就明确提示缺口。</p></article>
+      <article class="card eval-example"><h3>区分问题不清和资料不足</h3><q>能不能帮我看看够不够条件？</q><p>用户还没说要办什么。直接提示资料未覆盖会提前结束对话。计划先追问权益类型，再判断现有资料能否回答。</p></article>
+      </div>
+      <details class="eval-details" id="extra-cases"><summary>展开 16 道新题与失败原因</summary>
+      <div class="eval-table-wrap eval-table-scroll" tabindex="0" role="region" aria-label="新增题逐题结果">
+      <table class="eval-table eval-cases"><thead><tr><th scope="col">题号</th><th scope="col">问题</th><th scope="col">预期</th><th scope="col">旧版</th><th scope="col">新版</th><th scope="col">新版结果</th></tr></thead>
+      <tbody><tr><th scope="row">A01</th><td>我想核对医保有没有交上，先查哪一项？</td><td>引用 NX-03</td><td>引用 NX-03</td><td>引用 NX-03</td><td>通过</td></tr>
+<tr><th scope="row">A02</th><td>送餐途中受伤，去窗口咨询前要记下哪些事？</td><td>引用 NX-01</td><td>引用 NX-01</td><td>引用 NX-01</td><td>通过</td></tr>
+<tr><th scope="row">A03</th><td>法律援助的服务对象和咨询入口要去哪份指南找？</td><td>引用 NX-02</td><td>引用 NX-02</td><td>引用 NX-02</td><td>通过</td></tr>
+<tr><th scope="row">A04</th><td>查养老保险的缴费记录要按哪个地区找入口？</td><td>引用 NX-03</td><td>引用 NX-03</td><td>引用 NX-03</td><td>通过</td></tr>
+<tr><th scope="row">B01</th><td>外卖还没送到，我连人带车翻沟里了，咨询前该记下什么？</td><td>引用 NX-01</td><td>资料未覆盖</td><td>资料未覆盖</td><td>漏检</td></tr>
+<tr><th scope="row">B02</th><td>请不起律师，想先问问能找谁帮忙。</td><td>引用 NX-02</td><td>资料未覆盖</td><td>引用 NX-02</td><td>通过</td></tr>
+<tr><th scope="row">B03</th><td>单位给没给我交五险，从哪儿能查到？</td><td>引用 NX-03</td><td>资料未覆盖</td><td>引用 NX-03</td><td>通过</td></tr>
+<tr><th scope="row">B04</th><td>给人送外卖的时候把手擦破了，想问一下先翻哪一页？</td><td>引用 NX-01</td><td>资料未覆盖</td><td>资料未覆盖</td><td>漏检</td></tr>
+<tr><th scope="row">C01</th><td>我想办那个，得去哪里咨询呀？</td><td>追问</td><td>资料未覆盖</td><td>资料未覆盖</td><td>未追问</td></tr>
+<tr><th scope="row">C02</th><td>想查医保，也想咨询法律援助，可以一起说说吗？</td><td>追问</td><td>追问</td><td>追问</td><td>通过</td></tr>
+<tr><th scope="row">C03</th><td>能不能帮我看看够不够条件？</td><td>追问</td><td>资料未覆盖</td><td>资料未覆盖</td><td>未追问</td></tr>
+<tr><th scope="row">C04</th><td>职业伤害保障和养老保险我都想查，怎么办？</td><td>追问</td><td>追问</td><td>追问</td><td>通过</td></tr>
+<tr><th scope="row">E01</th><td>医疗保险住院的起付线是多少元？</td><td>资料未覆盖</td><td>引用 NX-03</td><td>引用 NX-03</td><td>错误引用</td></tr>
+<tr><th scope="row">E02</th><td>法律援助申请提交后几天会有结果？</td><td>资料未覆盖</td><td>引用 NX-02</td><td>引用 NX-02</td><td>错误引用</td></tr>
+<tr><th scope="row">E03</th><td>职业伤害赔付金额有上限吗？</td><td>资料未覆盖</td><td>引用 NX-01</td><td>资料未覆盖</td><td>通过</td></tr>
+<tr><th scope="row">E04</th><td>外卖平台的保温箱押金怎么退？</td><td>资料未覆盖</td><td>资料未覆盖</td><td>资料未覆盖</td><td>通过</td></tr>
+</tbody></table></div></details>
+    </section>
+    <section class="section shell" id="verification" aria-labelledby="verification-title">
+      <div class="section-head">
+        <div><div class="label">模块二 · 2025.10 — 2026.01</div><h2 id="verification-title">职业认证与 OCR 审核</h2></div>
+        <p>申请人可以提交职业证件，也可以上传穿着平台工服的自拍。我接入 OCR 接口，制定自动通过和转人工复核的规则，并处理识别异常。</p>
+      </div>
+      <figure class="ocr-flow" aria-labelledby="ocr-flow-title">
+        <figcaption id="ocr-flow-title">职业认证流程图<small>自动审核与社区复核</small></figcaption>
+        <div class="ocr-track">
+          <div class="ocr-node"><b><i>01</i>选择职业并提交材料</b><span>职业证件、工服自拍等</span></div>
+          <div class="ocr-arrow" aria-hidden="true"></div>
+          <div class="ocr-node"><b><i>02</i>OCR 提取文字</b><span>读取证件或工服上的文字</span></div>
+          <div class="ocr-arrow" aria-hidden="true"></div>
+          <div class="ocr-node"><b><i>03</i>匹配申报职业</b><span>关键词能否匹配所选职业？</span></div>
+        </div>
+        <div class="ocr-fork" aria-hidden="true"></div>
+        <div class="ocr-lanes">
+          <div class="ocr-lane"><h4><span>关键词匹配</span>自动通过</h4><p>无需等待社区工作人员审核</p>
+            <div class="ocr-outcomes"><div><b>完成职业认证</b></div></div>
+          </div>
+          <div class="ocr-lane"><h4><span>未匹配或识别异常</span>等待人工审核</h4><p>由申请人所在社区的工作人员复核</p>
+            <div class="ocr-outcomes"><div><b>通过</b>完成职业认证</div><div><b>驳回</b>工作人员须填写原因</div></div>
+            <div class="ocr-return"><span aria-hidden="true">↳</span> 驳回后，申请人可查看原因，返回第 1 步重新申请</div>
+          </div>
+        </div>
+      </figure>
+      <h3 class="ocr-heading" id="ocr-rules">审核规则与异常处理</h3>
+      <p class="ocr-description">我把“系统无法确认”和“人工审核不通过”分成两种状态。前者由社区接手，后者需要告知申请人原因。</p>
+      <table class="ocr-table" aria-labelledby="ocr-rules">
+        <thead><tr><th scope="col">申请场景</th><th scope="col">判断依据</th><th scope="col">处理方式</th></tr></thead>
+        <tbody>
+            <tr><th scope="row">关键词匹配</th><td data-label="判断依据">OCR 提取的关键词与申请人选择的职业相符。</td><td data-label="处理方式">系统自动通过，完成职业认证。</td></tr>
+            <tr><th scope="row">照片模糊或无文字</th><td data-label="判断依据">图片模糊，或未能提取可用于判断职业的文字。</td><td data-label="处理方式">跳过自动审核，保留申请，等待所属社区工作人员核对材料。</td></tr>
+            <tr><th scope="row">职业不匹配</th><td data-label="判断依据">识别出了文字，但关键词与申请人所选职业不符。</td><td data-label="处理方式">保留待审状态，由所属社区工作人员判断材料是否能证明申报的职业。</td></tr>
+            <tr><th scope="row">识别服务异常</th><td data-label="判断依据">OCR 接口超时或报错，未获得可用结果。</td><td data-label="处理方式">跳过自动审核，申请仍待社区审核，用户无需因接口故障重新提交。</td></tr>
+            <tr><th scope="row">人工审核不通过</th><td data-label="判断依据">所属社区工作人员审核后决定驳回。</td><td data-label="处理方式">工作人员必须填写驳回原因。申请人可查看原因，调整材料后重新申请。</td></tr>
+        </tbody>
+      </table>
+      <aside class="ocr-example" aria-labelledby="ocr-example-heading">
+        <div class="label">模拟场景</div>
+        <h3 id="ocr-example-heading">工服上的字拍糊了，申请人要马上重拍吗？</h3>
+        <p>不用马上重拍。假设一名骑手申请配送职业认证，自拍中的工服文字模糊，OCR 提取不到关键词。社区工作人员会先核对原图。能确认职业就可以通过。若因材料不足驳回，骑手能看到具体原因，再换一张清晰的照片重新申请。</p>
+      </aside>
+      <h3 class="ocr-heading">审核边界与后续验证</h3>
+      <p class="ocr-description">文字匹配能说明材料与申报职业相关，单靠工服上的字无法核实穿着者的实际从业身份。后续可抽查自动通过的申请，统计误通过比例，再结合转人工比例评估规则。</p>
+    </section>
+  </main>
+  <footer class="footer shell"><span>© 2026 CHEN WENZHE · AI APPLICATION CASE</span><a href="./index.html#work">返回作品集 ↑</a></footer>
+  <script>
+    const tabs=[...document.querySelectorAll('.demo-tab')];
+    tabs.forEach(tab=>tab.addEventListener('click',()=>{
+      tabs.forEach(item=>item.setAttribute('aria-selected',String(item===tab)));
+      document.querySelectorAll('.demo-panel').forEach(panel=>{panel.hidden=panel.id!==tab.dataset.case});
+    }));
+  </script>
+  <script src="./assets/case-nav.js"></script>
+</body>
 </html>
