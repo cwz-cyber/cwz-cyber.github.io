@@ -1,0 +1,94 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#f5f3ee">
+  <title>陈文哲 · 数字化解决方案作品集</title>
+  <meta name="description" content="我从调度单和归档报告入手，梳理谁录入、谁审批、哪些信息需要核对，再把流程做进系统，带用户完成测试和上线。">
+  <meta property="og:title" content="陈文哲 · 数字化解决方案作品集">
+  <meta property="og:description" content="我从调度单和归档报告入手，梳理谁录入、谁审批、哪些信息需要核对，再把流程做进系统，带用户完成测试和上线。">
+  <meta property="og:url" content="https://cwz-cyber.github.io/solution/">
+  <meta property="og:type" content="website">
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='32' fill='%23172129'/%3E%3Ctext x='32' y='40' text-anchor='middle' font-family='Georgia' font-size='25' fill='%23f5f3ee'%3ECW%3C/text%3E%3C/svg%3E">
+  <link rel="stylesheet" href="../assets/portfolio.css">
+</head>
+<body class="solution" id="top">
+  <header>
+    <div class="shell bar">
+      <a class="brand" href="../index.html" aria-label="陈文哲作品集首页"><b>CW</b><span>Chen Wenzhe</span></a>
+      <nav><a href="../index.html">全部方向</a><a href="#work">代表项目</a><a class="contact" href="mailto:15628923278@163.com">邮件联系 ↗</a></nav>
+    </div>
+  </header>
+  <main class="shell">
+
+    <section class="intro">
+      <div>
+        <p class="label">陈文哲 · 2027 届硕士 · 企业信息化</p>
+        <h1>数字化解决方案<em>.</em></h1>
+        <p class="lead">我从调度单和归档报告入手，梳理谁录入、谁审批、哪些信息需要核对，再把流程做进系统，带用户完成测试和上线。</p>
+        <a class="button" href="#work">查看代表项目 ↓</a>
+      </div>
+      <aside>
+        <small>项目成果 / 工作耗时</small>
+        <a class="metric" href="#tongli">同利气体 · 绩效核算<strong>2–3 天 <i>→</i> 半天</strong></a>
+        <a class="metric" href="#wioc">WIOC · 报告归档<strong>1–2 天 <i>→</i> 2 小时内</strong></a>
+      </aside>
+    </section>
+    <section id="work">
+      <div class="heading"><h2>代表项目</h2><small>Selected work</small></div>
+      <article id="tongli">
+        <div>
+          <small>01 / 项目负责人</small>
+          <h3>同利气体运营管理系统</h3>
+          <p>运输企业需要把调度、里程和绩效核算串起来。同一套系统还要管理采购、进销存和安全排查。</p>
+        </div>
+        <div>
+          <dl>
+            <div><dt>流程设计</dt><dd>梳理车辆调度与司机绩效的关系，把北斗 GPS 轨迹接入系统，自动统计里程、识别运输异常，并将里程用于工资核算。</dd></div>
+            <div><dt>实施与培训</dt><dd>按岗位配置权限、电子档案和证件预警。组织多轮测试与用户实操培训，跟进上线后反馈。</dd></div>
+            <div><dt>交付结果</dt><dd>项目通过验收，覆盖 15 台运输车、30 名司机。绩效核算从 2–3 天缩短到半天。</dd></div>
+          </dl>
+        </div>
+      </article>
+      <article id="wioc">
+        <div>
+          <small>02 / 海外解决方案</small>
+          <h3>WIOC 数字化运营平台</h3>
+          <p>西印度石油公司的多个部门使用分散的 Excel 台账。报告要经过审批、导出、回传，归档需要 1–2 天。</p>
+        </div>
+        <div>
+          <dl>
+            <div><dt>方案设计</dt><dd>把各部门的表单拆成结构化数据表，按岗位配置查看与操作权限，用仪表盘汇总进度。</dd></div>
+            <div><dt>系统实施</dt><dd>使用 Lark Base 和 Workflow 配置审批与提醒，通过 Webhook 串联 PDF 导出和附件回传，编写中英文操作手册。</dd></div>
+            <div><dt>交付结果</dt><dd>平台支持 6 个部门、50 多名员工线上协作，报告归档时间缩短到 2 小时内。</dd></div>
+          </dl>
+        </div>
+      </article>
+      <article id="community">
+        <div>
+          <small>03 / 政企系统实施</small>
+          <h3>社区服务一体化平台</h3>
+          <p>街道社工与商户共用一套平台。多区县分批上线时，需要限制不同角色能看到和操作的数据。</p>
+        </div>
+        <div>
+          <dl>
+            <div><dt>业务调研</dt><dd>对接多地街道社工部门，分别梳理工作人员和商户使用系统的场景。</dd></div>
+            <div><dt>权限与推广</dt><dd>使用 JWT 和 Casbin 实现分级权限与区域隔离，配合多区县分批上线。</dd></div>
+          </dl>
+        </div>
+      </article>
+    </section>
+    <section class="profile" id="skills">
+      <div><h2>专业能力</h2><p>需求访谈与流程建模 · Lark Base / Workflow · Webhook 集成 · RBAC 权限设计 · Java / Vue · 中英文操作手册与用户培训</p></div>
+      <div><h2>教育背景</h2><p>河北建筑工程学院 · 机械硕士在读<br>齐鲁师范学院 · 计算机科学与技术学士</p></div>
+    </section>
+  </main>
+  <footer class="shell" id="contact">
+    <span>© 2026 Chen Wenzhe</span>
+    <a href="mailto:15628923278@163.com">15628923278@163.com ↗</a>
+    <a href="https://github.com/cwz-cyber">GitHub ↗</a>
+    <a href="#top">回到顶部 ↑</a>
+  </footer>
+</body>
+</html>

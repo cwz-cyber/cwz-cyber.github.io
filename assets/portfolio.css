@@ -1,0 +1,199 @@
+:root {
+  --ink:#172129;
+  --paper:#f5f3ee;
+  --muted:#55616a;
+  --line:#d3d5ce;
+  --accent:#c64d25;
+}
+.solution { --accent:#176553; --wash:#dcece4 }
+.ai-delivery { --accent:#335ac8; --wash:#e1e7fc }
+.product { --accent:#bc4926; --wash:#fae2d6 }
+.developer { --accent:#7051ba; --wash:#ebe4fb }
+* { box-sizing:border-box }
+html { scroll-padding-top:24px }
+body {
+  margin:0;
+  background:radial-gradient(#222c330b .75px, transparent 1px) 0 0/8px 8px var(--paper);
+  color:var(--ink);
+  font:16px/1.75 -apple-system, BlinkMacSystemFont, "PingFang SC", "Microsoft Yahei", sans-serif;
+}
+.shell { width:min(1120px, 90%); margin:auto }
+h1,h2,h3,p,dl,dd { margin:0 }
+p,dd { color:var(--muted) }
+a { color:inherit; text-decoration:none }
+a:hover, a:focus-visible { color:var(--accent) }
+a:focus-visible { outline:3px solid var(--accent); outline-offset:4px }
+header { border-bottom:1px solid var(--line) }
+.bar,.brand,.bar nav,.heading,footer,.links { display:flex; align-items:center }
+.bar,.heading { justify-content:space-between }
+.bar { min-height:74px }
+.brand,small,footer span {
+  font:700 12px/1.5 ui-monospace, "SFMono-Regular", Consolas, monospace;
+  text-transform:uppercase;
+  letter-spacing:.09em;
+}
+.brand { gap:12px }
+.brand b {
+  display:grid;
+  place-items:center;
+  width:34px;
+  height:34px;
+  color:white;
+  background:var(--ink);
+  font:16px Georgia,serif;
+  letter-spacing:0;
+  border-radius:50%;
+}
+.bar nav { gap:30px; font-size:14px; font-weight:600 }
+.contact,.button {
+  display:inline-block;
+  color:white;
+  background:var(--ink);
+  padding:7px 17px;
+  border-radius:100px;
+}
+.contact:hover,.button:hover { background:var(--accent); color:white }
+.button { margin-top:30px; padding:12px 23px; font-size:15px }
+.intro, article,.profile {
+  display:grid;
+  grid-template-columns:1.15fr 1fr;
+  gap:8%;
+  align-items:center;
+  padding:clamp(65px,7vw,100px) 0;
+}
+.home .intro { grid-template-columns:1fr 1.08fr; padding:clamp(64px,6vw,92px) 0 }
+.label { color:#196753; font-weight:650; font-size:14px; letter-spacing:.05em }
+.label::before {
+  content:"";
+  display:inline-block;
+  width:8px;
+  height:8px;
+  margin:0 12px 2px 4px;
+  background:#2ca77c;
+  border-radius:50%;
+  box-shadow:0 0 0 5px #2ca77c1a;
+}
+h1 {
+  font:500 clamp(40px,5.25vw,66px)/1.22 Georgia, "Songti SC", STSong, serif;
+  margin:20px 0;
+  letter-spacing:-.03em;
+}
+.home h1 { font-size:clamp(70px,8.5vw,106px) }
+em { color:var(--accent); font:inherit }
+.lead { font-size:clamp(16px,1.37vw,18px); max-width:31em; line-height:1.95 }
+.text-link { display:inline-block; font-size:14px; font-weight:650; color:var(--accent); border-bottom:1px solid }
+.text-link:hover { color:var(--ink) }
+.home .intro .text-link { margin-top:28px; color:var(--ink) }
+.home .intro .text-link:hover { color:var(--accent) }
+.direction {
+  display:grid;
+  grid-template-columns:auto 1fr auto;
+  align-items:center;
+  gap:24px;
+  padding:21px 5px;
+  border-bottom:1px solid var(--line);
+}
+.direction:first-child { border-top:1px solid var(--line) }
+.direction svg {
+  width:60px;
+  height:60px;
+  padding:14px;
+  border-radius:17px;
+  background:var(--wash);
+  fill:none;
+  stroke:var(--accent);
+  stroke-width:2;
+  stroke-linejoin:round;
+  stroke-linecap:round;
+}
+.direction span { font:26px/1 sans-serif; transition:transform .2s }
+.direction:hover span { transform:translate(3px,-3px) }
+.direction h2 { font-size:23px; font-weight:650; line-height:1.5 }
+.direction p { font-size:14px; margin-top:2px }
+.heading { border-block:1px solid var(--ink); padding:18px 0 }
+.heading h2 { font-size:24px }
+.heading small,footer { color:var(--muted) }
+.case-list,.records { display:grid; grid-template-columns:1fr 1fr; gap:20px }
+.case-list { padding:28px 0 64px }
+.case {
+  background:#ffffff87;
+  border:1px solid var(--line);
+  padding:28px;
+  border-radius:18px;
+}
+.case:hover { border-color:var(--accent) }
+.case::before { content:"↗"; float:right; font-size:22px }
+.case h3 { font-size:22px; margin:9px 0 3px }
+.case p { font-size:15px }
+small { color:var(--accent) }
+aside {
+  background:#fffefa;
+  border:1px solid var(--line);
+  border-radius:22px;
+  padding:clamp(22px,3vw,37px);
+  box-shadow:0 18px 50px #192e370b;
+}
+aside h2 { margin:12px 0 22px; font-size:clamp(19px,2vw,24px) }
+aside p { margin:18px 0; font-size:14px }
+.metric { display:block; font-size:14px; padding-top:17px; margin-top:17px; border-top:1px solid var(--line) }
+aside strong { display:block; color:var(--accent); font:500 clamp(23px,2.6vw,34px)/1.4 Georgia,"Songti SC",serif; margin-top:5px }
+.metric i { font:normal .8em sans-serif; padding:0 6px }
+.metric:hover strong { color:var(--ink) }
+.score { display:grid; grid-template-columns:auto 1fr 48px; align-items:center; gap:12px; font-size:14px; margin:12px 0 }
+.score b { text-align:right; font-variant-numeric:tabular-nums }
+.track {
+  height:22px;
+  background:linear-gradient(to right, var(--accent) calc(100% * var(--passed) / 30), #e6e8ee 0);
+  mask:repeating-linear-gradient(to right, black 0 2.6%, transparent 2.6% calc(100% / 30));
+}
+.records { gap:12px }
+.records div { padding:14px; background:#f7f4ef; border-radius:12px; font-size:13px }
+article,.profile { align-items:start; padding:54px 0; grid-template-columns: .82fr 1.18fr; border-bottom:1px solid var(--line) }
+article h3 { font-size:clamp(23px,2.3vw,30px); margin:12px 0; line-height:1.4 }
+dl div { display:grid; grid-template-columns:5em 1fr; gap:14px }
+dl div+div { margin-top:18px }
+dt { font-weight:650 }
+.links { gap:12px 22px; flex-wrap:wrap; margin-top:24px }
+.profile { grid-template-columns:1.18fr .82fr; border:none }
+.profile h2 { font-size:20px; margin-bottom:10px }
+footer { border-top:1px solid var(--line); padding:30px 0; gap:20px; flex-wrap:wrap; font-size:14px }
+footer span { margin-right:auto }
+@media(max-width:900px) {
+  .intro,.home .intro,article,.profile { gap:5% }
+  .direction { gap:16px }
+  .direction h2 { font-size:21px }
+  .direction p { font-size:13px }
+  .direction svg { width:50px; height:50px; padding:11px }
+  .records div { padding:10px; font-size:12px }
+}
+@media(max-width:760px) {
+  .bar { min-height:62px }
+  .brand span { display:none }
+  .bar nav { gap:16px; font-size:13px }
+  .contact { padding:6px 12px }
+  .intro,.home .intro,article,.profile,.case-list { grid-template-columns:1fr; gap:26px; padding:38px 0 }
+  h1 { font-size:clamp(34px,10.7vw,56px); margin:12px 0 }
+  .home h1 { font-size:67px }
+  .home .intro .text-link { display:none }
+  .direction { gap:12px; padding:16px 0 }
+  .direction h2 { font-size:19px }
+  .direction span { font-size:20px }
+  .label { font-size:13px }
+  .button { margin-top:20px; padding:9px 17px }
+  .heading { padding:12px 0 }
+  .heading h2,.case h3 { font-size:20px }
+  .case-list { gap:12px; padding-top:20px }
+  .case { padding:18px }
+  article,.profile { font-size:15px; gap:20px }
+  dl div { display:block }
+  dt { margin-bottom:4px }
+  footer { gap:10px 18px; font-size:13px }
+  footer span { flex-basis:100% }
+}
+@media(max-width:380px) {
+  .bar nav { gap:10px }
+  .direction svg { width:42px; height:42px; padding:9px }
+  .direction p { font-size:12px }
+  .records div { padding:8px; font-size:11px }
+  .label { letter-spacing:0 }
+}
