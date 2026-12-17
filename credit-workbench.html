@@ -8,7 +8,7 @@
 <meta name="apple-mobile-web-app-title" content="信调智能体">
 <meta name="description" content="自由输入调查问题，结合虚构企业的走访记录核对来源，再进入补访、报告复核和模拟归档。">
 <meta name="referrer" content="no-referrer">
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'unsafe-inline'; script-src 'unsafe-inline'; img-src data:; base-uri 'none'; form-action 'none'; connect-src 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'unsafe-inline'; script-src 'self' 'unsafe-inline'; img-src data:; base-uri 'none'; form-action 'none'; connect-src 'none'">
 <title>信调智能体 · 移动端 App | 模拟交互原型</title>
 <style>
 *{box-sizing:border-box}body{margin:0;background:#f4f6fb;color:#172741;font:14px/1.6 -apple-system,BlinkMacSystemFont,"PingFang SC","Microsoft YaHei",sans-serif;--blue:#245be3;--muted:#61718a;--line:#e1e7f1;--light:#edf3ff;--green:#087e65;--warn:#b4540a}
@@ -66,6 +66,7 @@ dialog{position:fixed;left:calc(50% + min(19vw,210px) + clamp(25px,4.5vw,82px));
 @media(max-width:365px){.greet h1{font-size:21px}.greet .crystal{width:31%;top:8px}.prompt{font-size:13px;gap:7px}.casegrid b{font-size:12px}.casegrid{gap:5px}.greet p{font-size:12px}.askblock{padding-inline:12px}.top .word{gap:5px}.top .quiet.tap{min-width:33px;width:33px;padding-inline:3px}.top .rowicons{gap:0}.top .tag{padding-inline:6px}.reply{padding:12px}.companybtn{padding-inline:9px}}
 @media(max-height:525px){.device[data-view=chat] .tabbar,.device[data-view=chat] .hintline{display:none}.device[data-view=chat] .top{min-height:40px;padding:0 10px}.device[data-view=chat] .greet{display:none}#query{max-height:46px}.inputbox{padding:6px 9px}#composer{padding:5px 9px}.inputbox .bar{margin-top:0}}
 
+.kbref{margin:10px 0 0;padding:10px 0 0;border-top:1px solid #e6edfa;color:#4a607f;font-size:12px}.reply .kbref p{font-size:13px;line-height:1.65;margin:4px 0 6px;overflow-wrap:anywhere}.kbsource{display:flex;align-items:center;gap:6px;color:#225acf;padding:7px 0;overflow-wrap:anywhere;font-size:12px}.kbsource svg{width:15px;height:15px}.preview footer{flex-wrap:wrap;gap:12px}.preview footer a{white-space:nowrap}.kbreturn{display:flex;justify-content:space-between;flex-wrap:wrap;gap:8px;margin-top:14px;color:#2859b9;font-size:13px}
 </style>
 </head>
 <body>
@@ -77,6 +78,7 @@ dialog{position:fixed;left:calc(50% + min(19vw,210px) + clamp(25px,4.5vw,82px));
  <div class="chin"></div>
 </div>
 <dialog id="modal" aria-labelledby="dialog-title"></dialog><div class="toast" id="toast" role="status" hidden></div>
+<script src="./assets/credit-kb.js"></script>
 <script>
 'use strict';
 const paths={
@@ -145,12 +147,67 @@ function scene(){
  <g fill="#e5fbff"><path d="M372 37q1 12 12 13-11 1-12 13-1-12-12-13 11-1 12-13M135 48q1 9 9 10-8 1-9 10-1-9-9-10 8-1 9-10"/></g>
  </svg>`;
 }
+const KB=window.CreditKB
+let knowledge=KB?.read()
+const adminURL='./credit-knowledge.html'
+const kbLink='<a href="'+adminURL+'">'+icon('folder')+' 知识库后台</a>'
+function attachKnowledge(r,q,x,prev){
+ if(!KB||KB.guarded(q)||r.choose||/仅提供调查辅助|仅支持虚构示例|暂无该行业/.test(r.title))return
+ if(/^(依据|来源|出处|证据|有依据|参考资料)/.test(q)&&prev?.ref){
+  r.ref=prev.ref
+  if(!x){r.title='引用的知识切片';r.text=prev.ref.text}
+  return
+ }
+ const scope=x?x.id:KB.infer(q)>=0?KB.infer(q):prev?.sector??-1
+ const hit=KB.search(q,scope,knowledge)[0]
+ if(!hit||/^按提问/.test(r.title))return
+ const {doc,code,text,title}=hit
+ r.ref={text,title,code,v:doc.v,name:doc.title,id:doc.id,category:KB.categories[doc.cat]}
+ if(!x&&(!r.plan||r.topic||r.title==='还需要一点线索')){
+  r.title=title;r.text=text;r.topic=title
+  if(doc.sector<3){r.sector=doc.sector;r.plan=true}
+ }
+}
+function knowledgeHTML(r,i){
+ const ref=r.ref
+ if(!ref)return ''
+ return `<div class="kbref"><b>${r.text===ref.text?'知识来源':'方法指引'}</b>${r.text===ref.text?'':'<p>'+esc(ref.text)+'</p>'}${link('kbref',icon('book')+esc(ref.code)+' · '+esc(ref.title)+' · V'+ref.v,i,'kbsource')}</div>`
+}
+function updateKnowledge(){
+ if(!KB)return
+ const data=KB.read()
+ if(data.rev!==knowledge.rev){
+  knowledge=data
+  if(page===5){if(modal.open)modal.close();render()}
+ }
+}
+window.addEventListener('storage',e=>{if(e.key===KB?.key)updateKnowledge()})
+window.addEventListener('pageshow',updateKnowledge)
+function receiveTrial(){
+ if(params.get('kb')!=='trial')return
+ let handoff
+ try{
+  handoff=JSON.parse(sessionStorage.getItem('credit-kb-handoff'))
+  sessionStorage.removeItem('credit-kb-handoff')
+ }catch{}
+ if(!handoff||![-1,0,1,2].includes(handoff.s)||typeof handoff.q!=='string')return
+ const {s,q}=handoff
+ if(s>=0){
+  const sample={...example(s),demo:true,trial:true}
+  tasks.unshift(sample)
+  active=newThread(sample)
+ }
+ page=5
+ render()
+ sendQuestion(q)
+}
+
 const links='<a href="'+caseLink+'">'+icon('book')+' 查看产品案例</a><a href="'+backLink+'">'+icon('back')+' 返回作品集</a>';
 $('preview').innerHTML='<span class="cap">'+icon('phone')+'移动端 App · 交互原型</span><h1>信调智能体</h1><p>客户经理可以随时提问。选择一家企业后，助手会根据已采集的材料回答，并指出还需要核实什么。</p><div class="guide">'+[
  ['ai','先问行业','例如，养老机构的服务收入怎么核实？'],
  ['folder','带着记录追问','选择企业，问还有哪些材料没收齐。'],
  ['check','回到调查任务','核对证据、继续补访，再生成报告。']
-].map(([k,title,d])=>'<div class="inline"><span class="tile">'+icon(k)+'</span><div><strong>'+title+'</strong><p>'+d+'</p></div></div>').join('')+'</div><div class="inline scan-code"><svg aria-label="手机体验二维码" role="img" viewBox="-4 -4 41 41" width="123" height="123" shape-rendering="crispEdges" style="background:white;border-radius:10px"><path fill="#122340" d="M0 0h7v1h-7zM14 0h1v1h-1zM16 0h1v1h-1zM18 0h3v1h-3zM22 0h2v1h-2zM26 0h7v1h-7zM0 1h1v1h-1zM6 1h1v1h-1zM9 1h4v1h-4zM15 1h2v1h-2zM18 1h1v1h-1zM22 1h1v1h-1zM26 1h1v1h-1zM32 1h1v1h-1zM0 2h1v1h-1zM2 2h3v1h-3zM6 2h1v1h-1zM8 2h1v1h-1zM10 2h2v1h-2zM14 2h1v1h-1zM20 2h2v1h-2zM23 2h2v1h-2zM26 2h1v1h-1zM28 2h3v1h-3zM32 2h1v1h-1zM0 3h1v1h-1zM2 3h3v1h-3zM6 3h1v1h-1zM8 3h2v1h-2zM12 3h1v1h-1zM15 3h1v1h-1zM18 3h1v1h-1zM22 3h1v1h-1zM24 3h1v1h-1zM26 3h1v1h-1zM28 3h3v1h-3zM32 3h1v1h-1zM0 4h1v1h-1zM2 4h3v1h-3zM6 4h1v1h-1zM8 4h2v1h-2zM11 4h2v1h-2zM14 4h4v1h-4zM20 4h1v1h-1zM23 4h2v1h-2zM26 4h1v1h-1zM28 4h3v1h-3zM32 4h1v1h-1zM0 5h1v1h-1zM6 5h1v1h-1zM8 5h1v1h-1zM12 5h2v1h-2zM18 5h2v1h-2zM21 5h1v1h-1zM24 5h1v1h-1zM26 5h1v1h-1zM32 5h1v1h-1zM0 6h7v1h-7zM8 6h1v1h-1zM10 6h1v1h-1zM12 6h1v1h-1zM14 6h1v1h-1zM16 6h1v1h-1zM18 6h1v1h-1zM20 6h1v1h-1zM22 6h1v1h-1zM24 6h1v1h-1zM26 6h7v1h-7zM8 7h1v1h-1zM11 7h2v1h-2zM16 7h1v1h-1zM18 7h5v1h-5zM24 7h1v1h-1zM0 8h1v1h-1zM2 8h5v1h-5zM11 8h1v1h-1zM13 8h2v1h-2zM17 8h1v1h-1zM19 8h2v1h-2zM22 8h3v1h-3zM26 8h5v1h-5zM2 9h2v1h-2zM7 9h1v1h-1zM10 9h2v1h-2zM13 9h1v1h-1zM16 9h2v1h-2zM19 9h2v1h-2zM23 9h1v1h-1zM26 9h2v1h-2zM29 9h4v1h-4zM0 10h1v1h-1zM4 10h1v1h-1zM6 10h2v1h-2zM9 10h1v1h-1zM11 10h7v1h-7zM20 10h2v1h-2zM26 10h1v1h-1zM28 10h1v1h-1zM30 10h2v1h-2zM0 11h3v1h-3zM8 11h1v1h-1zM10 11h4v1h-4zM16 11h3v1h-3zM21 11h1v1h-1zM25 11h2v1h-2zM28 11h4v1h-4zM0 12h4v1h-4zM6 12h2v1h-2zM10 12h1v1h-1zM12 12h1v1h-1zM14 12h1v1h-1zM16 12h1v1h-1zM19 12h2v1h-2zM22 12h4v1h-4zM27 12h3v1h-3zM32 12h1v1h-1zM1 13h1v1h-1zM9 13h4v1h-4zM15 13h1v1h-1zM18 13h1v1h-1zM21 13h3v1h-3zM26 13h1v1h-1zM29 13h4v1h-4zM1 14h1v1h-1zM5 14h2v1h-2zM8 14h1v1h-1zM13 14h1v1h-1zM15 14h2v1h-2zM20 14h1v1h-1zM25 14h4v1h-4zM30 14h2v1h-2zM3 15h3v1h-3zM9 15h4v1h-4zM14 15h2v1h-2zM21 15h1v1h-1zM23 15h5v1h-5zM30 15h1v1h-1zM2 16h3v1h-3zM6 16h1v1h-1zM9 16h1v1h-1zM13 16h1v1h-1zM15 16h1v1h-1zM17 16h1v1h-1zM22 16h1v1h-1zM24 16h2v1h-2zM27 16h2v1h-2zM32 16h1v1h-1zM3 17h1v1h-1zM5 17h1v1h-1zM9 17h1v1h-1zM12 17h3v1h-3zM18 17h4v1h-4zM23 17h2v1h-2zM26 17h2v1h-2zM29 17h2v1h-2zM32 17h1v1h-1zM0 18h1v1h-1zM2 18h1v1h-1zM5 18h2v1h-2zM9 18h1v1h-1zM11 18h1v1h-1zM13 18h4v1h-4zM18 18h1v1h-1zM20 18h3v1h-3zM24 18h1v1h-1zM27 18h2v1h-2zM30 18h2v1h-2zM0 19h1v1h-1zM2 19h2v1h-2zM5 19h1v1h-1zM7 19h1v1h-1zM10 19h1v1h-1zM14 19h1v1h-1zM16 19h1v1h-1zM19 19h3v1h-3zM23 19h2v1h-2zM26 19h5v1h-5zM2 20h3v1h-3zM6 20h5v1h-5zM13 20h2v1h-2zM18 20h1v1h-1zM22 20h4v1h-4zM28 20h2v1h-2zM31 20h1v1h-1zM0 21h2v1h-2zM3 21h1v1h-1zM8 21h2v1h-2zM11 21h6v1h-6zM20 21h2v1h-2zM23 21h1v1h-1zM26 21h1v1h-1zM29 21h1v1h-1zM32 21h1v1h-1zM0 22h1v1h-1zM4 22h1v1h-1zM6 22h1v1h-1zM8 22h1v1h-1zM10 22h4v1h-4zM17 22h3v1h-3zM21 22h2v1h-2zM24 22h1v1h-1zM28 22h4v1h-4zM0 23h1v1h-1zM2 23h2v1h-2zM8 23h2v1h-2zM12 23h1v1h-1zM16 23h1v1h-1zM18 23h6v1h-6zM25 23h2v1h-2zM28 23h4v1h-4zM0 24h1v1h-1zM2 24h1v1h-1zM5 24h2v1h-2zM9 24h1v1h-1zM11 24h1v1h-1zM13 24h2v1h-2zM17 24h3v1h-3zM22 24h8v1h-8zM8 25h1v1h-1zM10 25h1v1h-1zM12 25h1v1h-1zM16 25h5v1h-5zM22 25h3v1h-3zM28 25h1v1h-1zM30 25h1v1h-1zM32 25h1v1h-1zM0 26h7v1h-7zM9 26h1v1h-1zM11 26h2v1h-2zM15 26h3v1h-3zM21 26h4v1h-4zM26 26h1v1h-1zM28 26h1v1h-1zM30 26h2v1h-2zM0 27h1v1h-1zM6 27h1v1h-1zM8 27h1v1h-1zM10 27h1v1h-1zM14 27h2v1h-2zM17 27h8v1h-8zM28 27h4v1h-4zM0 28h1v1h-1zM2 28h3v1h-3zM6 28h1v1h-1zM8 28h2v1h-2zM11 28h1v1h-1zM14 28h1v1h-1zM16 28h1v1h-1zM19 28h1v1h-1zM22 28h1v1h-1zM24 28h6v1h-6zM31 28h1v1h-1zM0 29h1v1h-1zM2 29h3v1h-3zM6 29h1v1h-1zM8 29h6v1h-6zM15 29h1v1h-1zM17 29h2v1h-2zM21 29h1v1h-1zM23 29h1v1h-1zM25 29h1v1h-1zM28 29h5v1h-5zM0 30h1v1h-1zM2 30h3v1h-3zM6 30h1v1h-1zM8 30h1v1h-1zM12 30h6v1h-6zM23 30h5v1h-5zM29 30h1v1h-1zM0 31h1v1h-1zM6 31h1v1h-1zM9 31h1v1h-1zM13 31h3v1h-3zM18 31h1v1h-1zM20 31h2v1h-2zM25 31h1v1h-1zM28 31h3v1h-3zM0 32h7v1h-7zM8 32h1v1h-1zM11 32h1v1h-1zM13 32h1v1h-1zM15 32h1v1h-1zM17 32h1v1h-1zM19 32h1v1h-1zM23 32h3v1h-3zM27 32h1v1h-1zM31 32h1v1h-1z"/></svg><div><strong>扫码在手机上体验</strong><p>浏览器打开，无需安装</p><p>全部使用模拟数据</p></div></div><footer>'+links+'</footer>';
+].map(([k,title,d])=>'<div class="inline"><span class="tile">'+icon(k)+'</span><div><strong>'+title+'</strong><p>'+d+'</p></div></div>').join('')+'</div><div class="inline scan-code"><svg aria-label="手机体验二维码" role="img" viewBox="-4 -4 41 41" width="123" height="123" shape-rendering="crispEdges" style="background:white;border-radius:10px"><path fill="#122340" d="M0 0h7v1h-7zM14 0h1v1h-1zM16 0h1v1h-1zM18 0h3v1h-3zM22 0h2v1h-2zM26 0h7v1h-7zM0 1h1v1h-1zM6 1h1v1h-1zM9 1h4v1h-4zM15 1h2v1h-2zM18 1h1v1h-1zM22 1h1v1h-1zM26 1h1v1h-1zM32 1h1v1h-1zM0 2h1v1h-1zM2 2h3v1h-3zM6 2h1v1h-1zM8 2h1v1h-1zM10 2h2v1h-2zM14 2h1v1h-1zM20 2h2v1h-2zM23 2h2v1h-2zM26 2h1v1h-1zM28 2h3v1h-3zM32 2h1v1h-1zM0 3h1v1h-1zM2 3h3v1h-3zM6 3h1v1h-1zM8 3h2v1h-2zM12 3h1v1h-1zM15 3h1v1h-1zM18 3h1v1h-1zM22 3h1v1h-1zM24 3h1v1h-1zM26 3h1v1h-1zM28 3h3v1h-3zM32 3h1v1h-1zM0 4h1v1h-1zM2 4h3v1h-3zM6 4h1v1h-1zM8 4h2v1h-2zM11 4h2v1h-2zM14 4h4v1h-4zM20 4h1v1h-1zM23 4h2v1h-2zM26 4h1v1h-1zM28 4h3v1h-3zM32 4h1v1h-1zM0 5h1v1h-1zM6 5h1v1h-1zM8 5h1v1h-1zM12 5h2v1h-2zM18 5h2v1h-2zM21 5h1v1h-1zM24 5h1v1h-1zM26 5h1v1h-1zM32 5h1v1h-1zM0 6h7v1h-7zM8 6h1v1h-1zM10 6h1v1h-1zM12 6h1v1h-1zM14 6h1v1h-1zM16 6h1v1h-1zM18 6h1v1h-1zM20 6h1v1h-1zM22 6h1v1h-1zM24 6h1v1h-1zM26 6h7v1h-7zM8 7h1v1h-1zM11 7h2v1h-2zM16 7h1v1h-1zM18 7h5v1h-5zM24 7h1v1h-1zM0 8h1v1h-1zM2 8h5v1h-5zM11 8h1v1h-1zM13 8h2v1h-2zM17 8h1v1h-1zM19 8h2v1h-2zM22 8h3v1h-3zM26 8h5v1h-5zM2 9h2v1h-2zM7 9h1v1h-1zM10 9h2v1h-2zM13 9h1v1h-1zM16 9h2v1h-2zM19 9h2v1h-2zM23 9h1v1h-1zM26 9h2v1h-2zM29 9h4v1h-4zM0 10h1v1h-1zM4 10h1v1h-1zM6 10h2v1h-2zM9 10h1v1h-1zM11 10h7v1h-7zM20 10h2v1h-2zM26 10h1v1h-1zM28 10h1v1h-1zM30 10h2v1h-2zM0 11h3v1h-3zM8 11h1v1h-1zM10 11h4v1h-4zM16 11h3v1h-3zM21 11h1v1h-1zM25 11h2v1h-2zM28 11h4v1h-4zM0 12h4v1h-4zM6 12h2v1h-2zM10 12h1v1h-1zM12 12h1v1h-1zM14 12h1v1h-1zM16 12h1v1h-1zM19 12h2v1h-2zM22 12h4v1h-4zM27 12h3v1h-3zM32 12h1v1h-1zM1 13h1v1h-1zM9 13h4v1h-4zM15 13h1v1h-1zM18 13h1v1h-1zM21 13h3v1h-3zM26 13h1v1h-1zM29 13h4v1h-4zM1 14h1v1h-1zM5 14h2v1h-2zM8 14h1v1h-1zM13 14h1v1h-1zM15 14h2v1h-2zM20 14h1v1h-1zM25 14h4v1h-4zM30 14h2v1h-2zM3 15h3v1h-3zM9 15h4v1h-4zM14 15h2v1h-2zM21 15h1v1h-1zM23 15h5v1h-5zM30 15h1v1h-1zM2 16h3v1h-3zM6 16h1v1h-1zM9 16h1v1h-1zM13 16h1v1h-1zM15 16h1v1h-1zM17 16h1v1h-1zM22 16h1v1h-1zM24 16h2v1h-2zM27 16h2v1h-2zM32 16h1v1h-1zM3 17h1v1h-1zM5 17h1v1h-1zM9 17h1v1h-1zM12 17h3v1h-3zM18 17h4v1h-4zM23 17h2v1h-2zM26 17h2v1h-2zM29 17h2v1h-2zM32 17h1v1h-1zM0 18h1v1h-1zM2 18h1v1h-1zM5 18h2v1h-2zM9 18h1v1h-1zM11 18h1v1h-1zM13 18h4v1h-4zM18 18h1v1h-1zM20 18h3v1h-3zM24 18h1v1h-1zM27 18h2v1h-2zM30 18h2v1h-2zM0 19h1v1h-1zM2 19h2v1h-2zM5 19h1v1h-1zM7 19h1v1h-1zM10 19h1v1h-1zM14 19h1v1h-1zM16 19h1v1h-1zM19 19h3v1h-3zM23 19h2v1h-2zM26 19h5v1h-5zM2 20h3v1h-3zM6 20h5v1h-5zM13 20h2v1h-2zM18 20h1v1h-1zM22 20h4v1h-4zM28 20h2v1h-2zM31 20h1v1h-1zM0 21h2v1h-2zM3 21h1v1h-1zM8 21h2v1h-2zM11 21h6v1h-6zM20 21h2v1h-2zM23 21h1v1h-1zM26 21h1v1h-1zM29 21h1v1h-1zM32 21h1v1h-1zM0 22h1v1h-1zM4 22h1v1h-1zM6 22h1v1h-1zM8 22h1v1h-1zM10 22h4v1h-4zM17 22h3v1h-3zM21 22h2v1h-2zM24 22h1v1h-1zM28 22h4v1h-4zM0 23h1v1h-1zM2 23h2v1h-2zM8 23h2v1h-2zM12 23h1v1h-1zM16 23h1v1h-1zM18 23h6v1h-6zM25 23h2v1h-2zM28 23h4v1h-4zM0 24h1v1h-1zM2 24h1v1h-1zM5 24h2v1h-2zM9 24h1v1h-1zM11 24h1v1h-1zM13 24h2v1h-2zM17 24h3v1h-3zM22 24h8v1h-8zM8 25h1v1h-1zM10 25h1v1h-1zM12 25h1v1h-1zM16 25h5v1h-5zM22 25h3v1h-3zM28 25h1v1h-1zM30 25h1v1h-1zM32 25h1v1h-1zM0 26h7v1h-7zM9 26h1v1h-1zM11 26h2v1h-2zM15 26h3v1h-3zM21 26h4v1h-4zM26 26h1v1h-1zM28 26h1v1h-1zM30 26h2v1h-2zM0 27h1v1h-1zM6 27h1v1h-1zM8 27h1v1h-1zM10 27h1v1h-1zM14 27h2v1h-2zM17 27h8v1h-8zM28 27h4v1h-4zM0 28h1v1h-1zM2 28h3v1h-3zM6 28h1v1h-1zM8 28h2v1h-2zM11 28h1v1h-1zM14 28h1v1h-1zM16 28h1v1h-1zM19 28h1v1h-1zM22 28h1v1h-1zM24 28h6v1h-6zM31 28h1v1h-1zM0 29h1v1h-1zM2 29h3v1h-3zM6 29h1v1h-1zM8 29h6v1h-6zM15 29h1v1h-1zM17 29h2v1h-2zM21 29h1v1h-1zM23 29h1v1h-1zM25 29h1v1h-1zM28 29h5v1h-5zM0 30h1v1h-1zM2 30h3v1h-3zM6 30h1v1h-1zM8 30h1v1h-1zM12 30h6v1h-6zM23 30h5v1h-5zM29 30h1v1h-1zM0 31h1v1h-1zM6 31h1v1h-1zM9 31h1v1h-1zM13 31h3v1h-3zM18 31h1v1h-1zM20 31h2v1h-2zM25 31h1v1h-1zM28 31h3v1h-3zM0 32h7v1h-7zM8 32h1v1h-1zM11 32h1v1h-1zM13 32h1v1h-1zM15 32h1v1h-1zM17 32h1v1h-1zM19 32h1v1h-1zM23 32h3v1h-3zM27 32h1v1h-1zM31 32h1v1h-1z"/></svg><div><strong>扫码在手机上体验</strong><p>浏览器打开，无需安装</p><p>全部使用模拟数据</p></div></div><footer>'+kbLink+links+'</footer>';
 const steps=['调查工作台','访前准备','现场走访','核查与补访','报告复核'],icons=['grid','folder','mic','check','file'];
 const profiles=[
  ['星野包装','包装制造','北岸园区','订单生产','包装纸箱','成型机',12,10,480,420,'纸价变化会影响毛利，订单集中时要关注回款。','原纸价格调整后，订单如何定价？','按订单锁价，分批交货后结算。','原纸采购单和销售合同','厂房搬迁，实际控制人未变','一家关联采购企业'],
@@ -443,7 +500,7 @@ function renderShell(x){
 function render(scroll=true){
  const x=t(),trail=renderShell(x)
  document.title=(page===5?'智能助手':page===6?'我的':(page?p().name+' · ':'')+steps[page])+' | 信调智能体 · 移动端原型'
- try{sessionStorage.setItem(key,JSON.stringify(tasks.filter(y=>!(y.demo&&tasks.some(z=>!z.demo&&z.id===y.id&&!z.archived))).map(y=>y.demo?fresh(0):y)))}catch{stored=false}
+ try{sessionStorage.setItem(key,JSON.stringify(tasks.filter(y=>!y.trial&&!(y.demo&&tasks.some(z=>!z.demo&&z.id===y.id&&!z.archived))).map(y=>y.demo?fresh(0):y)))}catch{stored=false}
  if(page===5){
   app.innerHTML=chatBody()
   renderComposer()
@@ -717,7 +774,7 @@ let active=newThread(null),threads=[],keep=true,alternate=false
 const taskIcon=x=>['factory','phone','care','factory'][x.id]
 const taskName=x=>profiles[x.id].name+(x.demo?' · 示例':'')
 const nameOf=x=>x?taskName(x):'通用咨询'
-const signature=x=>x?JSON.stringify(x):''
+const signature=x=>(x?JSON.stringify(x):'')+JSON.stringify(knowledge?.docs.filter(e=>e.live).map(e=>[e.id,e.live.v]))
 const pickTask=id=>tasks.find(x=>x.id===id&&!x.archived)||tasks.find(x=>x.id===id)
 function switchThread(x,blank=false){
  if(active.x===x&&!blank)return
@@ -738,7 +795,7 @@ function profile(){
  return `<div class="stack chatprefs"><div class="ctx"><b>客户经理</b><p>演示账号 · 虚构企业与资料</p>${act('help','查看演示指南','btn')}</div>
  <section class="card">${title('clock','历史对话')}${chatHistory()}</section>
  <section class="card">${title('file','报告记录')}${reports||'<p class="muted">完成核查并生成报告后可在这里查看。</p>'}</section>
- <section class="card stack">${title('settings','使用设置')}<label class="choice"><span>在本次页面中保留历史对话</span><input type="checkbox" id="keep" ${keep?'checked':''}></label><small>对话仅保存在当前页面内存，刷新后清空。普通调查任务的模拟进度仅存在本标签页。请勿输入真实客户资料。</small>${act('erase','清空对话记录','btn')}${act('reset','重置全部演示数据','btn')}</section><div class="inline wrap">${links}</div></div>`
+ <section class="card stack">${title('settings','使用设置')}<label class="choice"><span>在本次页面中保留历史对话</span><input type="checkbox" id="keep" ${keep?'checked':''}></label><small>对话仅保存在当前页面内存，刷新后清空。普通调查任务的模拟进度仅存在本标签页。请勿输入真实客户资料。</small>${act('erase','清空对话记录','btn')}${act('reset','重置调查与对话','btn')}</section><div class="inline wrap">${kbLink}${links}</div></div>`
 }
 function taskPrompts(x){
  if(x.archived||x.done)return ['报告复核到哪一步了？','查看已记录的证据','有哪些经营提示？']
@@ -772,7 +829,9 @@ function turnHTML(m,i){
  const last=i===active.turns.length-1
  const next=last&&!stale?(r.suggest||[]).filter(q=>q!==m.question).slice(0,2):[]
  return `<section><div class="userq">${esc(m.question)}</div><div class="reply"><div class="author">${logo}信调助手</div><h3>${esc(r.title)}</h3><p>${esc(r.text)}</p>
- ${stale?'<div class="outdated">任务记录已更新，以上为此前回答。'+link('retry','按最新记录重答',i)+'</div>':r.keys?.length?'<div class="cite"><small>依据</small>'+r.keys.map(code=>act('cite',ids[code]+' '+icon('eye'),'','data-code="'+code+'"')).join('')+'</div>':''}
+ ${stale?'<div class="outdated">调查或知识版本已更新，以上为此前回答。'+link('retry','按最新记录重答',i)+'</div>':r.keys?.length?'<div class="cite"><small>依据</small>'+r.keys.map(code=>act('cite',ids[code]+' '+icon('eye'),'','data-code="'+code+'"')).join('')+'</div>':''}
+ ${!stale?knowledgeHTML(r,i):''}
+ ${last&&params.get('kb')==='trial'?'<div class="kbreturn"><a href="./credit-knowledge.html#test/'+(x?.id??3)+'">← 返回检索测试</a><a href="./credit-knowledge.html">知识库后台</a></div>':''}
  ${buttons.length&&last?'<div class="replyact">'+buttons.join('')+'</div>':''}</div>
  ${next.length?'<div class="followups">'+next.map(s=>act('prompt',esc(s)+icon('next'),'','data-q="'+esc(s)+'"')).join('')+'</div>':''}</section>`
 }
@@ -811,6 +870,7 @@ function sendQuestion(value){
  if(named.length===1&&named[0].id!==active.x?.id&&pickTask(named[0].id))switchThread(pickTask(named[0].id))
  const x=active.x,prev=active.turns.at(-1)
  const response=named.length>1?answer('请一次选择一家企业','为避免混用不同企业的记录，请分开核查。',{choose:true}):answerFor(q,x,prev?.version===signature(x)?prev.response:undefined)
+ if(named.length<2)attachKnowledge(response,q,x,prev?.version===signature(x)?prev.response:undefined)
  active.turns.push({question:q,response,version:signature(x)})
  if(active.turns.length>24)active.turns.shift()
  if(keep)threads=[active,...threads.filter(h=>h!==active)].slice(0,18)
@@ -840,6 +900,10 @@ function handleChat(btn){
  case 'thread':active=threads[i];navigate(5);break
  case 'recordView':index=i;navigate(4);break
  case 'resume':case 'continue':if(x){index=tasks.indexOf(x);navigate(a==='resume'?step(x):i)}break
+ case 'kbref':{
+  const ref=active.turns[i].response.ref
+  if(ref)pop('知识切片 · '+esc(ref.code)+' · V'+ref.v,'<small>'+esc(ref.category)+'库 · '+esc(ref.name)+'</small><h3>'+esc(ref.title)+'</h3><div class="quote">'+esc(ref.text)+'</div><p class="muted">虚构方法示例，仅供追问参考。企业事实请查看该任务的调查记录。</p><a class="link" href="'+adminURL+'#chunks/'+ref.id+'">查看知识库原文 ↗</a>',act('close','返回对话','btn primary'))
+  break}
  case 'cite':if(x&&refs(x).has(code))pop('证据原文 · '+ids[code],'<small>'+taskName(x)+' · 虚构记录</small><div class="quote">'+esc(recorded(x)[code])+'</div>',act('close','返回对话','btn primary'));break
  case 'erase':pop('清空对话？','<p>将清空当前页面的历史对话，保留调查任务和报告。</p>',act('eraseYes','清空对话','btn primary')+act('close','取消','btn'));break
  case 'eraseYes':threads=[];active=newThread(null);modal.close();render();note('对话已清空');break
@@ -871,6 +935,7 @@ if(params.get('view')==='chat'&&(startCheck||direct>=0)){
  page=5
 }
 render()
+receiveTrial()
 
 </script>
 </body>
