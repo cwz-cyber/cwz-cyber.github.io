@@ -6,7 +6,7 @@
 <meta name="theme-color" content="#e5eeff">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-title" content="信调智能体">
-<meta name="description" content="以虚构企业演示客户经理访前准备、双人走访、多轮补访、生成报告与复核归档。">
+<meta name="description" content="自由输入调查问题，结合虚构企业的走访记录核对来源，再进入补访、报告复核和模拟归档。">
 <meta name="referrer" content="no-referrer">
 <meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'unsafe-inline'; script-src 'unsafe-inline'; img-src data:; base-uri 'none'; form-action 'none'; connect-src 'none'">
 <title>信调智能体 · 移动端 App | 模拟交互原型</title>
@@ -51,6 +51,21 @@ dialog{position:fixed;left:calc(50% + min(19vw,210px) + clamp(25px,4.5vw,82px));
 
 .answer{display:grid;gap:8px}.answer p{font-size:13px;color:#264580}.answer button.active{font-weight:650}.compare strong{font-size:20px}.intro h1{font-size:18px}.rows .item small{letter-spacing:0}.rows .tile .ico{width:22px;height:22px}
 @media(max-width:375px){.intro h1{font-size:16px}.hero h2{font-size:16px}.intro .btn{padding-inline:7px}.rows .item{gap:6px}.rows .tile{width:32px;height:34px}.rows .item small{font-size:10px}.card .bar .link{font-size:12px}.compare>div{padding-inline:8px}.compare strong{font-size:18px}}
+.device[data-view="chat"]{background:radial-gradient(ellipse 105% 38% at 90% 0,#d1e4ff,transparent 92%),linear-gradient(165deg,#f5f9ff 0%,#eff5ff 42%,#f6f8fc 80%)}
+.device[data-view="chat"] main{padding:0 0 12px}.device[data-view="chat"] .shell{scrollbar-width:none}.top .quiet.tap{width:38px;padding:6px}.top .brandico{width:25px;display:flex}.top .word{font-size:17px}.top .rowicons{gap:1px}.top .rowicons .ico{width:19px;height:19px}
+.greet{position:relative;padding:26px 4px 24px;isolation:isolate}.greet h1{font-size:24px;line-height:1.42;letter-spacing:-.5px;color:#13294b}.greet em{font-style:normal;color:#215add}.greet p{margin-top:9px;color:#607491;font-size:13px}.greet .crystal{position:absolute;right:-7px;top:6px;width:35%;max-width:142px;z-index:-1;filter:drop-shadow(0 13px 14px #396feb29)}
+.askblock{background:#ffffffdb;border:1px solid #fff;box-shadow:0 4px 22px #26579108,0 0 0 1px #dce7f571;border-radius:19px;padding:11px 16px 5px}
+.askblock .bar{margin-bottom:3px}.askblock h2,.recent h2{font-size:15px;font-weight:650;color:#203454}.askblock h2 .ico{color:#3167e0}.prompt{display:flex;align-items:center;gap:10px;min-height:53px;width:100%;font-size:14px;color:#213853;line-height:1.5;border-top:1px solid #ebf0f8;padding:8px 0}.prompt .tile{width:30px;height:30px;border-radius:9px}.prompt>.ico,.recent .link .ico{width:15px;height:15px;color:#788eae}.prompt:hover{color:var(--blue)}.prompt .fill{text-align:left}.askblock .link,.recent .link{font-size:12px;font-weight:500;color:#566c8e;min-height:32px}.askblock .link .ico{width:13px}
+.recent{margin:20px 0 0}.recent .bar{padding:0 3px 8px}.casegrid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}.casegrid button{background:white;border:1px solid #e2eaf6;box-shadow:0 3px 9px #25499105;border-radius:14px;padding:12px 3px 11px;display:grid;justify-items:center;gap:3px}.casegrid .tile{width:34px;height:34px;margin-bottom:3px}.casegrid b{font-size:13px;white-space:nowrap}.casegrid small{font-size:11px}.casegrid button:hover{border-color:#99b8ff}
+#composer:empty{display:none}#composer{padding:7px 13px 6px;flex:none;background:linear-gradient(transparent,#f6f8fc 20%)}.inputbox{border-radius:21px;border:1px solid #cadaf5;padding:11px 12px 9px;background:white;box-shadow:0 4px 16px #1634690a}.inputbox:focus-within{border-color:#6997fa;box-shadow:0 3px 21px #3b78fb14}
+#query{resize:none;outline:none;border:0;width:100%;background:transparent;color:#122849;font:inherit;font-size:16px;line-height:23px;padding:1px 3px;display:block;min-height:32px;max-height:89px}#query::placeholder{font-size:14px;color:#8392a9}.inputbox .bar{margin-top:5px}.scope{color:#295fc9;background:#edf3ff;padding:6px 10px;border-radius:14px;font-size:12px;font-weight:550;gap:6px}.scope .ico{width:15px;height:15px}.scope .ico:last-child{transform:rotate(90deg);width:13px}.send{width:37px;height:37px;display:grid;place-items:center;border-radius:50%;background:#245de5;color:white}.send:disabled{opacity:1;background:#edf2fc;color:#7890bf}.send .ico{transform:rotate(-90deg);stroke-width:2.4;width:21px;height:21px}.hintline{text-align:center;color:#6a7d99;font-size:11px;line-height:1.4;padding:6px 0 0}.chat .stamp{color:#576c90;font-size:12px;display:flex;align-items:center;justify-content:center;padding:8px 0 3px;gap:5px}.userq{width:fit-content;max-width:89%;margin:15px 0 18px auto;padding:10px 14px;background:linear-gradient(115deg,#316af6,#2058db);color:white;border-radius:17px 17px 4px 17px;font-size:15px;line-height:1.65;white-space:pre-wrap;overflow-wrap:anywhere}
+.reply{background:#fff;border-radius:4px 18px 18px;border:1px solid #dfe8f4;padding:14px 15px;box-shadow:0 3px 9px #294e8c04}.reply b{font-weight:650}.reply .author{display:flex;align-items:center;font-size:12px;color:#2758b8;font-weight:550;gap:6px;margin-bottom:9px}.author svg{width:17px;height:18px}.reply h3{font-size:16px;margin-bottom:5px}.reply p{line-height:1.78;margin:6px 0;color:#263b56;white-space:pre-wrap;overflow-wrap:anywhere}.reply .cite{display:flex;align-items:center;gap:6px;flex-wrap:wrap;margin:11px 0 0}.cite button{background:#f0f5ff;color:#2d59ab;border-radius:7px;padding:6px 9px;font-size:12px}.reply .replyact{display:flex;flex-wrap:wrap;gap:7px;border-top:1px solid #ecf0f7;padding-top:11px;margin-top:13px}.reply .btn{font-size:13px;min-height:38px;padding:7px 12px;white-space:normal}.followups{display:flex;flex-wrap:wrap;gap:7px;margin-top:12px}.followups button{font-size:13px;color:#275ac3;border-radius:16px;padding:7px 11px;background:#edf3ff;border:1px solid #d5e4ff}.followups .ico{width:14px;height:14px}.reply small{display:block;margin-top:10px;font-size:11px}.reply .outdated{background:#fff5df;color:#8c530c;border-radius:6px;font-size:12px;padding:6px 9px}.chat section{padding-bottom:9px}.ctx{border-radius:16px;padding:15px;margin:10px 0 14px;background:linear-gradient(120deg,#1d49bc,#397cff);color:white}.ctx .tag{color:white;background:#ffffff29}.ctx b{font-size:17px}.ctx .btn{min-height:36px;font-size:13px;color:#2455bd}.ctx p{color:#eff5ff;font-size:13px;margin:6px 0 12px}.ctx .btn .ico{width:15px}
+.sheetrow{display:flex;align-items:center;gap:10px;padding:11px 3px;min-height:47px;width:100%;font-size:14px}.sheetrow+.sheetrow{border-top:1px solid var(--line)}.sheetrow>.ico:last-child{width:16px;color:#6883af}.sheetrow .fill{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.sheetrow small{display:block;overflow:hidden;text-overflow:ellipsis}.selected{color:var(--blue)}.sheetrow .mark{width:34px;height:34px}.companybtn{background:var(--blue);color:#fff;border:0;gap:5px;min-height:36px;font-size:13px;padding:7px 12px;border-radius:11px}.companybtn .ico{width:16px}.companybtn:hover{background:#144ccf}
+.milestones{display:grid;grid-template-columns:repeat(4,1fr);gap:2px;margin-bottom:12px;padding:4px;background:#e3ebfb;border-radius:12px}.milestones button{font-size:12px;min-height:36px;text-align:center;color:#506684;font-weight:550;border-radius:9px}.milestones button[aria-current]{background:white;color:#1e58d9;box-shadow:0 2px 6px #25427b0d}.tabbar{gap:5px}.tabbar [aria-current]{font-weight:650}.chatprefs .choice{justify-content:space-between}.chatprefs .inline{font-size:14px}.chatprefs .btn{width:100%}.device .tabbar button{font-size:12px;gap:3px}
+@media(max-height:780px){.greet{padding:14px 4px 16px}.greet .crystal{width:31%;top:-2px}.greet h1{font-size:22px}.greet p{margin-top:5px}.recent{margin-top:10px}.casegrid button{padding:8px 3px}.prompt{min-height:47px}.askblock{padding-top:7px}.recent .bar{padding-bottom:3px}.casegrid .tile{height:30px;width:30px}}
+@media(max-width:365px){.greet h1{font-size:21px}.greet .crystal{width:31%;top:8px}.prompt{font-size:13px;gap:7px}.casegrid b{font-size:12px}.casegrid{gap:5px}.greet p{font-size:12px}.askblock{padding-inline:12px}.top .word{gap:5px}.top .quiet.tap{min-width:33px;width:33px;padding-inline:3px}.top .rowicons{gap:0}.top .tag{padding-inline:6px}.reply{padding:12px}.companybtn{padding-inline:9px}}
+@media(max-height:525px){.device[data-view=chat] .tabbar,.device[data-view=chat] .hintline{display:none}.device[data-view=chat] .top{min-height:40px;padding:0 10px}.device[data-view=chat] .greet{display:none}#query{max-height:46px}.inputbox{padding:6px 9px}#composer{padding:5px 9px}.inputbox .bar{margin-top:0}}
+
 </style>
 </head>
 <body>
@@ -58,13 +73,16 @@ dialog{position:fixed;left:calc(50% + min(19vw,210px) + clamp(25px,4.5vw,82px));
 <div class="device">
  <header class="top" id="top"></header>
  <div class="shell" id="scroll"><main id="app"></main></div>
- <nav class="tabbar" id="tabs" aria-label="应用导航"></nav>
+ <div id="composer"></div><nav class="tabbar" id="tabs" aria-label="应用导航"></nav>
  <div class="chin"></div>
 </div>
 <dialog id="modal" aria-labelledby="dialog-title"></dialog><div class="toast" id="toast" role="status" hidden></div>
 <script>
 'use strict';
 const paths={
+clock:'M3 12a9 9 0 1 0 2-5L3 9M3 4v5h5M12 7v5l3 2',
+write:'M12 4H5a2 2 0 0 0-2 2v13a2 2 0 0 0 2 2h13a2 2 0 0 0 2-2v-7M10 14l4-1 8-8-3-3-8 8z',
+settings:'M3 7h5m4 0h9M3 17h10m4 0h4M8 5h4v4H8zM13 15h4v4h-4z',
 care:'M3 21V6h18v15M1 21h22M9 21v-5h6v5M10 10h4M12 8v4M8 6V3h8v3',
 camera:'M3 7h4l2-3h6l2 3h4v13H3zM16 13a4 4 0 1 1-8 0 4 4 0 0 1 8 0',
 phone:'M7 2h10q2 0 2 2v16q0 2-2 2H7q-2 0-2-2V4q0-2 2-2M10 18h4',
@@ -128,16 +146,11 @@ function scene(){
  </svg>`;
 }
 const links='<a href="'+caseLink+'">'+icon('book')+' 查看产品案例</a><a href="'+backLink+'">'+icon('back')+' 返回作品集</a>';
-$('preview').innerHTML='<span class="cap">'+icon('phone')+'移动端 App · 交互原型</span><h1>信调智能体</h1><p>同一位客户经理走访三类企业，怎样根据回答调整追问，再把核查过的证据写进报告？</p><div class="guide">'+[
- ['factory','星野包装','口述与清单不一致，现场复点设备。'],
- ['phone','云川通信','从库存反推销量，拆分零售款和佣金。'],
- ['care','松禾颐养中心','核对在住人数，按护理等级和天数计费。']
+$('preview').innerHTML='<span class="cap">'+icon('phone')+'移动端 App · 交互原型</span><h1>信调智能体</h1><p>客户经理可以随时提问。选择一家企业后，助手会根据已采集的材料回答，并指出还需要核实什么。</p><div class="guide">'+[
+ ['ai','先问行业','例如，养老机构的服务收入怎么核实？'],
+ ['folder','带着记录追问','选择企业，问还有哪些材料没收齐。'],
+ ['check','回到调查任务','核对证据、继续补访，再生成报告。']
 ].map(([k,title,d])=>'<div class="inline"><span class="tile">'+icon(k)+'</span><div><strong>'+title+'</strong><p>'+d+'</p></div></div>').join('')+'</div><div class="inline scan-code"><svg aria-label="手机体验二维码" role="img" viewBox="-4 -4 41 41" width="123" height="123" shape-rendering="crispEdges" style="background:white;border-radius:10px"><path fill="#122340" d="M0 0h7v1h-7zM14 0h1v1h-1zM16 0h1v1h-1zM18 0h3v1h-3zM22 0h2v1h-2zM26 0h7v1h-7zM0 1h1v1h-1zM6 1h1v1h-1zM9 1h4v1h-4zM15 1h2v1h-2zM18 1h1v1h-1zM22 1h1v1h-1zM26 1h1v1h-1zM32 1h1v1h-1zM0 2h1v1h-1zM2 2h3v1h-3zM6 2h1v1h-1zM8 2h1v1h-1zM10 2h2v1h-2zM14 2h1v1h-1zM20 2h2v1h-2zM23 2h2v1h-2zM26 2h1v1h-1zM28 2h3v1h-3zM32 2h1v1h-1zM0 3h1v1h-1zM2 3h3v1h-3zM6 3h1v1h-1zM8 3h2v1h-2zM12 3h1v1h-1zM15 3h1v1h-1zM18 3h1v1h-1zM22 3h1v1h-1zM24 3h1v1h-1zM26 3h1v1h-1zM28 3h3v1h-3zM32 3h1v1h-1zM0 4h1v1h-1zM2 4h3v1h-3zM6 4h1v1h-1zM8 4h2v1h-2zM11 4h2v1h-2zM14 4h4v1h-4zM20 4h1v1h-1zM23 4h2v1h-2zM26 4h1v1h-1zM28 4h3v1h-3zM32 4h1v1h-1zM0 5h1v1h-1zM6 5h1v1h-1zM8 5h1v1h-1zM12 5h2v1h-2zM18 5h2v1h-2zM21 5h1v1h-1zM24 5h1v1h-1zM26 5h1v1h-1zM32 5h1v1h-1zM0 6h7v1h-7zM8 6h1v1h-1zM10 6h1v1h-1zM12 6h1v1h-1zM14 6h1v1h-1zM16 6h1v1h-1zM18 6h1v1h-1zM20 6h1v1h-1zM22 6h1v1h-1zM24 6h1v1h-1zM26 6h7v1h-7zM8 7h1v1h-1zM11 7h2v1h-2zM16 7h1v1h-1zM18 7h5v1h-5zM24 7h1v1h-1zM0 8h1v1h-1zM2 8h5v1h-5zM11 8h1v1h-1zM13 8h2v1h-2zM17 8h1v1h-1zM19 8h2v1h-2zM22 8h3v1h-3zM26 8h5v1h-5zM2 9h2v1h-2zM7 9h1v1h-1zM10 9h2v1h-2zM13 9h1v1h-1zM16 9h2v1h-2zM19 9h2v1h-2zM23 9h1v1h-1zM26 9h2v1h-2zM29 9h4v1h-4zM0 10h1v1h-1zM4 10h1v1h-1zM6 10h2v1h-2zM9 10h1v1h-1zM11 10h7v1h-7zM20 10h2v1h-2zM26 10h1v1h-1zM28 10h1v1h-1zM30 10h2v1h-2zM0 11h3v1h-3zM8 11h1v1h-1zM10 11h4v1h-4zM16 11h3v1h-3zM21 11h1v1h-1zM25 11h2v1h-2zM28 11h4v1h-4zM0 12h4v1h-4zM6 12h2v1h-2zM10 12h1v1h-1zM12 12h1v1h-1zM14 12h1v1h-1zM16 12h1v1h-1zM19 12h2v1h-2zM22 12h4v1h-4zM27 12h3v1h-3zM32 12h1v1h-1zM1 13h1v1h-1zM9 13h4v1h-4zM15 13h1v1h-1zM18 13h1v1h-1zM21 13h3v1h-3zM26 13h1v1h-1zM29 13h4v1h-4zM1 14h1v1h-1zM5 14h2v1h-2zM8 14h1v1h-1zM13 14h1v1h-1zM15 14h2v1h-2zM20 14h1v1h-1zM25 14h4v1h-4zM30 14h2v1h-2zM3 15h3v1h-3zM9 15h4v1h-4zM14 15h2v1h-2zM21 15h1v1h-1zM23 15h5v1h-5zM30 15h1v1h-1zM2 16h3v1h-3zM6 16h1v1h-1zM9 16h1v1h-1zM13 16h1v1h-1zM15 16h1v1h-1zM17 16h1v1h-1zM22 16h1v1h-1zM24 16h2v1h-2zM27 16h2v1h-2zM32 16h1v1h-1zM3 17h1v1h-1zM5 17h1v1h-1zM9 17h1v1h-1zM12 17h3v1h-3zM18 17h4v1h-4zM23 17h2v1h-2zM26 17h2v1h-2zM29 17h2v1h-2zM32 17h1v1h-1zM0 18h1v1h-1zM2 18h1v1h-1zM5 18h2v1h-2zM9 18h1v1h-1zM11 18h1v1h-1zM13 18h4v1h-4zM18 18h1v1h-1zM20 18h3v1h-3zM24 18h1v1h-1zM27 18h2v1h-2zM30 18h2v1h-2zM0 19h1v1h-1zM2 19h2v1h-2zM5 19h1v1h-1zM7 19h1v1h-1zM10 19h1v1h-1zM14 19h1v1h-1zM16 19h1v1h-1zM19 19h3v1h-3zM23 19h2v1h-2zM26 19h5v1h-5zM2 20h3v1h-3zM6 20h5v1h-5zM13 20h2v1h-2zM18 20h1v1h-1zM22 20h4v1h-4zM28 20h2v1h-2zM31 20h1v1h-1zM0 21h2v1h-2zM3 21h1v1h-1zM8 21h2v1h-2zM11 21h6v1h-6zM20 21h2v1h-2zM23 21h1v1h-1zM26 21h1v1h-1zM29 21h1v1h-1zM32 21h1v1h-1zM0 22h1v1h-1zM4 22h1v1h-1zM6 22h1v1h-1zM8 22h1v1h-1zM10 22h4v1h-4zM17 22h3v1h-3zM21 22h2v1h-2zM24 22h1v1h-1zM28 22h4v1h-4zM0 23h1v1h-1zM2 23h2v1h-2zM8 23h2v1h-2zM12 23h1v1h-1zM16 23h1v1h-1zM18 23h6v1h-6zM25 23h2v1h-2zM28 23h4v1h-4zM0 24h1v1h-1zM2 24h1v1h-1zM5 24h2v1h-2zM9 24h1v1h-1zM11 24h1v1h-1zM13 24h2v1h-2zM17 24h3v1h-3zM22 24h8v1h-8zM8 25h1v1h-1zM10 25h1v1h-1zM12 25h1v1h-1zM16 25h5v1h-5zM22 25h3v1h-3zM28 25h1v1h-1zM30 25h1v1h-1zM32 25h1v1h-1zM0 26h7v1h-7zM9 26h1v1h-1zM11 26h2v1h-2zM15 26h3v1h-3zM21 26h4v1h-4zM26 26h1v1h-1zM28 26h1v1h-1zM30 26h2v1h-2zM0 27h1v1h-1zM6 27h1v1h-1zM8 27h1v1h-1zM10 27h1v1h-1zM14 27h2v1h-2zM17 27h8v1h-8zM28 27h4v1h-4zM0 28h1v1h-1zM2 28h3v1h-3zM6 28h1v1h-1zM8 28h2v1h-2zM11 28h1v1h-1zM14 28h1v1h-1zM16 28h1v1h-1zM19 28h1v1h-1zM22 28h1v1h-1zM24 28h6v1h-6zM31 28h1v1h-1zM0 29h1v1h-1zM2 29h3v1h-3zM6 29h1v1h-1zM8 29h6v1h-6zM15 29h1v1h-1zM17 29h2v1h-2zM21 29h1v1h-1zM23 29h1v1h-1zM25 29h1v1h-1zM28 29h5v1h-5zM0 30h1v1h-1zM2 30h3v1h-3zM6 30h1v1h-1zM8 30h1v1h-1zM12 30h6v1h-6zM23 30h5v1h-5zM29 30h1v1h-1zM0 31h1v1h-1zM6 31h1v1h-1zM9 31h1v1h-1zM13 31h3v1h-3zM18 31h1v1h-1zM20 31h2v1h-2zM25 31h1v1h-1zM28 31h3v1h-3zM0 32h7v1h-7zM8 32h1v1h-1zM11 32h1v1h-1zM13 32h1v1h-1zM15 32h1v1h-1zM17 32h1v1h-1zM19 32h1v1h-1zM23 32h3v1h-3zM27 32h1v1h-1zM31 32h1v1h-1z"/></svg><div><strong>扫码在手机上体验</strong><p>浏览器打开，无需安装</p><p>全部使用模拟数据</p></div></div><footer>'+links+'</footer>';
-function renderShell(t){
- $('tabs').innerHTML=['工作台','访前准备','现场走访','核查补访','报告'].map((s,i)=>'<button data-page="'+i+'" '+(page===i?'aria-current="page"':'')+'>'+icon(icons[i])+s+'</button>').join('');
- $('top').innerHTML='<div class="inline word">'+(page?go(0,icon('back'),'btn quiet'):'<span style="display:flex;width:26px">'+logo+'</span>')+'<strong>'+(page?steps[page]:'信调智能体')+'</strong></div><div class="inline">'+act('help',tag('模拟数据'),'')+act('reset',icon('reset'),'btn quiet','aria-label="重置演示" title="重置演示"')+'</div>';
- if(page)$('top').querySelector('button').setAttribute('aria-label','返回工作台');
-}
 const steps=['调查工作台','访前准备','现场走访','核查与补访','报告复核'],icons=['grid','folder','mic','check','file'];
 const profiles=[
  ['星野包装','包装制造','北岸园区','订单生产','包装纸箱','成型机',12,10,480,420,'纸价变化会影响毛利，订单集中时要关注回款。','原纸价格调整后，订单如何定价？','按订单锁价，分批交货后结算。','原纸采购单和销售合同','厂房搬迁，实际控制人未变','一家关联采购企业'],
@@ -149,7 +162,7 @@ const fresh=(id,route=0)=>({id,route,variant:0,prep:0,answers:0,site:0,docs:0,fi
 const initial=()=>[fresh(0),fresh(1,1),fresh(2)]
 function example(id){return {...fresh(id,id%2),prep:2,answers:5,site:3,docs:7,first:true,history:['首次走访 · 已记录访谈、双人核验和三组材料']}}
 const key='survey-demo-industry-v1',startCheck=params.get('step')==='verify';
-let tasks=initial(),index=0,page=0,phase=0,filter=0,noticeTimer,stored=true
+let tasks=initial(),index=0,page=params.get("view")==="tasks"?0:5,phase=0,filter=0,noticeTimer,stored=true
 try{
  const record=JSON.parse(sessionStorage.getItem(key))
  if(Array.isArray(record)&&record.length&&record.every(t=>Number.isInteger(t.id)&&profiles[t.id]&&Object.entries(fresh(0)).every(([k,v])=>{
@@ -415,16 +428,33 @@ function screen(x,a){
  else if(page>1&&x.prep!==2)view=empty('请先生成走访提纲',1,'去访前准备')
  else if(page>2&&!x.first)view=empty('请先完成首访记录',2,'继续首次走访')
  else view=[null,prepare,visit,verify,report][page](x,a)
- return `<div class="intro bar"><div><h1>${a.name} ${badge(x)}</h1><p>${a.industry} · ${routes[x.route]} · 虚构企业</p></div>${go(0,icon('grid')+'切换任务')}</div><div class="stack">${view}${history(x)}</div>`
+ return `<div class="intro bar"><div><h1>${a.name} ${badge(x)}</h1><p>${a.industry} · ${routes[x.route]} · 虚构企业</p></div>${act('consult',icon('ai')+'问助手','inline companybtn')}</div><!--process--><div class="stack">${view}${history(x)}</div>`
+}
+function renderShell(x){
+ const talking=page===5,me=page===6,inside=page>0&&page<5
+ document.querySelector('.device').dataset.view=talking?'chat':me?'profile':'tasks'
+ const taskNavigation=inside?'<nav class="milestones" aria-label="调查流程">'+steps.slice(1).map((s,i)=>'<button data-page="'+(i+1)+'" '+(page===i+1?'aria-current="step"':'')+'>'+s+'</button>').join('')+'</nav>':''
+ $('tabs').innerHTML=[['ai','智能助手',5],['folder','调查任务',0],['user','我的',6]].map(([k,title,n])=>'<button '+(n===5?'data-act="assistant"':'data-page="'+n+'"')+' '+(page===n||n===0&&inside?'aria-current="page"':'')+'>'+icon(k)+title+'</button>').join('')
+ const tap=(a,k,label)=>act(a,icon(k),'btn quiet tap','aria-label="'+label+'" title="'+label+'"')
+ $('top').innerHTML='<div class="inline word">'+(inside?go(0,icon('back'),'btn quiet tap'):'<span class="brandico">'+logo+'</span>')+'<strong>'+(talking?'信调智能体':me?'我的':inside?steps[page]:'调查任务')+'</strong></div><div class="inline rowicons">'+act('help',tag('模拟数据'),'')+(talking?tap('recent','clock','历史对话')+tap('blank','write','新建通用对话'):tap('reset','reset','重置演示'))+'</div>'
+ if(inside)$('top').querySelector('button').setAttribute('aria-label','返回调查任务')
+ return taskNavigation
 }
 function render(scroll=true){
- const x=t()
- renderShell(x)
- document.title=(page?p().name+' · ':'')+steps[page]+' | 信调智能体 · 移动端原型'
+ const x=t(),trail=renderShell(x)
+ document.title=(page===5?'智能助手':page===6?'我的':(page?p().name+' · ':'')+steps[page])+' | 信调智能体 · 移动端原型'
  try{sessionStorage.setItem(key,JSON.stringify(tasks.filter(y=>!(y.demo&&tasks.some(z=>!z.demo&&z.id===y.id&&!z.archived))).map(y=>y.demo?fresh(0):y)))}catch{stored=false}
- app.innerHTML=screen(x,p())+'<div class="note">'+icon('info')+'<span>公开交互原型 · 项目开发中。企业、资料和行业提示均为虚构。拍照、转写和 AI 生成由本地样例模拟。'+(stored?'进度仅在本标签页保留，核查快捷示例刷新后重置。':'本次刷新后重置。')+'</span></div><div class="mobilelinks">'+links+'</div>'
+ if(page===5){
+  app.innerHTML=chatBody()
+  renderComposer()
+  if(scroll){if(active.turns.length)bottom();else $('scroll').scrollTop=0}
+  return
+ }
+ $('composer').replaceChildren()
+ app.innerHTML=page===6?profile():screen(x,p()).replace('<!--process-->',trail)+'<div class="note">'+icon('info')+'<span>公开交互原型 · 项目开发中。企业和材料均为虚构，拍照、转写与成稿使用本地模拟数据。'+(stored?'进度仅在本标签页保留，核查快捷示例刷新后重置。':'本次刷新后重置。')+'</span></div><div class="mobilelinks">'+links+'</div>'
  if(scroll)$('scroll').scrollTop=0
 }
+
 function navigate(n){if(modal.open)modal.close();$('toast').hidden=true;page=n;filter=0;if(n===2)phase=t().answers<5?0:t().site<3?1:t().docs<7?2:0;render()}
 function tip(s,scroll=false){if(modal.open)modal.close();render(scroll);note(s)}
 function clearDraft(x){
@@ -437,15 +467,16 @@ function exportReport(x,a){
  el.download='模拟报告-'+a.name+'-V'+x.rev+'.txt';el.click();setTimeout(()=>URL.revokeObjectURL(el.href),3000)
 }
 function dispatch(b){
+ if(handleChat(b))return
  if(b.hasAttribute('data-page')){navigate(+b.dataset.page);return}
  const {act:key,code}=b.dataset,i=Number(b.dataset.i||0),bit=1<<i,x=t(),a=p(),q=questions(a,x),docs=documents(a,x),industry=spec(x)
  const log=s=>x.history.push(s)
  const done=act('close','返回','btn')
  switch(key){
  case 'close':modal.close();break
- case 'help':pop('走访演示指南','<p>星野包装核对设备数量，云川通信核对销量与代理佣金，松禾颐养中心核对入住率和分级收费。</p><p>选择任务，生成提纲后开始首访。通信和养老场景可在第一问切换模拟回答，观察下一问和核查依据如何改变。补访后生成报告并人工复核。</p><p>全部为虚构练习。重置演示会清除本标签页进度。</p>',done);break
- case 'reset':pop('重置演示？','<p>本标签页的所有演示任务和模拟归档将恢复初始状态。</p>',main('restart','确认重置')+done);break
- case 'restart':tasks=initial();index=0;navigate(0);break
+ case 'help':pop('信调助手使用说明','<p>首页可以直接输入问题。点输入框内的菜单可切换通用咨询和企业调查。企业问答只读取该任务的已有记录。</p><p>这是本地规则和示例知识检索原型，未连接大模型或银行系统。请勿输入真实客户资料。</p><p>星野包装核对设备数量，云川通信核对销量与代理佣金，松禾颐养中心核对入住率和分级收费。</p><p>选择任务，生成提纲后开始首访。通信和养老场景可在第一问切换模拟回答，观察下一问和核查依据如何改变。补访后生成报告并人工复核。</p><p>全部为虚构练习。重置演示会清除本标签页进度。</p>',done);break
+ case 'reset':pop('重置演示？','<p>本页对话将清空。本标签页的调查任务和模拟归档将恢复初始状态。</p>',main('restart','确认重置')+done);break
+ case 'restart':threads=[];active=newThread(null);tasks=initial();index=0;navigate(0);break
  case 'task':index=i;navigate(step(t()));break
  case 'new':{
  const choices=profiles.filter(a=>!tasks.some(x=>x.id===a.id&&!x.archived&&!x.demo))
@@ -516,6 +547,329 @@ document.addEventListener('change',e=>{
  }
  if(el.hasAttribute('data-flag')){x.review^=1<<Number(el.dataset.flag);render(false)}
 })
+// Public examples. Only recorded sources can be cited in an investigation.
+const guides=[
+ {id:0,name:'包装制造',match:/包装|制造|工厂|生产型|加工厂|纸箱|印刷|制造业|加工企业/,focus:'先沿一笔订单走一遍采购、生产、交付和回款，再到车间核对实际开工情况。',ask:'原纸涨价后谁承担成本？订单怎么定价？在用、备用、租赁设备各有多少？',docs:'订单与原纸采购单、出入库台账、设备清单、发票与回款记录',watch:'注意把备用设备算进产能、原纸涨价挤压毛利，以及大客户账期拉长的情况。'},
+ {id:1,name:'通信零售',match:/通信|通讯|手机店|手机销售|卖手机|手机零售|代理商|零售|经销商|电子产品|运营商|门店|佣金|话费/,focus:'先拆分手机零售、代理佣金和代收款。再用库存变动核对净销量，最后逐笔对应收款渠道。',ask:'佣金和零售款是否合并到账？退货、赠品和跨店调拨怎么记？平均售价是否含配件？',docs:'进销存和月末盘点表、销售明细、分渠道收款汇总、代理协议与结算单',watch:'注意代收款冒充销售额、佣金重复计算、滞销库存占用资金。'},
+ {id:2,name:'养老服务',match:/养老|养护|护理|照护|老年|颐养|敬老|入住|床位|长者|护工/,focus:'先核对实际开放床位和在住人数，再按护理等级、服务天数核算费用，最后把账单与实收逐项匹配。',ask:'有多少床位暂停使用？本月是否有人中途入住、退住或转级？押金、服务费是否分开记账？',docs:'服务资质样张、开放床位台账、分级人数汇总、排班表、收费标准、账单和到账明细。无需个人身份或病历信息',watch:'月末人数不能替代整月服务量。还要关注空置床位、排班与人力成本、欠费及押金混记。'},
+ {id:3,name:'纺织加工',match:/纺织|织造|来料加工|织机/,focus:'区分来料与自有原料，核对订单、加工费、库存归属和交付节奏。',ask:'来料和自有库存是否分别建账？加工费按件还是按批次结算？',docs:'来料台账、加工合同、交付和收款明细',watch:'留意把客户来料计入自有存货，以及加工费与订单交付不匹配的情况。'}
+]
+const cards=[
+ ['流水核对','银行流水 流水 流水是否合理 经营收入 营业收入 营收 真实性 资金往来 回款 收入核实 收款核验 销售额 对账','先统一期间和账户范围。把销售回款、往来款、借款、退款分开，再从大额或异常交易抽样，逐笔回看合同、交付、发票和到账。差额先记为待核实，不能直接判断收入失实。'],
+ ['设备数量','设备 设备数量 设备清单 口述不符 数量不一致 机器 台数 生产线 复点 盘点 数量差异','先确认双方说的是同一时期、同一场地和同一状态。分别问清在用、备用和停用数量。保留口述与清单，现场复点后再由调查员确认。'],
+ ['库存与销量','进销存 库存 库存盘点 销量 售出 退货 销售数量 怎么反推 净销量 调拨','没有退货和调拨时，净销量可用期初库存加本期入库再减期末库存交叉核对。有调拨、赠品或报损时先分列调整，再对销售明细和收款。'],
+ ['代理佣金','代理佣金 合并收款 分开结算 代理收入 代收款 重复计算 渠道 代理费','先问佣金是否已进入门店收款。合并入账时对照代理结算单拆分，避免再加一次。分别到账时把两条流水各自对应到结算单。代收款单列。'],
+ ['入住率','入住率 如何计算 入住人数 计算床位 空置率 可用床位 入住比例','月末入住率＝月末实际在住人数 ÷ 同一时点可用床位数。剔除停用床位。分母为零、人数超过床位或任一项缺失时，先核查台账。整月服务量要另算服务人天。'],
+ ['分级收费','护理费 费用核算 按天折算 分级收费 养老院收入 养老机构收入 服务费 收费标准 月中入住 收入测算 如何核算收入 押金','按护理等级分别计算实际服务天数与约定收费，再汇总应收。对照转级、入退住及减免明细，最后核对到账、未收和押金。不要用月末人数直接乘整月单价。'],
+ ['关联与变更','股权变更 实控人 关联关系 关联交易 工商信息 企业背景 登记信息 关联企业','先核对登记信息、实际控制人及近期变更。对照合同签约方、供货方与收款方，单独列出关联往来并询问业务原因。'],
+ ['缺失与冲突','材料不全 材料缺失 口径冲突 数据矛盾 信息不符 资料缺失 补充调查 证据冲突 不一致 对不上 怎么补访','保留各自来源和时间范围，先核实单位、对象与统计期间。缺项要列出待补材料和问题，冲突项要安排补访。在取得独立证据前，草稿只陈述差异。'],
+ ['报告复核','调查报告 报告生成 尽调报告 写报告 报告怎么写 草稿 人工复核 归档','报告按背景、经营、核验事实和待跟进事项组织。口述注明来源，矛盾保留双方记录。复核人可以退回单项。原始资料发生变化时重新核实，再确认报告。'],
+ ['访前准备','调查准备 访前准备 贷前调查 尽职调查流程 怎么尽调 尽调怎么做 新手 走访流程 调查步骤','先了解企业登记、行业和经营模式，列出要问的问题与待收材料。现场分别记录负责人口述、两人观察和资料。首访结束后按疑点补访，确认事实后生成报告并复核。'],
+ ['经营负债','负债 借款 担保 贷款余额 还款','区分企业与个人口径，记录借款主体、用途、余额与到期时间。担保与直接借款分别列示。仅有口述时保留待核实标记。'],
+ ['现场走访','现场查看 实地走访 双人核验 怎么访谈 现场核验 走访注意事项','先听负责人描述，再由两人分别记录经营场所和实物观察。给每条材料注明来源，离场前对照提纲检查缺项。']
+]
+const cleanText=q=>q.normalize('NFKC').toLowerCase().replace(/[\s，。、？！,.?!]/g,'')
+function findCard(q,sector){
+ const text=cleanText(q)
+ let best=0,hit
+ for(const card of cards){
+  const words=[card[0],...card[1].split(' ')]
+  let score=0
+  for(const w of words){
+   if(text.includes(w))score+=2+w.length
+   else if(w.length>=3){
+    const grams=Array.from({length:w.length-1},(_,i)=>w.slice(i,i+2))
+    if(grams.every(g=>text.includes(g)))score+=2
+   }
+  }
+  if(sector===2&&card[0]==='分级收费'&&/收入|收费|账单|护理费/.test(text))score+=16
+  if(sector===1&&card[0]==='代理佣金'&&/佣金|代理收入/.test(text))score+=12
+  if(score>best){best=score;hit=card}
+ }
+ return best>=3?hit:null
+}
+const answer=(title,text,opts={})=>({title,text,...opts})
+function mathHint(q){
+ const z=cleanText(q)
+ if(/入住|床位/.test(z)){
+  const beds=z.match(/(\d{1,5})张(?:可用)?床|(?:床位|可用床位)(?:数|有|共|为|是)?(\d{1,5})/),people=z.match(/(?:入住|在住)(?:人数|了|有|为|是)?(\d{1,5})|(\d{1,5})人(?:入住|在住)/)
+  if(beds&&people){
+   const b=+(beds[1]||beds[2]),n=+(people[1]||people[2])
+   return answer('按提问中的数字试算',!b||n>b?'床位为零或人数超过床位，暂不计算。请核对同一时点的实际在住人数和可用床位。':`${n} 人 ÷ ${b} 张 × 100% = ${+(n/b*100).toFixed(2)}%。这是时点入住率，不能直接当作整月服务量。`,{sector:2})
+  }
+ }
+ const nums=[...z.matchAll(/(\d{1,5})台/g)].map(m=>Number(m[1]))
+ if(nums.length===2&&/设备|清单|访谈|口述/.test(z))return answer('按提问中的两项记录核对',`两项相差 ${Math.abs(nums[0]-nums[1])} 台。${cards[1][2]}`,{sector:0})
+}
+function general(q,prev){
+ const named=guides.find(g=>g.match.test(q))
+ const other=/餐饮|饭店|酒店|房地产|建筑|煤炭|农业|养殖|医院|物流|运输|软件公司/.test(q)
+ const sector=named?.id??(other?undefined:prev?.sector),g=guides[sector]
+ const guide=!!g&&/重点|注意什么|调查什么|关注什么|查什么|怎么调查|如何调查|现场看|走访|怎么做尽调|怎么尽调|尽调要|考察|核查什么/.test(q)
+ const card=findCard(q,sector)
+ const tips=['需要准备哪些材料？','现场怎么追问？','主要风险有哪些？']
+ const options={sector,plan:!!g,suggest:tips}
+ if(/^(什么是|请介绍一下|介绍一下)?(贷前调查|信调|尽调)(是什么|是什么意思|是做什么的)?$/.test(cleanText(q)))return answer('贷前调查','客户经理在贷款申请阶段了解企业的经营情况，核实交易、收入和负债等信息，整理可追溯的调查报告。可以先问我走访流程，或选一家模拟企业练习。',{suggest:starter})
+ if(other&&!named)return answer('暂无该行业的专门指引','可以先对照经营模式、上下游、合同和回款整理通用问题。当前示例覆盖包装制造、通信零售和养老服务。',{suggest:starter})
+ if(/材料|资料|清单|凭证|需要带什么|要准备什么|还要哪些/.test(q)&&!/(设备清单|差|冲突|不一|不全|缺失|对不上|核验清单)/.test(q)){
+  if(g)return answer(g.name+' · 走访清单','① 访前核对登记、关联关系和近期变更。\n② 现场问清：'+g.ask+'\n③ 准备'+g.docs+'。',{...options,suggest:tips.slice(1)})
+  return answer('通用走访清单','先准备企业登记和经营背景，再列出合同、交易流水、发票、财务报表及行业资质。现场分别记录口述和实际观察。你想走访哪类企业？',{suggest:starter})
+ }
+ if(g&&/追问|问什么|怎么问|提纲|问哪些|问哪几|访谈问题/.test(q))return answer(g.name+' · 现场提问',g.ask+'\n建议对照'+g.docs+'。',{...options,suggest:[tips[0],tips[2]]})
+ if(g&&/风险|容易遗漏|还要注意|坑|异常点/.test(q))return answer(g.name+' · 重点核查',g.watch+'\n可以继续问：'+g.ask,{...options,suggest:tips.slice(0,2)})
+ if(g&&(guide||(!card&&named)))return answer(g.name+' · 调查重点',g.focus+'\n\n建议先问：'+g.ask,options)
+ if(card)return answer(card[0],card[2],{...options,topic:card[0],suggest:g?tips:['通信零售怎么调查？','如何做访前准备？']})
+ if(prev?.topic&&/然后|举例|为什么|具体|接着|再问/.test(q))return answer('下一步怎么核实',g?g.ask+' 核对'+g.docs+'。':cards[7][2],options)
+ if(/你好|你是谁|能做什么|怎么用|帮助/.test(q))return answer('你好，我是信调助手','可以问我走访重点、材料清单或核验方法。选择一家模拟企业后，我还能根据已记录的资料列出待办和来源。',{suggest:starter})
+ return answer('还需要一点线索','目前的本地示例没有覆盖这个问题。可以告诉我行业和要查的事项，或切到企业调查，问我还缺哪些材料。',{suggest:starter})
+}
+const progress=x=>x.archived?'查看归档':x.done?'移交报告':x.draft?'复核报告':x.first?(x.checked===7?'查看成稿准备':'核查与补访'):x.prep===2?'继续走访':'访前准备'
+function refs(x){
+ const set=new Set(['B1'])
+ for(let n=1;n<=x.answers;n++)set.add('V'+n)
+ if(x.site===3)set.add('F1')
+ for(let i=0;i<3;i++){
+  if(x.docs&(1<<i))set.add('D'+(i+1))
+  if(x.extra&(1<<i))set.add('S'+(i+1))
+ }
+ return set
+}
+function recorded(x){
+ const a=profiles[x.id],data=proofs(x,a)
+ if(!x.prep)data.B1=background(a).slice(0,2).map(z=>z.join(' · ')).join('。')
+ return data
+}
+function business(q,x,prev){
+ const a=profiles[x.id],g=guides[x.id],ind=spec(x),codes=refs(x)
+ const seen=[...codes],proof=recorded(x)
+ const opts={action:progress(x),sector:x.id}
+ const reply=(title,text,keys=[],args={})=>answer(title,text,{...opts,keys:keys.filter(k=>codes.has(k)),...args})
+ const todo=issues(x,a),remaining=todo.filter((_,i)=>!(x.checked&(1<<i)))
+ const short=['还有哪些待办？','查看证据来源','报告可以生成了吗？']
+ const specific=/资料|问题|提示|重点|查什么|问什么|清单|风险|怎么问|准备|提纲|怎么查|追问|材料/
+ const linked=/证据|依据|原文|来源|凭什么|从哪|哪里看|截图|出自|哪条记录/
+ const topic= x.id===1?[/库存|销量|售出|净售|进销存|多少部/,/回款|入账|金额|收款|零售额|销售额|实收|已收|到账|营收|收入/,/代理|佣金|代收/]:x.id===2?[/床位|入住率|在住|住了|入住人数|入住了|多少人/,/服务费|分级|应收|折算|收费|计费|半月|月中|护理费|服务天数/,/收入|营收|到账|实收|已收|收到|收了多少|多少钱|欠费|押金|未收|回款/]:[/设备|机器|台数|几台|多少台|复点|备用|盘点|口述|相差|清单.*数量/,/收入|回款|营收|实收|已收|到账|流水|应收|利润|账期|销售额|盈利/,/合同|发票|凭证|交易单|交付/]
+ const explicit=topic.findIndex(r=>r.test(q))
+ const item=explicit>=0?explicit:/为什么|怎么核实|怎么办|差额|怎么查|怎么算|怎么处理|下一问|还有呢|再问|补什么|确认了吗|这个呢/.test(q)?prev?.item:undefined
+ const citation=Object.keys(ids).find(k=>q.toUpperCase().includes(ids[k]))
+ if(citation)return codes.has(citation)?reply(ids[citation]+' · 已记录原文',proof[citation],[citation]):reply('当前没有这条记录','请先完成相应调查步骤。')
+ if(linked.test(q)&&explicit<0&&!/报告|草稿/.test(q)){
+  const list=prev?.keys?.length?prev.keys.filter(k=>codes.has(k)):seen
+  return reply('可回看的来源',list.length?'点击下方编号查看当前调查的模拟原文。未录入的材料不会显示。':'上一条回答没有对应的调查记录，请先补齐材料。',list,{item:prev?.item})
+ }
+ if(/报告|成稿|草稿|归档|复核|移交|退回/.test(q)&&explicit<0){
+  if(x.draft)return reply('报告 V'+x.rev+' · '+label(x),x.archived?'已模拟归档，报告可回看和导出。':x.done?'人工复核完成，可以模拟移交归档。':`已完成 ${count(x.review)}/3 项复核。修改措辞需重新确认，发现问题可退回单项。`,[],{action:'查看报告',to:4})
+  if(x.first&&x.checked===7)return reply('已具备成稿条件','三项均已人工核实。可以生成带来源的模拟报告，确认后再移交。',['S1','S2','S3'],{action:'生成报告草稿',generate:true})
+  return reply('暂不能生成完整报告',x.first?'尚待核实：'+remaining.map(z=>z[0]).join('、')+'。可以先查看待核实草稿。':'还未完成首访和补访。先收集口述、双人现场观察及三组材料，再逐项核实。',[],x.first?{pending:true,action:'查看待核实草稿'}:{})
+ }
+ if(/注册|变更|关联|经营模式|主营|企业背景|企业情况|公司情况|基本信息/.test(q))return reply('企业背景',proof.B1,['B1'])
+ if(/第几轮|历史|调查记录|上次做|上次调查/.test(q))return reply('调查记录',x.history.length?x.history.slice(-4).join('\n'):'尚未记录走访，先从访前准备开始。')
+ if(item!==undefined){
+  const [name,desc,cta,keys]=todo[item],ev='S'+(item+1)
+  const available=keys.filter(k=>codes.has(k))
+  const confirmed=!!(x.checked&(1<<item))
+  const ask=ind?.ask[item]||['请说明在用与备用设备的数量，能否按同一时点复点？','收入与回款的差额对应哪些应收明细？','哪些交易可以补充合同和发票？'][item]
+  if(!x.first){
+   const current=available.map(k=>ids[k]+' · '+proof[k]).join('\n')
+   return reply('已采集 '+available.length+' 条相关记录',(current?current+'\n':'还没有该事项的调查证据，暂不能给出实际数字。\n')+'建议追问：'+ask,available,{item})
+  }
+  let answerText=confirmed?'调查员已确认。'+proof[ev]:desc+(codes.has(ev)?'\n已补充但未确认：'+proof[ev]:'\n待核实。建议追问：'+ask)
+  if(confirmed&&item===0&&gap(x)&&!ind)answerText='访谈 '+fmt(x.v)+'，清单 '+fmt(x.d)+'。\n'+answerText
+  return reply(confirmed?'已核实 · '+cta:name,answerText,[...keys,ev],{item,suggest:['依据是什么？',short[0]],action:x.archived?'查看报告':'查看核查事项',to:x.archived?4:3})
+ }
+ if(/风险|关注|注意/.test(q))return reply('经营提示',x.checked===7?risk(x,a):'以下是行业提示，尚不能据此判断企业实际情况。\n'+g.watch,x.checked===7?['S1','S2','S3']:[])
+ if(/访谈|问了什么|说了什么|受访人/.test(q)&&x.answers)return reply('已记录的访谈',questions(a,x).slice(0,x.answers).map(r=>r[0]+' · '+r[2]).join('\n'),seen.filter(k=>k[0]==='V'))
+ if(/现场|双人|拍照/.test(q)&&x.site)return reply('现场核验',observations(a,x).filter((_,i)=>x.site&(1<<i)).map(s=>s.join(' · ')).join('\n'),['F1'])
+ if(/待办|还差|还缺|补充|待核|核实|遗漏|下一步|进度|未完成|没完成|没做|还要|做到|缺什么|没有核|接下来|补访|走访|调查|未核|疑点|缺少|冲突|核查|不一致|异常|问题|没核|剩下/.test(q)||specific.test(q)||/是什么情况|进展|情况如何|怎么样|概况|总结|汇总/.test(q)){
+  if(x.first){
+   if(!remaining.length)return reply('三项均已核实',x.archived?'报告已归档，可以查看记录。':x.done?'已复核，等待模拟移交。':x.draft?'报告已生成，可以开始复核。':'可以生成报告草稿，再人工复核。',['S1','S2','S3'],{suggest:[short[2]]})
+   const summary=remaining.map((z,i)=>(i+1)+'．'+z[0]+'。'+z[1]).join('\n')
+   return reply('第 '+x.round+' 次调查 · '+remaining.length+' 项待核实',summary,[...new Set(remaining.flatMap(z=>z[3]))],{suggest:[ind?ind.reasons[0]+'怎么核实？':'设备数量为什么不一致？',short[2]]})
+  }
+  const plan=checklist(a,x).filter((_,i)=>!(x.docs&(1<<i)))
+  const text=[x.prep<2?'先核对企业背景，生成走访提纲。':'',x.answers<5?'下一问：'+questions(a,x)[x.answers][1]:'访谈已完成。',x.site<3?'现场还需 '+(2-count(x.site))+' 人记录观察。':'双人现场核验已完成。',plan.length?'待收材料：'+plan.join('、')+'。':'三组材料已收齐。'].filter(Boolean).join('\n')
+  return reply(steps[step(x)]+' · '+a.name,text,['B1',...seen.filter(k=>k[0]==='D')],{suggest:['有哪些风险点？',short[2]]})
+ }
+ return reply('这项信息尚无法确认','请换个表述，或询问这家企业的走访进度、已收材料和报告状态。',[],{suggest:short})
+}
+const starter=['养老机构的收入怎么核实？','通信门店走访要准备哪些材料？','访谈和设备清单对不上，怎么办？']
+const starter2=['如何分辨回款和非经营流水？','现场双人核验要记录什么？','代理佣金会被重复计算吗？']
+const orb=`<svg class="crystal" viewBox="0 0 160 154" fill="none" aria-hidden="true">
+<defs>
+<linearGradient id="aura" x2=".73" y2="1"><stop stop-color="#82f5ff"/><stop offset=".5" stop-color="#2a8cff"/><stop offset="1" stop-color="#333de9"/></linearGradient>
+<linearGradient id="edge" x1=".9" x2=".1" y2=".85"><stop stop-color="#5079ff"/><stop offset=".6" stop-color="#2754f5"/><stop offset="1" stop-color="#a291ff"/></linearGradient>
+<linearGradient id="inner" x1=".15" x2=".88" y2=".8"><stop stop-color="white"/><stop offset="1" stop-color="#66eaff" stop-opacity=".35"/></linearGradient>
+<radialGradient id="halo"><stop stop-color="#6fb7ff" stop-opacity=".5"/><stop offset="1" stop-color="#a3d0ff" stop-opacity="0"/></radialGradient>
+</defs>
+<circle cx="80" cy="77" r="76" fill="url(#halo)"/>
+<g transform="rotate(-12 80 78)"><path d="M20 83Q34 32 85 28T138 76Q133 117 86 131L51 142 54 124Q17 112 20 83Z" fill="url(#edge)"/>
+<path d="M21 74Q26 27 79 22C139 17 148 77 104 108Q80 126 46 113L28 122 30 104Q16 93 21 74Z" fill="url(#aura)" stroke="#b1edff" stroke-width="1.4"/>
+<path d="M27 75Q34 31 77 27Q108 24 122 47Q92 29 58 52L25 89Z" fill="url(#inner)" opacity=".72"/>
+<path d="M27 95Q71 136 125 82Q102 128 49 114L29 122 31 104Z" fill="url(#inner)" opacity=".38"/>
+<path d="M78 42C81 62 89 70 109 73C89 76 81 84 78 104C74 84 67 76 47 73C67 70 74 62 78 42Z" fill="white"/></g>
+<path d="M9 111C14 139 158 77 149 53" stroke="white" stroke-width="2.6" stroke-linecap="round"/>
+<circle cx="19" cy="118" r="4" fill="#749dff"/>
+<path d="M123 5Q124 22 141 23Q124 25 123 42Q121 25 105 23Q121 22 123 5Z" fill="url(#edge)"/>
+<path d="M25 34Q26 43 35 45Q26 46 25 56Q24 46 14 45Q24 43 25 34Z" fill="#65a2ff"/></svg>`
+const esc=s=>String(s).replace(/[&<>"']/g,c=>'&#'+c.charCodeAt(0)+';')
+const newThread=x=>({x,turns:[],draft:''})
+let active=newThread(null),threads=[],keep=true,alternate=false
+const taskIcon=x=>['factory','phone','care','factory'][x.id]
+const taskName=x=>profiles[x.id].name+(x.demo?' · 示例':'')
+const nameOf=x=>x?taskName(x):'通用咨询'
+const signature=x=>x?JSON.stringify(x):''
+const pickTask=id=>tasks.find(x=>x.id===id&&!x.archived)||tasks.find(x=>x.id===id)
+function switchThread(x,blank=false){
+ if(active.x===x&&!blank)return
+ active=(!blank&&threads.find(h=>h.x===x))||newThread(x)
+}
+function askPage(x,blank=false){
+ switchThread(x,blank);navigate(5)
+}
+function entryRow(action,k,title,sub,i=0,selected=false){
+ return link(action,`<span class="tile">${icon(k)}</span><span class="fill">${esc(title)}${sub?'<small>'+esc(sub)+'</small>':''}</span>${icon(selected?'ok':'next')}`,i,'sheetrow'+(selected?' selected':''))
+}
+function contextMenu(carry=false){
+ pop('选择咨询范围','<div>'+entryRow('context','ai','通用咨询','行业知识与调查方法',-1,!active.x)+tasks.map((x,i)=>entryRow(carry?'bind':'context',taskIcon(x),taskName(x),profiles[x.id].industry+' · '+label(x),i,x===active.x)).join('')+'</div><small>每项任务单独对话，只引用这项任务已采集的记录。</small>')
+}
+const chatHistory=()=>threads.length?threads.map((h,i)=>entryRow('thread','clock',h.turns[0].question,nameOf(h.x)+' · '+h.turns.length+' 轮',i)).join(''):'<p class="muted">还没有历史对话</p>'
+function profile(){
+ const reports=tasks.map((x,i)=>x.draft?entryRow('recordView','file',taskName(x)+' · V'+x.rev,label(x),i):'').join('')
+ return `<div class="stack chatprefs"><div class="ctx"><b>客户经理</b><p>演示账号 · 虚构企业与资料</p>${act('help','查看演示指南','btn')}</div>
+ <section class="card">${title('clock','历史对话')}${chatHistory()}</section>
+ <section class="card">${title('file','报告记录')}${reports||'<p class="muted">完成核查并生成报告后可在这里查看。</p>'}</section>
+ <section class="card stack">${title('settings','使用设置')}<label class="choice"><span>在本次页面中保留历史对话</span><input type="checkbox" id="keep" ${keep?'checked':''}></label><small>对话仅保存在当前页面内存，刷新后清空。普通调查任务的模拟进度仅存在本标签页。请勿输入真实客户资料。</small>${act('erase','清空对话记录','btn')}${act('reset','重置全部演示数据','btn')}</section><div class="inline wrap">${links}</div></div>`
+}
+function taskPrompts(x){
+ if(x.archived||x.done)return ['报告复核到哪一步了？','查看已记录的证据','有哪些经营提示？']
+ if(x.first)return ['还有哪些问题没核实？',x.id===1?'零售收款和佣金怎么区分？':x.id===2?'实际入住率是多少？':'设备数量为什么对不上？','现在可以生成报告吗？']
+ return ['下一步要问什么？','还缺哪些材料？','有哪些风险点需要关注？']
+}
+function questionsBox(prompts,context){
+ return `<div class="askblock"><div class="bar"><h2 class="inline">${icon('ai')}${context?'结合这项调查提问':'试试这样问'}</h2>${context?'':act('rotate',icon('reset')+'换一组','link')}</div>
+ ${prompts.map((q,i)=>act('prompt',`<span class="tile ${['','teal','purple'][i]}">${icon((context?['check','folder','file']:alternate?['file','check','phone']:['care','phone','factory'])[i])}</span><span class="fill">${esc(q)}</span>${icon('next')}`,'prompt','data-q="'+esc(q)+'"')).join('')}</div>`
+}
+function landing(x){
+ if(x)return `<div class="ctx"><div class="bar"><b>${taskName(x)}</b>${badge(x)}</div><p>${profiles[x.id].industry} · ${x.first?'第 '+x.round+' 次调查 · 已核实 '+count(x.checked)+'/3 项':x.prep===2?'首访 · 已访谈 '+x.answers+'/5 项':'访前准备 · 尚无首访记录'}</p>${act('resume',progress(x)+icon('right'),'btn')}</div>
+ ${questionsBox(taskPrompts(x),true)}<div class="note">${icon('info')}回答依据当前任务的已知信息。切换企业可使用输入框下方的菜单。</div>`
+ const top=tasks.filter(x=>!x.archived).slice(0,3)
+ return `<section class="greet">${orb}<h1>你好，我是信调助手<br><em>今天想了解什么？</em></h1><p>问行业、查资料，或接着上次的调查。</p></section>
+ ${questionsBox(alternate?starter2:starter,false)}
+ <section class="recent"><div class="bar"><h2>结合企业提问</h2>${go(0,'全部任务'+icon('next'),'link')}</div><div class="casegrid">${top.map(x=>link('context','<span class="tile '+['','purple','teal',''][x.id]+'">'+icon(taskIcon(x))+'</span><b>'+profiles[x.id].name+'</b><small>'+profiles[x.id].industry+'</small>',tasks.indexOf(x),'')).join('')}</div>${top.length?'':act('new','新建调查','btn')}</section>`
+}
+function turnHTML(m,i){
+ const x=active.x,r=m.response,stale=m.version!==signature(x)
+ const buttons=[]
+ if(x&&!stale){
+  if(r.generate)buttons.push(act('make','生成报告草稿','btn primary'))
+  else if(r.pending)buttons.push(act('memo','查看待核实草稿','btn primary'))
+  else buttons.push(link('continue',r.action||progress(x),r.to||step(x),'btn primary'))
+ }else if(!x&&r.plan){
+  if(pickTask(r.sector))buttons.push(link('attach','结合'+profiles[r.sector].name+'提问',r.sector,'btn primary'))
+  else buttons.push(act('new','新建调查','btn primary'))
+  if(!r.title.includes('清单'))buttons.push(act('prompt','生成走访清单','btn','data-q="生成走访清单"'))
+ }else if(!x&&r.choose)buttons.push(act(r.carry?'choose':'scope','选择调查任务','btn primary'))
+ const last=i===active.turns.length-1
+ const next=last&&!stale?(r.suggest||[]).filter(q=>q!==m.question).slice(0,2):[]
+ return `<section><div class="userq">${esc(m.question)}</div><div class="reply"><div class="author">${logo}信调助手</div><h3>${esc(r.title)}</h3><p>${esc(r.text)}</p>
+ ${stale?'<div class="outdated">任务记录已更新，以上为此前回答。'+link('retry','按最新记录重答',i)+'</div>':r.keys?.length?'<div class="cite"><small>依据</small>'+r.keys.map(code=>act('cite',ids[code]+' '+icon('eye'),'','data-code="'+code+'"')).join('')+'</div>':''}
+ ${buttons.length&&last?'<div class="replyact">'+buttons.join('')+'</div>':''}</div>
+ ${next.length?'<div class="followups">'+next.map(s=>act('prompt',esc(s)+icon('next'),'','data-q="'+esc(s)+'"')).join('')+'</div>':''}</section>`
+}
+function chatBody(){
+ const x=active.x
+ if(!active.turns.length)return landing(x)
+ return `<div class="chat" aria-live="polite"><div class="stamp">${icon(x?taskIcon(x):'book')}${nameOf(x)}${x?' · '+label(x):''}</div>${active.turns.map(turnHTML).join('')}</div>`
+}
+function renderComposer(){
+ const x=active.x
+ $('composer').innerHTML=`<div class="inputbox"><textarea id="query" rows="1" maxlength="360" aria-label="向信调助手提问" placeholder="${x?'询问'+profiles[x.id].name+'的调查情况…':'输入你的调查问题…'}"></textarea><div class="bar">${act('scope',icon(x?taskIcon(x):'book')+nameOf(x)+icon('next'),'scope inline','aria-label="切换咨询范围"')}${act('send',icon('right'),'send','aria-label="发送问题" disabled')}</div></div><div class="hintline">本地规则模拟 · 请勿输入真实客户信息</div>`
+ $('query').value=active.draft
+ resizeBox()
+}
+function resizeBox(){
+ const input=$('query')
+ if(!input)return
+ input.style.height='auto';input.style.height=input.scrollHeight+'px'
+ active.draft=input.value
+ document.querySelector('.send').disabled=!input.value.trim()
+}
+function bottom(){const el=$('scroll');el.scrollTop=el.scrollHeight}
+function answerFor(q,x,previous){
+ if(/能贷多少|可以贷多少|授信额度|建议额度|批贷|能不能贷|该不该贷|打分|信用评级|贷款审批|是否放贷|批不批|授信决策/.test(q))return answer('仅提供调查辅助','原型不做信用评级、额度测算或审批决定。可以询问需要核实的证据、资料缺口和报告状态。')
+ if(/真实客户|个人身份证|联系方式|银行卡号|病历|患者姓名|征信报告原件/.test(q))return answer('仅支持虚构示例','请不要提供真实身份、账户、病历或客户原件。可以用匿名汇总信息讨论核查方法。')
+ if(x)return business(q,x,previous)
+ if(/这家|该企业|这项调查|当前任务|这个客户|目前进度|待核实|哪些没核实|继续上次/.test(q))return answer('要查看哪家企业？','选好任务后，我会根据这家企业的记录回答刚才的问题。',{choose:true,carry:true})
+ return mathHint(q)||general(q,previous)
+}
+function sendQuestion(value){
+ const q=value.trim().slice(0,360)
+ if(!q)return
+ if(/(?:\d[\s-]*){11,}|[\w.+-]+@[\w.-]+\.\w+/.test(q)){note('请先移除可能的个人信息，再提问。');return}
+ const named=profiles.filter(a=>q.includes(a.name))
+ active.draft=''
+ if(named.length===1&&named[0].id!==active.x?.id&&pickTask(named[0].id))switchThread(pickTask(named[0].id))
+ const x=active.x,prev=active.turns.at(-1)
+ const response=named.length>1?answer('请一次选择一家企业','为避免混用不同企业的记录，请分开核查。',{choose:true}):answerFor(q,x,prev?.version===signature(x)?prev.response:undefined)
+ active.turns.push({question:q,response,version:signature(x)})
+ if(active.turns.length>24)active.turns.shift()
+ if(keep)threads=[active,...threads.filter(h=>h!==active)].slice(0,18)
+ render(false)
+ const el=$('scroll'),last=app.querySelector('.chat section:last-child')
+ if(last)el.scrollTop+=last.getBoundingClientRect().top-el.getBoundingClientRect().top-4
+}
+function handleChat(btn){
+ const {act:a,code}=btn.dataset,i=+btn.dataset.i,x=active.x
+ switch(a){
+ case 'send':sendQuestion($('query').value);break
+ case 'prompt':sendQuestion(btn.dataset.q);break
+ case 'retry':sendQuestion(active.turns[i].question);break
+ case 'rotate':alternate=!alternate;render(false);break
+ case 'scope':contextMenu();break
+ case 'choose':contextMenu(true);break
+ case 'bind':{
+  const q=active.turns.at(-1).question
+  askPage(tasks[i]);sendQuestion(q);break
+ }
+ case 'context':askPage(i<0?null:tasks[i]);break
+ case 'attach':askPage(pickTask(i));break
+ case 'consult':askPage(t());break
+ case 'assistant':if(page>=1&&page<=4)askPage(t());else navigate(5);break
+ case 'blank':askPage(null,true);$('query').focus();break
+ case 'recent':pop('历史对话','<div>'+chatHistory()+'</div><small>仅当前打开的页面可用，刷新清空。</small>');break
+ case 'thread':active=threads[i];navigate(5);break
+ case 'recordView':index=i;navigate(4);break
+ case 'resume':case 'continue':if(x){index=tasks.indexOf(x);navigate(a==='resume'?step(x):i)}break
+ case 'cite':if(x&&refs(x).has(code))pop('证据原文 · '+ids[code],'<small>'+taskName(x)+' · 虚构记录</small><div class="quote">'+esc(recorded(x)[code])+'</div>',act('close','返回对话','btn primary'));break
+ case 'erase':pop('清空对话？','<p>将清空当前页面的历史对话，保留调查任务和报告。</p>',act('eraseYes','清空对话','btn primary')+act('close','取消','btn'));break
+ case 'eraseYes':threads=[];active=newThread(null);modal.close();render();note('对话已清空');break
+ case 'make':case 'memo':
+  if(!x||x.archived||x.done||!x.first||x.draft||((a==='make')!==(x.checked===7)))return true
+  index=tasks.indexOf(x)
+  dispatch({hasAttribute:()=>false,dataset:{act:a==='make'?'generate':'pending'}});break
+ default:return false
+ }
+ return true
+}
+document.addEventListener('input',e=>{if(e.target.id==='query')resizeBox()})
+document.addEventListener('keydown',e=>{
+ if(e.target.id==='query'&&e.key==='Enter'&&!e.shiftKey&&!e.isComposing&&e.keyCode!==229){e.preventDefault();sendQuestion(e.target.value)}
+})
+document.addEventListener('change',e=>{if(e.target.id==='keep'){
+ keep=e.target.checked
+ if(!keep){threads=[];active=newThread(null)}
+ render(false);note(keep?'本页保留后续对话':'历史已清空，将不再记录')
+}})
+if(window.visualViewport){
+ const fit=()=>{if(innerWidth<850){document.body.style.height=visualViewport.height+'px';if(page===5&&document.activeElement===$('query'))bottom()}else document.body.style.height=''}
+ visualViewport.addEventListener('resize',fit)
+}
+
+
+if(params.get('view')==='chat'&&(startCheck||direct>=0)){
+ active=newThread(t())
+ page=5
+}
 render()
 
 </script>
