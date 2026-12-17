@@ -78,6 +78,10 @@ down:'M12 3v12m-5-5 5 5 5-5M3 16v5h18v-5',edit:'m3 17 13-13 4 4-13 13H3zM13 7l4 
 const icon=k=>'<svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="'+paths[k]+'"/></svg>';
 const $=id=>document.getElementById(id), app=$('app'), modal=$('modal');
 const base=location.protocol==='file:'?'https://cwz-cyber.github.io/':'./';
+const params=new URLSearchParams(location.search);
+const fromProduct=params.get('from')==='product';
+const caseLink=fromProduct?'./credit-investigation.html?from=product':base+'credit-investigation.html';
+const backLink=fromProduct?'./product/index.html#credit':base+'#work';
 const go=(n,t,c='btn')=>'<button class="'+c+'" data-page="'+n+'">'+t+'</button>';
 const act=(a,t,c='btn',extra='')=>'<button class="'+c+'" data-act="'+a+'" '+extra+'>'+t+'</button>';
 const tag=(t,c='')=>'<span class="tag '+c+'">'+t+'</span>';
@@ -87,7 +91,7 @@ const seed=()=>[
  {name:'青屿工坊',id:'QYG-002',industry:'家具制造',ico:'cube',color:'purple',doc:8,visit:null,backup:8,spoken:8,product:'木质家具',equipment:'加工设备'},
  {name:'云帆烘焙',id:'YFH-003',industry:'食品加工',ico:'shop',color:'teal',doc:6,visit:6,backup:6,spoken:6,product:'烘焙食品',equipment:'烘焙设备'}
 ];
-let tasks=seed(),index=0,page=0,filter=0,noticeTimer;
+let tasks=seed(),index=0,page=params.get('step')==='verify'?3:0,filter=0,noticeTimer;
 const current=()=>tasks[index];
 const missing=t=>t.visit===null||t.doc===null;
 const conflict=t=>!missing(t)&&t.visit!==t.doc;
@@ -129,7 +133,7 @@ function scene(){
  <g fill="#e5fbff"><path d="M372 37q1 12 12 13-11 1-12 13-1-12-12-13 11-1 12-13M135 48q1 9 9 10-8 1-9 10-1-9-9-10 8-1 9-10"/></g>
  </svg>`;
 }
-const links='<a href="'+base+'credit-investigation.html">'+icon('book')+' 查看产品案例</a><a href="'+base+'#work">'+icon('back')+' 返回作品集</a>';
+const links='<a href="'+caseLink+'">'+icon('book')+' 查看产品案例</a><a href="'+backLink+'">'+icon('back')+' 返回作品集</a>';
 $('preview').innerHTML='<span class="cap">'+icon('phone')+'移动端 App · 交互原型</span><h1>信调智能体</h1><p>走访中，企业说有 12 台设备，清单却只列了 10 台。调查员该如何核实并写进报告？</p><div class="guide">'+[
  ['camera','现场采集','模拟拍照录入清单，记录访谈并追问。'],
  ['check','比对证据','查看两处原文，标记待核实或补充盘点。'],
