@@ -9,6 +9,7 @@
 .ai-delivery { --accent:#335ac8; --wash:#e1e7fc }
 .product { --accent:#bc4926; --wash:#fae2d6 }
 .developer { --accent:#7051ba; --wash:#ebe4fb }
+.ai-use { --accent:#137785; --wash:#e0eff0 }
 * { box-sizing:border-box }
 html { scroll-padding-top:24px }
 body {

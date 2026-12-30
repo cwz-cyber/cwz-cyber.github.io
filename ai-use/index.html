@@ -1,0 +1,292 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#f5f3ee">
+  <title>陈文哲 · AI 使用能力</title>
+  <meta name="description" content="陈文哲的 AI 使用能力：展示 Job Forge 全程 AI 开发、Skill 复用与飞书文档操作、论文仿真数据处理、比赛汇报设计和 AI 辅助学习。">
+  <link rel="stylesheet" href="../assets/portfolio.css">
+  <style>
+    .ai-use .intro { grid-template-columns:1fr .9fr }
+    .ai-use .intro aside { align-self:stretch; background:var(--wash) }
+    .ai-use .intro aside h2 { margin-bottom:14px }
+    .ai-use .intro aside p { margin:0 0 14px }
+    .ai-use .intro aside p:last-child { margin-bottom:0 }
+    .ai-use .intro aside b { color:var(--ink) }
+    .ai-use .tool-groups { display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); gap:14px; padding:34px 0 65px }
+    .ai-use .tool-group { padding:22px; background:#ffffff9c; border:1px solid var(--line); border-radius:16px }
+    .ai-use .tool-group h3 { margin:0 0 14px; font-size:18px }
+    .ai-use .tool-group p { margin:0; padding:11px 0; border-top:1px solid var(--line); font-size:13px; line-height:1.6 }
+    .ai-use .tool-group strong { display:block; margin-bottom:3px; color:var(--ink); font-size:15px }
+    .ai-use .method { display:grid; grid-template-columns:repeat(4,1fr); gap:14px; padding:26px 0 65px }
+    .ai-use .method div { padding:22px; background:#ffffff87; border:1px solid var(--line); border-radius:16px }
+    .ai-use .method b { color:var(--accent); font:700 13px ui-monospace,monospace }
+    .ai-use .method h3 { margin:10px 0 8px; font-size:18px }
+    .ai-use .method p { font-size:14px }
+    .ai-use article { gap:7% }
+    .ai-use article .result { margin-top:16px; color:var(--ink); font-weight:600 }
+    .ai-use .coding-feature { border-bottom:0; padding-bottom:28px }
+    .ai-use .coding-feature h3 { font-size:clamp(26px,2.6vw,34px) }
+    .ai-use .coding-note { margin-bottom:62px; padding:18px 22px; background:var(--wash); border-radius:14px; font-size:14px }
+    .ai-use .coding-note p { color:var(--ink) }
+    .ai-use .data-intro { display:grid; grid-template-columns:.9fr 1.1fr; gap:7%; align-items:start; padding:42px 0 30px }
+    .ai-use .data-intro h3 { margin:12px 0; font-size:clamp(23px,2.3vw,30px) }
+    .ai-use .data-intro p+p { margin-top:12px }
+    .ai-use .data-intro .result { color:var(--ink); font-weight:600 }
+    .ai-use .data-flow,.ai-use .data-types { display:grid; gap:12px }
+    .ai-use .data-flow { grid-template-columns:repeat(4,1fr) }
+    .ai-use .data-types { grid-template-columns:repeat(3,1fr); margin:18px 0 0 }
+    .ai-use .data-flow div,.ai-use .data-types div { padding:19px; background:#ffffff9c; border:1px solid var(--line); border-radius:14px }
+    .ai-use .data-flow div { border-top:3px solid var(--accent) }
+    .ai-use .data-flow b { color:var(--accent); font:700 12px ui-monospace,monospace }
+    .ai-use .data-flow strong,.ai-use .data-types strong { display:block; margin:5px 0; font-size:16px }
+    .ai-use .data-flow p,.ai-use .data-types p { font-size:13px; line-height:1.65 }
+    .ai-use .data-note { margin:18px 0 68px; font-size:13px }
+    .ai-use .presentation-intro { max-width:780px; padding:34px 0 28px }
+    .ai-use .presentation-intro h3 { margin:12px 0; font-size:clamp(23px,2.3vw,30px) }
+    .ai-use .presentation-grid { display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:20px; margin-bottom:68px }
+    .ai-use .presentation-grid a { display:block; overflow:hidden; border:1px solid var(--line); border-radius:14px; background:#fff }
+    .ai-use .presentation-grid img { display:block; width:100%; height:auto }
+    .ai-use .presentation-grid p { margin:10px 0 0; font-size:14px }
+    .ai-use .resume-sample { display:grid; grid-template-columns:.85fr 1.15fr; gap:7%; align-items:center; padding:44px 0 65px }
+    .ai-use .resume-sample h3 { margin:12px 0; font-size:clamp(23px,2.3vw,30px) }
+    .ai-use .resume-sample p { margin-bottom:12px }
+    .ai-use .resume-sample img { display:block; width:min(100%,340px); margin:auto; border:1px solid var(--line); box-shadow:0 16px 42px #17212918 }
+    .ai-use .note { margin:24px 0 70px; padding:20px 24px; background:var(--wash); border-radius:14px; font-size:14px }
+    .ai-use .note p { color:var(--ink) }
+    @media(max-width:900px) { .ai-use .method,.ai-use .data-flow { grid-template-columns:repeat(2,1fr) } .ai-use .tool-groups { grid-template-columns:1fr } }
+    @media(max-width:760px) {
+      .ai-use .intro { grid-template-columns:1fr }
+      .ai-use .method { padding:20px 0 40px }
+      .ai-use .data-intro { grid-template-columns:1fr; padding:30px 0 24px }
+      .ai-use .resume-sample { grid-template-columns:1fr; padding:30px 0 45px }
+      .ai-use .presentation-grid { grid-template-columns:1fr; margin-bottom:45px }
+      .ai-use .note { margin:20px 0 45px }
+    }
+    @media(max-width:500px) { .ai-use .method,.ai-use .data-flow,.ai-use .data-types { grid-template-columns:1fr } }
+  </style>
+</head>
+<body class="ai-use" id="top">
+  <header>
+    <div class="shell bar">
+      <a class="brand" href="../index.html" aria-label="陈文哲作品集首页"><b>CW</b><span>Chen Wenzhe</span></a>
+      <nav><a href="../index.html">全部方向</a><a href="#coding">重点案例</a><a class="contact" href="mailto:15628923278@163.com">邮件联系 ↗</a></nav>
+    </div>
+  </header>
+  <main class="shell">
+    <section class="intro">
+      <div>
+        <p class="label">陈文哲 · AI 使用能力 · 独立展示页</p>
+        <h1>把 AI 用到项目的<br>开发与交付<em>.</em></h1>
+        <p class="lead">我用 AI 拆解需求、编写代码、定位报错、补充测试，也用它处理论文仿真数据、设计比赛汇报和学习陌生领域。Job Forge 全程采用 AI 编程；我负责明确目标、核对证据与验收结果。</p>
+        <a class="button" href="#coding">从 Job Forge 开始看 ↓</a>
+      </div>
+      <aside aria-label="能力概览">
+        <small>AI 能力与案例</small>
+        <h2>用结果说明 AI 能力</h2>
+        <p><b>完整开发：</b>Job Forge 的前后端代码通过 AI 生成与迭代，<a class="text-link" href="#coding">查看项目过程 ↗</a></p>
+        <p><b>排错测试：</b>复现模型回复截断、附件错配等问题；本地运行 323 项测试，<a class="text-link" href="#coding">查看验证方式 ↗</a></p>
+        <p><b>应用评测：</b>信调智能体用 30 道模拟题核对模型回答和引用，<a class="text-link" href="#examples">查看案例 ↗</a></p>
+        <p><b>数据处理：</b>用 AI 整理论文仿真记录、检查缺失并制作描述性汇总，<a class="text-link" href="#data">查看处理流程 ↗</a></p>
+        <p><b>汇报设计：</b>先让 AI 根据我的思路生成排版，再提供真实图片与数据完成比赛 PPT，<a class="text-link" href="#presentation">查看页面示例 ↗</a></p>
+        <p><b>自主编写 Skill：</b>将重复工作的步骤写成可复用技能，<a class="text-link" href="#skills">查看方法 ↗</a></p>
+        <p><b>文档操作：</b>通过飞书 / Lark CLI 的技能读取或写入文档，<a class="text-link" href="#lark-docs">查看用法 ↗</a></p>
+      </aside>
+    </section>
+
+    <section id="tools" aria-labelledby="tools-title">
+      <div class="heading"><h2 id="tools-title">我使用过的 AI 工具</h2><small>Tools · Models · Workflows</small></div>
+      <div class="tool-groups">
+        <div class="tool-group">
+          <h3>对话与开发</h3>
+          <p><strong>ChatGPT / Codex</strong>梳理需求、开发代码、定位错误并运行测试。</p>
+          <p><strong>Claude</strong>适合阅读较长材料、梳理方案和讨论代码。</p>
+          <p><strong>Gemini</strong>多模态理解与生成；在 Lumos AI 中接入。</p>
+          <p><strong>豆包</strong>中文内容创意与图像生成。</p>
+        </div>
+        <div class="tool-group">
+          <h3>图像与视频</h3>
+          <p><strong>即梦</strong>在同一平台制作图片和视频素材。</p>
+          <p><strong>Seedance</strong>生成视频片段；在 Lumos AI 中接入。</p>
+          <p><strong>可灵（Kling）</strong>文生视频、图生视频；在 Lumos AI 中接入。</p>
+        </div>
+        <div class="tool-group">
+          <h3>流程编排</h3>
+          <p><strong>Dify</strong>可视化连接剧本解析、素材提取与分镜生成。</p>
+          <p><strong>LangGraph</strong>用代码编排 Job Forge 的多步骤求职流程。</p>
+          <p><strong>ComfyUI / RunningHub</strong>搭建节点式图像、视频流程并在线运行。</p>
+        </div>
+      </div>
+    </section>
+
+    <section id="coding" aria-labelledby="coding-title">
+      <div class="heading"><h2 id="coding-title">AI 编程实践</h2><small>Development · Debugging · Testing</small></div>
+      <article class="coding-feature">
+        <div>
+          <small>重点案例 / Job Forge · OpenHaven</small>
+          <h3>全程使用 AI 开发智能求职助手</h3>
+          <p>岗位信息分散，每投一个岗位都要重新核对要求、调整简历、填写信息并检查附件，重复且容易出错。为提高投递效率，我用 AI 开发这个工具，提供岗位筛选、按岗位生成简历、质量检查和投递辅助；我负责拆解需求、复现报错并检查实现是否符合业务规则。</p>
+        </div>
+        <div>
+          <dl>
+            <div><dt>开发</dt><dd>围绕 Vue 3 前端、Python 后端和 LangGraph 工作流，分模块明确输入输出、来源引用和异常处理，再集成运行。</dd></div>
+            <div><dt>排错</dt><dd>针对模型 JSON 回复截断、上传附件被替换等情况复现问题，定位到响应处理和提交校验环节，修复后保留失败用例。</dd></div>
+            <div><dt>测试</dt><dd>覆盖简历生成、来源校验、附件身份与投递流程。本地执行 323 项测试，291 项通过、32 项跳过（2026.12.29）。</dd></div>
+          </dl>
+          <p class="result">我的职责：提出需求与约束，审查 AI 生成的实现，复现错误，并以测试和实际流程验收。</p>
+          <div class="links"><a class="text-link" href="https://github.com/cwz-cyber/job-forge">查看 Job Forge 代码 ↗</a><a class="text-link" href="#resume">查看 AI 制作的简历 ↗</a></div>
+        </div>
+      </article>
+      <div class="coding-note"><p>信调智能体、暖心 Wiki 和 Lumos AI 等项目的开发、报错定位与测试也使用了 AI。下方案例展示各项目的业务目标与验证结果。</p></div>
+    </section>
+
+    <section aria-labelledby="method-title">
+      <div class="heading"><h2 id="method-title">我的 AI 协作方法</h2><small>Workflow</small></div>
+      <div class="method">
+        <div><b>01 / 定义</b><h3>拆成具体任务</h3><p>写清目标、输入、输出、接口和验收条件，让 AI 按模块实现。</p></div>
+        <div><b>02 / 开发</b><h3>结合项目上下文</h3><p>提供现有代码、业务资料和限制条件，逐段生成并集成。</p></div>
+        <div><b>03 / 排错</b><h3>复现并定位问题</h3><p>给出报错、输入和复现步骤，检查修改是否只影响相关路径。</p></div>
+        <div><b>04 / 测试</b><h3>验证再交付</h3><p>用自动化测试和实际操作核对结果，记录未解决的失败样例。</p></div>
+      </div>
+    </section>
+
+    <section id="skills" aria-labelledby="skills-title">
+      <div class="heading"><h2 id="skills-title">自主编写 Skill</h2><small>Reusable workflow</small></div>
+      <article>
+        <div>
+          <small>螺钉插装研究 / 自编 Skill</small>
+          <h3>把 STEP 装配关系审查做成可复用流程</h3>
+          <p>我在论文项目中编写了 <code>step-assembly-review</code> Skill，规定从原始 STEP 文件标注装配关系、独立复核、处理分歧并记录来源的步骤。再次审查时，只需指定本轮文件与审查模式。</p>
+          <div class="links"><a class="text-link" href="./skills/step-assembly-review/SKILL.md" target="_blank" rel="noopener">查看我编写的 Skill ↗</a></div>
+        </div>
+        <div>
+          <dl>
+            <div><dt>固定口径</dt><dd>从原始 STEP 实体链追溯装配关系，保存实体 ID 与来源位置。</dd></div>
+            <div><dt>复核分歧</dt><dd>将独立标注、争议裁决和人工确认区分记录，避免把模型共识当作人工真值。</dd></div>
+          </dl>
+          <p class="result">展示的能力：自己设计 Skill，把重复审查步骤和证据要求沉淀为可调用的方法。</p>
+        </div>
+      </article>
+    </section>
+
+    <section id="lark-docs" aria-labelledby="lark-docs-title">
+      <div class="heading"><h2 id="lark-docs-title">飞书 / Lark CLI 文档操作</h2><small>Document workflow</small></div>
+      <article>
+        <div><small>工具使用 / 文档协作</small><h3>通过 CLI 连接飞书文档</h3><p>我可以使用飞书 / Lark CLI 的现成文档技能，读取有权限的文档内容，也可以按任务需要创建或更新指定文档。</p></div>
+        <div><dl>
+          <div><dt>读取</dt><dd>从云文档获取项目资料，保留原文出处供后续核对。</dd></div>
+          <div><dt>写入</dt><dd>把整理好的内容写入指定文档，并回读检查结果。</dd></div>
+        </dl><p class="result">展示的能力：让 AI 在授权范围内参与实际文档协作。</p></div>
+      </article>
+    </section>
+
+    <section id="examples" aria-labelledby="examples-title">
+      <div class="heading"><h2 id="examples-title">其他项目中的 AI 使用</h2><small>Evidence</small></div>
+      <article>
+        <div><small>01 / 信调智能体</small><h3>用固定问题检验模型回答</h3><p>把三家虚构企业的调查任务拆成 30 道题，先确定答案要点和必引来源，再对照规则版与模型版的回答。</p></div>
+        <div><dl>
+          <div><dt>输入设计</dt><dd>模型读取当前任务中可见的调查记录、规则验算和最多 3 条行业知识。</dd></div>
+          <div><dt>AI 编程</dt><dd>使用 AI 开发原型与评测代码，定位内部字段误引问题，修改引用校验后复测固定题集。</dd></div>
+          <div><dt>结果核验</dt><dd>规则版通过 12/30，模型版通过 28/30；模型有两题把内部字段误作证据，原始结果计为失败并由后端拦截。</dd></div>
+        </dl><p class="result">展示的能力：任务拆解、上下文组织、逐题评测和错误拦截。</p><div class="links"><a class="text-link" href="../credit-evaluation.html">查看 30 题实测与评测口径 ↗</a><a class="text-link" href="../credit-evaluation.html#R01">查看误引样例 ↗</a></div></div>
+      </article>
+      <article>
+        <div><small>02 / 暖心 Wiki</small><h3>让问答有出处，也知道何时资料不足</h3><p>将权益手册按 15 个主题整理为 80 个检索片段，并通过离线题集检查口语问法、主题分流和来源引用。</p></div>
+        <div><dl>
+          <div><dt>回归测试</dt><dd>同一组 30 道自编题中，通过数由 12 提升至 29；另用 16 道未参与调参的新题检查遗漏，通过 10 题。</dd></div>
+          <div><dt>AI 编程</dt><dd>使用 AI 协助开发检索演示与测试代码，围绕口语漏检和错误引用复现问题、调整逻辑并重新运行题集。</dd></div>
+          <div><dt>失败处理</dt><dd>新题中仍有错误引用。下一步需核对材料是否真的能回答具体问题，缺少金额或时限时明确提示资料缺口。</dd></div>
+        </dl><p class="result">展示的能力：资料整理、检索评测和失败样例分析。</p><div class="links"><a class="text-link" href="../nuanxin-rights.html#retrieval-evaluation">查看回归测试 ↗</a><a class="text-link" href="../nuanxin-rights.html#extra-evaluation">查看新题与失败分析 ↗</a></div></div>
+      </article>
+      <article>
+        <div><small>03 / Lumos AI</small><h3>把生成能力接入创作流程</h3><p>针对短剧创作，从剧本提取角色、场景和道具，再生成分镜；视频生成任务需要持续反馈进度。</p></div>
+        <div><dl>
+          <div><dt>流程编排</dt><dd>用 Dify 连接剧本解析、素材提取和分镜生成，将剧本转素材的操作从 5 步精简到 3 步。</dd></div>
+          <div><dt>AI 编程</dt><dd>使用 AI 辅助接口开发、异步任务排错与测试，检查任务状态和前端进度是否一致。</dd></div>
+          <div><dt>系统交付</dt><dd>统一模型调用方式，异步查询生成状态，并用 SSE 将进度推送到前端。</dd></div>
+        </dl><p class="result">展示的能力：AI 工作流编排与业务系统集成。</p><div class="links"><a class="text-link" href="../ai-delivery/index.html#lumos">查看项目说明 ↗</a></div></div>
+      </article>
+    </section>
+    <div class="note"><p><strong>案例范围：</strong>信调智能体的评测与原型使用虚构数据，30 题结果只说明这组样本；暖心 Wiki 的上述分数来自独立演示环境。AI 输出仍需结合原始资料与业务人员判断。</p></div>
+    <section id="data" aria-labelledby="data-title">
+      <div class="heading"><h2 id="data-title">AI 辅助数据处理</h2><small>Thesis experiment · CoppeliaSim</small></div>
+      <div class="data-intro">
+        <div>
+          <small>硕士论文 / 螺钉插装自适应装配</small>
+          <h3>让实验数据能整理、复算和回查</h3>
+          <p>论文使用 CoppeliaSim 虚拟仿真。逐步记录包含位姿、力与力矩、碰撞和控制动作；同一逻辑行还可能有多次尝试或中断。</p>
+        </div>
+        <div>
+          <p>我使用 AI 编写和排查 Python 处理脚本，按工况、方法、逻辑行与尝试次数整理记录，保留失败和未知结果；再生成描述性表格与图表，对照原始文件检查统计口径。</p>
+          <p class="result">展示的能力：多类记录整理、缺失处理、派生计算、可视化与证据追溯。</p>
+        </div>
+      </div>
+      <div class="data-flow" aria-label="论文仿真数据处理流程">
+        <div><b>01 / INPUT</b><strong>读取原始记录</strong><p>逐步观测、运行日志、工况与方法标识。</p></div>
+        <div><b>02 / CLEAN</b><strong>整理与保全</strong><p>按逻辑行归并多次尝试，保留失败、中断与缺失。</p></div>
+        <div><b>03 / CHECK</b><strong>核对字段口径</strong><p>区分仿真直接读回、脚本计算和规则判断。</p></div>
+        <div><b>04 / SHOW</b><strong>生成描述性结果</strong><p>输出可回查的表格与图表，逐项核对来源。</p></div>
+      </div>
+      <div class="data-types" aria-label="数据字段示例">
+        <div><strong>直接读回</strong><p>仿真时间、对象位姿、力与力矩。</p></div>
+        <div><strong>派生计算</strong><p>轴线偏差、力矢量模长、相对漂移。</p></div>
+        <div><strong>规则判断</strong><p>偏心超限、停止回退、重新对准。</p></div>
+      </div>
+      <p class="data-note">案例展示数据处理方法。当前仿真实验仍在推进，未在作品集中发布总体成功率、诊断准确率或方法优越性结论。</p>
+    </section>
+    <section id="presentation" aria-labelledby="presentation-title">
+      <div class="heading"><h2 id="presentation-title">AI 辅助汇报设计</h2><small>Competition presentation</small></div>
+      <div class="presentation-intro">
+        <small>比赛汇报 / PPT 页面示例</small>
+        <h3>先定表达思路，再用真实素材完成页面</h3>
+        <p>我先明确每页要讲的内容，让 AI 根据思路生成版式；随后把真实照片、产品截图和数据提供给 AI，完成页面制作。AI 参与排版和内容呈现，案例素材来自实际项目。</p>
+      </div>
+      <div class="presentation-grid">
+        <div><a href="./competition-access-slide.png" target="_blank" rel="noopener" aria-label="放大查看无感通行汇报页"><img src="./competition-access-slide.png" width="1916" height="1084" loading="lazy" alt="比赛汇报页：无感通行，展示骑手端与保安物业端的流程"></a><p>01 / 无感通行：骑手端与保安、物业端流程</p></div>
+        <div><a href="./competition-cases-slide.png" target="_blank" rel="noopener" aria-label="放大查看真实案例汇报页"><img src="./competition-cases-slide.png" width="1916" height="1082" loading="lazy" alt="比赛汇报页：真实案例，展示二十四小时开放驿站与跨区问题上报"></a><p>02 / 真实案例：开放驿站与跨区问题上报</p></div>
+      </div>
+    </section>
+    <section id="learning" aria-labelledby="learning-title">
+      <div class="heading"><h2 id="learning-title">AI 辅助学习</h2><small>Explain · Practice · Review</small></div>
+      <article>
+        <div>
+          <small>真实学习案例 / 影视音频评测</small>
+          <h3>用 AI 练习陌生领域，再靠自己复核</h3>
+          <p>准备影视音频实操时，我用 AI 辅助理解音频缺陷、音画同步和视频 A/B 评测规则，制作模拟练习；自己完成听辨与作答，再按错题复听、复看。</p>
+        </div>
+        <div>
+          <dl>
+            <div><dt>解释概念</dt><dd>让 AI 对照听觉特征解释混响、底噪和削波失真，再回到音频核对判断依据。</dd></div>
+            <div><dt>出练习题</dt><dd>围绕声音提前或滞后、严重问题排序等任务练习，先独立作答，再对照规则检查。</dd></div>
+            <div><dt>梳理知识点</dt><dd>模拟练习暴露出混响与底噪混淆、音画同步判断等薄弱项；按错因整理成两页速记，并留下复练题。</dd></div>
+          </dl>
+          <p class="result">展示的能力：用 AI 建立练习与反馈循环，并用原始素材验证所学内容。</p>
+          <div class="links"><a class="text-link" href="./learning-review.pdf" target="_blank" rel="noopener">查看两页错题复盘 ↗</a></div>
+        </div>
+      </article>
+      <div class="coding-note"><p>以上是自拟模拟练习和个人复盘材料，分数与结论不代表正式岗位评测结果。</p></div>
+    </section>
+
+    <section id="resume" aria-labelledby="resume-title">
+      <div class="heading"><h2 id="resume-title">AI 辅助制作的简历</h2><small>Resume sample</small></div>
+      <div class="resume-sample">
+        <div>
+          <small>一页 A4 · 公开展示版</small>
+          <h3>AI 驱动全栈开发工程师简历</h3>
+          <p>以现有简历和项目记录为事实底稿，筛选与岗位相关的经历，压缩表述并统一版式。简历中的评测数字与项目时间对照已有案例核查。</p>
+          <p>展示版保留姓名和公开项目链接，移除了手机号、照片等信息。正式投递前还需本人按目标岗位复核。</p>
+          <a class="button" href="./ai-resume-example.pdf" target="_blank" rel="noopener">查看简历 PDF ↗</a>
+        </div>
+        <a href="./ai-resume-example.pdf" target="_blank" rel="noopener" aria-label="查看 AI 辅助制作的简历 PDF"><img src="./ai-resume-preview.png" width="495" height="700" alt="AI 驱动全栈开发工程师简历的单页预览"></a>
+      </div>
+    </section>
+
+  </main>
+  <footer class="shell">
+    <span>© 2026 Chen Wenzhe</span>
+    <a href="mailto:15628923278@163.com">15628923278@163.com ↗</a>
+    <a href="../index.html">返回作品集 ↑</a>
+  </footer>
+</body>
+</html>
